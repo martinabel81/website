@@ -20,7 +20,8 @@ and keep changes small and reviewable.
 ## Paper fields (content/site.json → papers[])
 `id` (unique int), `title`, `authors` (comma-separated, display order), `venue` (journal, or "Under review"),
 `year`, `detail` (e.g. "73(1): 307-338, 2024" or "IZA DP 18678"), `status` ("published" | "working"),
-`featured` (true = card at top), `tags` (reuse existing: Labor, Behavioral, Development, South Africa,
+`featured` (true = card at top), `pin` (optional whole number; pinned papers go first in "All papers" and the
+publication cards, 1 = top), `tags` (reuse existing: Labor, Behavioral, Development, South Africa,
 Discrimination, COVID-19, Gender, Health, AI), `abstract` (verbatim from journal/IZA), `takeaway` (one-sentence
 key finding shown above the figure), `figure` (path), `figureCaption` (what the figure shows + "(Figure N)"),
 `audio` ({"src", "length"}), `links` ([label, url] pairs: PDF, Published version / IZA page, Replication files),

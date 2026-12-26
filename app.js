@@ -108,6 +108,13 @@
   modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
 
   // ---------- featured ----------
+  // Papers with a "pin" go first in the paper list and publication cards (1 = top).
+  const pin = p => (typeof p.pin === "number" ? p.pin : Infinity);
+  const byPin = (a, b) => pin(a) - pin(b) || 0;
+  // Card line: journal for publications; for working papers the journal status
+  // when it is more than "Under review", otherwise the IZA number.
+  const cardVenue = p => p.status === "published" ? p.venue
+    : (p.venue && p.venue !== "Under review" ? p.venue : p.detail);
   // Cards show the key figure on top when one exists; otherwise just the text.
   const card = p => `
     <button class="fcard" data-paper="${p.id}">
@@ -115,11 +122,11 @@
       <div class="body">
         <div class="title">${esc(p.title)}</div>
         <div class="authors">${esc(p.authors)}</div>
-        <div class="venue">${p.status === "published" ? esc(p.venue) + ", " + p.year : esc(p.detail) + ", " + p.year}</div>
+        <div class="venue">${esc(cardVenue(p))}, ${p.year}</div>
         <div class="more">${p.audio ? "Abstract, audio &amp; links →" : "Abstract &amp; links →"}</div>
       </div>
     </button>`;
-  setHTML("#featured", D.papers.filter(p => p.featured && p.status === "published").map(card).join(""));
+  setHTML("#featured", D.papers.filter(p => p.featured && p.status === "published").sort(byPin).map(card).join(""));
   setHTML("#featured-wp", D.papers.filter(p => p.featured && p.status === "working").sort((a, b) => b.year - a.year || b.id - a.id).map(card).join(""));
 
   // ---------- filters + list ----------
@@ -149,7 +156,7 @@
 
   function renderList() {
     const order = { published: 0, working: 1 };
-    const list = D.papers.filter(matches).sort((a, b) => order[a.status] - order[b.status] || (a.status === "working" ? b.year - a.year || b.id - a.id : 0));
+    const list = D.papers.filter(matches).sort((a, b) => byPin(a, b) || order[a.status] - order[b.status] || (a.status === "working" ? b.year - a.year || b.id - a.id : 0));
     $("#paper-list").innerHTML = list.map(p => `
       <div class="prow" id="row-${p.id}">
         <button aria-expanded="false">

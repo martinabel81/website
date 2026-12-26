@@ -46,6 +46,8 @@ def check(data):
         ids.add(p.get("id"))
         if p.get("status") not in STATUSES:
             problems.append(f"{name}: status must be 'published' or 'working'")
+        if "pin" in p and not isinstance(p["pin"], int):
+            problems.append(f"{name}: 'pin' must be a whole number (1 = top)")
         for field in ("figure",):
             if p.get(field) and not (ROOT / p[field]).exists():
                 warnings.append(f"{name}: {field} file not found: {p[field]}")
@@ -57,8 +59,20 @@ def check(data):
 
 
 # ---------------------------------------------------------------- static HTML
+def pin(p):
+    """Papers with a 'pin' go first in the paper list and publication cards (1 = top)."""
+    return p.get("pin", float("inf"))
+
+
+def card_venue(p):
+    """Published: journal. Working paper: journal status if more than 'Under review', else the IZA number."""
+    if p["status"] == "published":
+        return p["venue"]
+    return p["venue"] if p.get("venue") and p["venue"] != "Under review" else p.get("detail", "")
+
+
 def card(p):
-    venue = f'{esc(p["venue"])}, {p["year"]}' if p["status"] == "published" else f'{esc(p.get("detail", ""))}, {p["year"]}'
+    venue = f'{esc(card_venue(p))}, {p["year"]}'
     thumb = f'<div class="thumb"><img src="{esc(p["figure"])}" alt="" loading="lazy"></div>' if p.get("figure") else ""
     return (f'<button class="fcard" data-paper="{p["id"]}">{thumb}<div class="body">'
             f'<div class="title">{esc(p["title"])}</div><div class="authors">{esc(p["authors"])}</div>'
@@ -100,8 +114,8 @@ def main():
 
     papers = data["papers"]
     order = {"published": 0, "working": 1}
-    listed = sorted(papers, key=lambda p: (order[p["status"]], -p["year"] if p["status"] == "working" else 0))
-    featured = [p for p in papers if p.get("featured") and p["status"] == "published"]
+    listed = sorted(papers, key=lambda p: (pin(p), order[p["status"]], -p["year"] if p["status"] == "working" else 0))
+    featured = sorted([p for p in papers if p.get("featured") and p["status"] == "published"], key=pin)
     featured_wp = sorted([p for p in papers if p.get("featured") and p["status"] == "working"],
                          key=lambda p: (-p["year"], -p["id"]))
 

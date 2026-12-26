@@ -562,6 +562,7 @@ window.SITE_DATA = {
       "detail": "Forthcoming",
       "status": "published",
       "featured": true,
+      "pin": 2,
       "tags": [
         "Labor",
         "Development"
@@ -593,6 +594,7 @@ window.SITE_DATA = {
       "detail": "Forthcoming",
       "status": "published",
       "featured": false,
+      "pin": 3,
       "tags": [
         "AI",
         "Behavioral"
@@ -659,6 +661,7 @@ window.SITE_DATA = {
       "detail": "IZA DP 18976",
       "status": "working",
       "featured": true,
+      "pin": 1,
       "tags": [
         "Gender",
         "Labor"
