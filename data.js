@@ -166,7 +166,7 @@ window.SITE_DATA = {
       "year": 2024,
       "detail": "228: 106781, 2024",
       "status": "published",
-      "featured": true,
+      "featured": false,
       "tags": [
         "Gender",
         "Discrimination"
@@ -557,11 +557,11 @@ window.SITE_DATA = {
       "id": 17,
       "title": "Can Temporary Wage Incentives Increase Formal Employment? Experimental Evidence from Mexico",
       "authors": "Martin Abel, Eliana Carranza, Kim Geronimo, Maria Elena Ortega",
-      "venue": "Revise & resubmit, American Economic Journal: Applied Economics",
-      "year": 2024,
-      "detail": "IZA DP 15740",
-      "status": "working",
-      "featured": false,
+      "venue": "American Economic Journal: Applied Economics",
+      "year": 2026,
+      "detail": "Forthcoming",
+      "status": "published",
+      "featured": true,
       "tags": [
         "Labor",
         "Development"
@@ -577,7 +577,7 @@ window.SITE_DATA = {
           "https://www.dropbox.com/scl/fi/vjsn7mpahrq8tbs1gvhqv/Abel_2024_Wage-incentive-Mexico.pdf?rlkey=gpyq5x1ow2s00t25nyk7rkze0&dl=0"
         ],
         [
-          "IZA page",
+          "Working paper (IZA)",
           "https://www.iza.org/publications/dp/15740"
         ]
       ],
@@ -586,12 +586,12 @@ window.SITE_DATA = {
     },
     {
       "id": 18,
-      "title": "AI Bias for Creative Writing: Subjective Assessment Versus Willingness to Pay",
+      "title": "AI authorship labels reduce evaluations but have little effect on costly engagement with creative writing",
       "authors": "Martin Abel, Reed Johnson",
-      "venue": "Under review",
+      "venue": "Computers in Human Behavior Reports",
       "year": 2025,
-      "detail": "IZA DP 17646",
-      "status": "working",
+      "detail": "Forthcoming",
+      "status": "published",
       "featured": false,
       "tags": [
         "AI",
@@ -613,7 +613,7 @@ window.SITE_DATA = {
         ]
       ],
       "media": [],
-      "note": null
+      "note": "Previously circulated as \"AI Bias for Creative Writing: Subjective Assessment Versus Willingness to Pay\"."
     },
     {
       "id": 19,
@@ -654,7 +654,7 @@ window.SITE_DATA = {
       "id": 20,
       "title": "The Price of Unpredictability: Scheduling Demands, Gender and Selection in the Gig Economy",
       "authors": "Natasha Jha, Martin Abel, Patrizio Piraino",
-      "venue": "Under review",
+      "venue": "Revisions requested, Journal of Labor Economics",
       "year": 2026,
       "detail": "IZA DP 18976",
       "status": "working",
