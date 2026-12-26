@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partial Derivatives and the MRS — Interactive Tool</title>
+<meta name="claude:search" content="An interactive teaching tool for intermediate microeconomics that builds up partial derivatives, marginal utility and the marginal rate of substitution. The reader drags sliders to slice a Cobb-Douglas utility function, watches the tangent and its slope update, rotates a 3D utility surface, and answers eight practice problems with worked explanations. Clean academic styling in a light or dark theme. Also called an MRS explainer or a partial derivatives explorer.">
+<meta name="description" content="An interactive, self-paced tool for intermediate microeconomics: partial derivatives as slopes along a slice, marginal utility, and the marginal rate of substitution.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --text:#1d2329; --muted:#5d6670; --line:#e4e1da;
+  --accent:#23446b; --accent-soft:#e7edf4; --chip:#f1efe9;
+  --serif:"Source Serif 4",Georgia,serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --radius:10px; --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.05);
+  --gx:#b4561f; --gy:#1f6f66; --ok:#1f6f45; --no:#9c2d2d;
+  --gx-soft:#f6ebe3; --gy-soft:#e3f0ee;
+  --grid:#eceae4;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14171b;--surface:#1c2026;--text:#e6e8eb;--muted:#9aa3ad;--line:#2c3239;
+    --accent:#8fb4e0;--accent-soft:#1f2a37;--chip:#232830;--shadow:none;
+    --gx:#e8955d;--gy:#63bdb0;--ok:#6cc08d;--no:#e08a8a;
+    --gx-soft:#2b241e;--gy-soft:#1b2a28;--grid:#262c33;}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.25;margin:0}
+a{color:var(--accent)}
+.wrap{max-width:880px;margin:0 auto;padding:0 1.1rem}
+
+/* header */
+header.top{border-bottom:1px solid var(--line);background:var(--surface)}
+header.top .wrap{padding-top:1.6rem;padding-bottom:1.4rem}
+h1{font-size:1.55rem;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:.45rem 0 0;font-size:.97rem;max-width:62ch}
+.crumb{font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);
+  font-weight:600;margin-bottom:.5rem}
+
+/* stage nav */
+nav.stages{position:sticky;top:0;z-index:20;background:var(--bg);
+  border-bottom:1px solid var(--line);margin-bottom:1.6rem}
+.stagerow{display:flex;gap:.4rem;overflow-x:auto;padding:.6rem 1.1rem;
+  max-width:880px;margin:0 auto;scrollbar-width:none}
+.stagerow::-webkit-scrollbar{display:none}
+.sbtn{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);
+  color:var(--muted);border-radius:999px;padding:.34rem .78rem;font-size:.84rem;
+  font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap;
+  display:flex;align-items:center;gap:.4rem;transition:.15s}
+.sbtn:hover{border-color:var(--accent);color:var(--text)}
+.sbtn .n{display:inline-flex;align-items:center;justify-content:center;
+  width:1.15rem;height:1.15rem;border-radius:50%;background:var(--chip);
+  font-size:.7rem;font-weight:600;color:var(--muted)}
+.sbtn[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sbtn[aria-current="true"] .n{background:rgba(255,255,255,.25);color:#fff}
+.sbtn.done .n{background:var(--ok);color:#fff}
+.sbtn[aria-current="true"].done .n{background:rgba(255,255,255,.3);color:#fff}
+
+/* stage panels */
+.stage{display:none;animation:fade .25s ease}
+.stage.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font-size:1.3rem;margin-bottom:.5rem}
+.lede{color:var(--muted);margin:.4rem 0 1.3rem;max-width:64ch}
+p{margin:.9rem 0;max-width:64ch}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:1.1rem;margin:1.2rem 0}
+.card h3{font-size:1.02rem;margin-bottom:.5rem}
+
+/* figure + controls */
+.figwrap{position:relative;width:100%}
+canvas{display:block;width:100%;border-radius:8px;touch-action:pan-y}
+canvas.grab{cursor:grab;touch-action:none}
+canvas.grab:active{cursor:grabbing}
+.twoup{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:640px){.twoup{grid-template-columns:1fr}}
+
+.ctrls{display:flex;flex-direction:column;gap:.75rem;margin-top:.9rem;
+  padding-top:.9rem;border-top:1px solid var(--line)}
+.ctrl{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem}
+.ctrl label{font-size:.88rem;font-weight:500;white-space:nowrap}
+.ctrl .val{font-variant-numeric:tabular-nums;font-size:.88rem;font-weight:600;
+  min-width:2.6rem;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;
+  background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--line);border-radius:2px}
+input[type=range]::-moz-range-track{height:4px;background:var(--line);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;
+  border-radius:50%;background:var(--accent);margin-top:-6.5px;border:2px solid var(--surface);
+  box-shadow:0 1px 3px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;
+  background:var(--accent);border:2px solid var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.ctrl.cx input[type=range]::-webkit-slider-thumb{background:var(--gx)}
+.ctrl.cx input[type=range]::-moz-range-thumb{background:var(--gx)}
+.ctrl.cy input[type=range]::-webkit-slider-thumb{background:var(--gy)}
+.ctrl.cy input[type=range]::-moz-range-thumb{background:var(--gy)}
+.ctrl.cx label,.ctrl.cx .val{color:var(--gx)}
+.ctrl.cy label,.ctrl.cy .val{color:var(--gy)}
+
+/* math readout */
+.math{font-family:var(--serif);font-size:1.02rem;line-height:1.9}
+.readout{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 0}
+.rbox{flex:1 1 150px;border:1px solid var(--line);border-radius:8px;padding:.6rem .75rem;
+  background:var(--bg)}
+.rbox .k{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);font-weight:600;display:block;margin-bottom:.15rem}
+.rbox .v{font-family:var(--serif);font-size:1.12rem;font-weight:600;
+  font-variant-numeric:tabular-nums}
+.rbox .f{font-size:.76rem;color:var(--muted);font-family:var(--serif);margin-top:.1rem}
+.rbox.bx{border-left:3px solid var(--gx)} .rbox.bx .v{color:var(--gx)}
+.rbox.by{border-left:3px solid var(--gy)} .rbox.by .v{color:var(--gy)}
+.rbox.ba{border-left:3px solid var(--accent)} .rbox.ba .v{color:var(--accent)}
+
+/* predict / reveal */
+.predict{background:var(--accent-soft);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1rem 1.1rem;margin:1.3rem 0}
+.predict .q{font-family:var(--serif);font-size:1.04rem;font-weight:600;margin-bottom:.2rem}
+.predict .hint{font-size:.87rem;color:var(--muted);margin:.25rem 0 .8rem}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opt{border:1px solid var(--line);background:var(--surface);color:var(--text);
+  border-radius:999px;padding:.42rem .95rem;font-size:.89rem;font-weight:500;
+  cursor:pointer;font-family:inherit;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.opt.wrong{background:var(--no);border-color:var(--no);color:#fff;opacity:1}
+.fb{margin-top:.85rem;padding-top:.8rem;border-top:1px solid var(--line);
+  font-size:.93rem;display:none}
+.fb.on{display:block}
+.fb .verdict{font-weight:600;font-family:var(--serif);font-size:1rem}
+.fb .verdict.y{color:var(--ok)} .fb .verdict.n{color:var(--no)}
+
+/* buttons */
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);
+  border-radius:8px;padding:.45rem .9rem;font-size:.88rem;font-weight:500;
+  cursor:pointer;font-family:inherit;transition:.15s}
+.btn:hover{border-color:var(--accent)}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.solid:hover{opacity:.9}
+.btnrow{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1rem}
+
+/* nav */
+.pager{display:flex;justify-content:space-between;gap:1rem;
+  margin:2.2rem 0 1rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+
+/* key idea callout */
+.key{border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1.2rem 0}
+.key strong{font-family:var(--serif)}
+.key p{margin:.3rem 0 0}
+
+.legend{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.82rem;color:var(--muted);
+  margin-top:.6rem}
+.legend span{display:flex;align-items:center;gap:.35rem}
+.sw{width:15px;height:3px;border-radius:2px;display:inline-block}
+
+/* practice */
+.prob{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+  padding:1rem 1.1rem;margin:.9rem 0;box-shadow:var(--shadow)}
+.prob .tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;
+  color:var(--muted);font-weight:600}
+.prob .qt{font-family:var(--serif);font-size:1.04rem;margin:.35rem 0 .3rem}
+.prob .given{font-family:var(--serif);color:var(--muted);font-size:.95rem;margin-bottom:.75rem}
+.score{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;
+  background:var(--chip);border-radius:var(--radius);padding:.7rem 1rem;margin:1.2rem 0}
+.score .big{font-family:var(--serif);font-weight:600;font-size:1.1rem}
+
+footer.site{border-top:1px solid var(--line);margin-top:3rem;background:var(--surface)}
+footer.site .wrap{padding:1.4rem 1.1rem;font-size:.85rem;color:var(--muted)}
+footer.site p{margin:.3rem 0;max-width:none}
+sup{font-size:.72em}
+.nowrap{white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="crumb">Econ 2555 · Intermediate Microeconomics</div>
+    <h1>Partial derivatives and the MRS</h1>
+    <p class="sub">A short, self-paced tool. Work through it with a pencil nearby — the numbers are
+    chosen so you can check every one of them by hand. About ten minutes.</p>
+  </div>
+</header>
+
+<nav class="stages" aria-label="Sections">
+  <div class="stagerow" id="stagerow"></div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ STAGE 1 ============ -->
+<section class="stage on" id="st0" aria-labelledby="h0">
+  <h2 id="h0">One variable at a time</h2>
+  <p class="lede">A partial derivative is not a new kind of derivative. It is the derivative you
+  already know, taken along a slice.</p>
+
+  <p>You can differentiate <span class="math">f(x)</span> in your sleep. But a utility function has
+  two arguments, <span class="math">U(x, y)</span>, and "the slope" is now ambiguous — the slope in
+  which direction? Move east and utility changes one way; move north and it changes another.</p>
+
+  <p>The partial derivative resolves this by refusing to answer the ambiguous question. It
+  <strong>freezes one good</strong> and asks about the other. Freeze <span class="math">y</span>,
+  and <span class="math">U</span> depends on <span class="math">x</span> alone — an ordinary
+  single-variable function, differentiated the ordinary way.</p>
+
+  <div class="card">
+    <h3>A slice through the utility function</h3>
+    <p style="margin-top:0;font-size:.92rem;color:var(--muted)">
+      <span class="math">U(x, y) = x<sup>1/2</sup> y<sup>1/2</sup></span> — the Cobb–Douglas workhorse.
+      The slider for <span class="math">y</span> chooses which slice you are standing on;
+      the slider for <span class="math">x</span> moves you along it.</p>
+    <div class="figwrap"><canvas id="c1" height="340"></canvas></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--gx)"></i> U against x, with y held fixed</span>
+      <span><i class="sw" style="background:var(--accent)"></i> tangent — its slope is ∂U/∂x</span>
+    </div>
+    <div class="ctrls">
+      <div class="ctrl cy"><label for="s1y">y (frozen)</label>
+        <input type="range" id="s1y" min="0.25" max="4" step="0.25" value="1">
+        <span class="val" id="v1y">1</span></div>
+      <div class="ctrl cx"><label for="s1x">x (moving)</label>
+        <input type="range" id="s1x" min="0.25" max="4" step="0.25" value="4">
+        <span class="val" id="v1x">4</span></div>
+    </div>
+    <div class="readout">
+      <div class="rbox"><span class="k">Utility</span>
+        <span class="v" id="r1u">2.00</span><div class="f">U = √(x·y)</div></div>
+      <div class="rbox bx"><span class="k">Slope of the slice</span>
+        <span class="v" id="r1d">0.250</span><div class="f">∂U/∂x = ½ x<sup>−1/2</sup> y<sup>1/2</sup></div></div>
+    </div>
+  </div>
+
+  <div class="predict" data-q="q1">
+    <div class="q">Before you touch anything — a prediction.</div>
+    <p class="hint">Set the sliders to <strong>x = 4, y = 1</strong>. The slope reads 0.25.
+    Now raise <span class="math">y</span> to 4, leaving <span class="math">x</span> at 4.
+    What happens to the slope?</p>
+    <div class="opts">
+      <button class="opt" data-a="0">It gets steeper</button>
+      <button class="opt" data-a="1">It gets flatter</button>
+      <button class="opt" data-a="2">It doesn't change</button>
+    </div>
+    <div class="fb" id="fb-q1"></div>
+  </div>
+
+  <div class="key">
+    <strong>The one idea</strong>
+    <p>∂U/∂x is the slope of the curve you get by holding y fixed. Everything else in this tool
+    is built out of that sentence.</p>
+  </div>
+
+  <div class="pager"><span></span><button class="btn solid" data-go="1">Next: two marginal utilities →</button></div>
+</section>
+
+<!-- ============ STAGE 2 ============ -->
+<section class="stage" id="st1" aria-labelledby="h1">
+  <h2 id="h1">Two slices, two marginal utilities</h2>
+  <p class="lede">There are two directions to walk, so there are two partial derivatives. In
+  economics they have names.</p>
+
+  <p>Freezing <span class="math">y</span> and differentiating with respect to
+  <span class="math">x</span> gives the <strong>marginal utility of x</strong>: the extra utility
+  from one more unit of <span class="math">x</span>, holding <span class="math">y</span> fixed.
+  Freezing <span class="math">x</span> instead gives <span class="math">MU<sub>y</sub></span>.
+  Same point, two different questions.</p>
+
+  <div class="card">
+    <h3>The same point, sliced two ways</h3>
+    <div class="twoup">
+      <div class="figwrap"><canvas id="c2a" height="260"></canvas></div>
+      <div class="figwrap"><canvas id="c2b" height="260"></canvas></div>
+    </div>
+    <div class="ctrls">
+      <div class="ctrl cx"><label for="s2x">x</label>
+        <input type="range" id="s2x" min="0.25" max="4" step="0.25" value="4">
+        <span class="val" id="v2x">4</span></div>
+      <div class="ctrl cy"><label for="s2y">y</label>
+        <input type="range" id="s2y" min="0.25" max="4" step="0.25" value="1">
+        <span class="val" id="v2y">1</span></div>
+    </div>
+    <div class="readout">
+      <div class="rbox bx"><span class="k">MU<sub>x</sub></span><span class="v" id="r2x">0.250</span>
+        <div class="f">½ x<sup>−1/2</sup> y<sup>1/2</sup></div></div>
+      <div class="rbox by"><span class="k">MU<sub>y</sub></span><span class="v" id="r2y">1.000</span>
+        <div class="f">½ x<sup>1/2</sup> y<sup>−1/2</sup></div></div>
+    </div>
+    <p style="font-size:.88rem;color:var(--muted);margin-bottom:0">
+      At <span class="math">x = 4, y = 1</span> these are exactly
+      <span class="math">¼</span> and <span class="math">1</span>. Check them on paper.</p>
+  </div>
+
+  <div class="predict" data-q="q2">
+    <div class="q">Predict first.</div>
+    <p class="hint">Hold <span class="math">y</span> fixed at 1 and slide
+    <span class="math">x</span> from 1 up to 4. What happens to
+    <span class="math">MU<sub>x</sub></span> along the way?</p>
+    <div class="opts">
+      <button class="opt" data-a="0">It rises</button>
+      <button class="opt" data-a="1">It falls</button>
+      <button class="opt" data-a="2">It stays constant</button>
+    </div>
+    <div class="fb" id="fb-q2"></div>
+  </div>
+
+  <p>Notice what the two sliders do to each other. Raising <span class="math">y</span> lifts
+  <span class="math">MU<sub>x</sub></span>, and raising <span class="math">x</span> lifts
+  <span class="math">MU<sub>y</sub></span>. Under Cobb–Douglas the goods make each other more
+  valuable at the margin — which is exactly why the cross-partial
+  <span class="math">∂<sup>2</sup>U/∂x∂y</span> is positive here.</p>
+
+  <div class="pager">
+    <button class="btn" data-go="0">← Back</button>
+    <button class="btn solid" data-go="2">Next: the MRS →</button></div>
+</section>
+
+<!-- ============ STAGE 3 ============ -->
+<section class="stage" id="st2" aria-labelledby="h2b">
+  <h2 id="h2b">The ratio is a rate of exchange</h2>
+  <p class="lede">Now the payoff. Put the two partials in a ratio and you get the slope of an
+  indifference curve.</p>
+
+  <p>Move along an indifference curve and, by construction, utility does not change. Whatever you
+  gain from a little more <span class="math">x</span> must be exactly cancelled by what you lose
+  from giving up some <span class="math">y</span>. Writing that down:</p>
+
+  <div class="card" style="text-align:center">
+    <div class="math" style="font-size:1.12rem">
+      dU = MU<sub>x</sub> · dx &nbsp;+&nbsp; MU<sub>y</sub> · dy = 0
+      <div style="margin:.5rem 0;color:var(--muted);font-size:.9rem;font-family:var(--sans)">so, rearranging</div>
+      <span class="nowrap">dy / dx = −MU<sub>x</sub> / MU<sub>y</sub></span>
+    </div>
+  </div>
+
+  <p>That is the whole derivation. <strong>MRS</strong> is the magnitude of this slope: how much
+  <span class="math">y</span> you would hand over for one more unit of
+  <span class="math">x</span> and feel no better or worse. It is a rate of exchange between
+  goods — not a ratio of utilities, and not a statement about how much happiness anyone has.</p>
+
+  <div class="card">
+    <h3>The indifference curve through your point</h3>
+    <p style="margin-top:0;font-size:.92rem;color:var(--muted)">
+      Drag the point, or use the slider. The dashed line is the tangent; its slope is
+      <span class="math">−MU<sub>x</sub>/MU<sub>y</sub></span>, computed from the two slices
+      on the previous page.</p>
+    <div class="figwrap"><canvas id="c3" height="360" class="grab"></canvas></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--accent)"></i> indifference curve</span>
+      <span><i class="sw" style="background:var(--muted);opacity:.5"></i> other utility levels</span>
+      <span><i class="sw" style="background:var(--gx)"></i> tangent at your point</span>
+    </div>
+    <div class="ctrls">
+      <div class="ctrl cx"><label for="s3x">x</label>
+        <input type="range" id="s3x" min="0.4" max="6" step="0.1" value="4">
+        <span class="val" id="v3x">4.0</span></div>
+      <div class="ctrl cy"><label for="s3y">y</label>
+        <input type="range" id="s3y" min="0.4" max="6" step="0.1" value="1">
+        <span class="val" id="v3y">1.0</span></div>
+    </div>
+    <div class="readout">
+      <div class="rbox bx"><span class="k">MU<sub>x</sub></span><span class="v" id="r3x">0.250</span></div>
+      <div class="rbox by"><span class="k">MU<sub>y</sub></span><span class="v" id="r3y">1.000</span></div>
+      <div class="rbox ba"><span class="k">MRS</span><span class="v" id="r3m">0.250</span>
+        <div class="f">= MU<sub>x</sub>/MU<sub>y</sub> = y/x</div></div>
+    </div>
+  </div>
+
+  <div class="predict" data-q="q3">
+    <div class="q">One more prediction.</div>
+    <p class="hint">Stay on one indifference curve and slide to the right — more
+    <span class="math">x</span>, less <span class="math">y</span>. Does the curve get steeper
+    or flatter as you go?</p>
+    <div class="opts">
+      <button class="opt" data-a="0">Steeper</button>
+      <button class="opt" data-a="1">Flatter</button>
+      <button class="opt" data-a="2">Neither — it's a straight line</button>
+    </div>
+    <div class="fb" id="fb-q3"></div>
+  </div>
+
+  <div class="key">
+    <strong>Why this matters for the rest of the course</strong>
+    <p>Every optimisation problem you will solve this semester sets MRS equal to a price ratio.
+    Once you can read <span class="math">MU<sub>x</sub>/MU<sub>y</sub></span> as a rate of
+    exchange, the tangency condition stops being a formula and starts being a sentence:
+    the rate at which you <em>are willing</em> to trade equals the rate at which the market
+    <em>lets</em> you trade.</p>
+  </div>
+
+  <div class="pager">
+    <button class="btn" data-go="1">← Back</button>
+    <button class="btn solid" data-go="3">Next: see the hill →</button></div>
+</section>
+
+<!-- ============ STAGE 4 ============ -->
+<section class="stage" id="st3" aria-labelledby="h3">
+  <h2 id="h3">The hill underneath</h2>
+  <p class="lede">You have spent this whole course drawing contour lines. Here is the thing they
+  are contours of.</p>
+
+  <p><span class="math">U(x, y)</span> is a surface — a hill rising as you get more of both goods.
+  An <strong>indifference curve is a contour line</strong> on that hill: walk along it and your
+  altitude never changes. A <strong>partial derivative is a vertical slice</strong>: the steepness
+  you feel walking due east with your northing fixed.</p>
+
+  <div class="card">
+    <h3>Drag to rotate</h3>
+    <div class="figwrap"><canvas id="c4" height="400" class="grab"></canvas></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--gx)"></i> slice at fixed y → MU<sub>x</sub></span>
+      <span><i class="sw" style="background:var(--gy)"></i> slice at fixed x → MU<sub>y</sub></span>
+      <span><i class="sw" style="background:var(--accent)"></i> contour → indifference curve</span>
+    </div>
+    <div class="ctrls">
+      <div class="ctrl cx"><label for="s4x">x</label>
+        <input type="range" id="s4x" min="0.5" max="6" step="0.25" value="4">
+        <span class="val" id="v4x">4</span></div>
+      <div class="ctrl cy"><label for="s4y">y</label>
+        <input type="range" id="s4y" min="0.5" max="6" step="0.25" value="1">
+        <span class="val" id="v4y">1</span></div>
+      <div class="ctrl"><label for="s4r">rotate</label>
+        <input type="range" id="s4r" min="-180" max="180" step="1" value="-35">
+        <span class="val" id="v4r">−35°</span></div>
+    </div>
+    <div class="btnrow">
+      <button class="btn" id="b4top">Look straight down</button>
+      <button class="btn" id="b4side">Back to the hill</button>
+    </div>
+  </div>
+
+  <p>Press <em>look straight down</em>. The hill flattens into the contour map you have been
+  drawing since week two — the three-dimensional picture and the two-dimensional one are the
+  same object seen from different angles.</p>
+
+  <div class="pager">
+    <button class="btn" data-go="2">← Back</button>
+    <button class="btn solid" data-go="4">Next: practice →</button></div>
+</section>
+
+<!-- ============ STAGE 5 ============ -->
+<section class="stage" id="st4" aria-labelledby="h4">
+  <h2 id="h4">Practice</h2>
+  <p class="lede">Eight problems. Work each one on paper first — the feedback explains the
+  reasoning, not just the answer.</p>
+  <div class="score" id="scorebar">
+    <span class="big" id="scoretxt">0 of 8 answered</span>
+    <span style="color:var(--muted);font-size:.88rem" id="scorenote">Nothing is recorded or sent anywhere.</span>
+  </div>
+  <div id="probs"></div>
+  <div class="btnrow"><button class="btn" id="resetp">Reset all answers</button></div>
+  <div class="pager">
+    <button class="btn" data-go="3">← Back</button><span></span></div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><strong>Partial derivatives and the MRS</strong> — a teaching tool for Econ 2555,
+    Intermediate Microeconomics.</p>
+    <p>Martin Abel, Bowdoin College · <a href="https://martinabel.net/">martinabel.net</a> ·
+    Licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> —
+    adapt it for your own course, with attribution.</p>
+    <p>Runs entirely in your browser. Nothing is stored, recorded or sent anywhere.</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+/* ---------- utility function: Cobb-Douglas, exponents a and b ---------- */
+var A = 0.5, B = 0.5;
+function U(x,y){ return Math.pow(x,A)*Math.pow(y,B); }
+function MUx(x,y){ return A*Math.pow(x,A-1)*Math.pow(y,B); }
+function MUy(x,y){ return B*Math.pow(x,A)*Math.pow(y,B-1); }
+function MRS(x,y){ return MUx(x,y)/MUy(x,y); }
+/* y on the indifference curve through (x0,y0), at abscissa x */
+function iso(x, x0, y0){ var u = U(x0,y0); return Math.pow(u/Math.pow(x,A), 1/B); }
+
+function fmt(v,d){ d = (d===undefined)?3:d; 
+  if(!isFinite(v)) return "—";
+  return v.toFixed(d); }
+function fmt1(v){ return (Math.round(v*10)/10).toFixed(1); }
+function nice(v){ var r = Math.round(v*100)/100; return (r===Math.round(r))?String(Math.round(r)):String(r); }
+function css(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+
+/* ---------- tiny 2-D plotting helper ---------- */
+function Plot(cv, opt){
+  this.cv = cv; this.o = opt; this.ctx = cv.getContext("2d");
+  this.resize();
+}
+Plot.prototype.resize = function(){
+  var r = this.cv.getBoundingClientRect();
+  var dpr = window.devicePixelRatio || 1;
+  var h = this.o.h || 300;
+  var w = r.width || 600;
+  this.cv.width  = Math.round(w*dpr);
+  this.cv.height = Math.round(h*dpr);
+  this.cv.style.height = h+"px";
+  this.ctx.setTransform(dpr,0,0,dpr,0,0);
+  this.w = w; this.h = h;
+  this.pad = this.o.pad || {l:46,r:14,t:16,b:34};
+};
+Plot.prototype.px = function(x){
+  var p=this.pad, o=this.o;
+  return p.l + (x-o.xmin)/(o.xmax-o.xmin)*(this.w-p.l-p.r);
+};
+Plot.prototype.py = function(y){
+  var p=this.pad, o=this.o;
+  return this.h-p.b - (y-o.ymin)/(o.ymax-o.ymin)*(this.h-p.t-p.b);
+};
+Plot.prototype.ix = function(sx){
+  var p=this.pad,o=this.o;
+  return o.xmin + (sx-p.l)/(this.w-p.l-p.r)*(o.xmax-o.xmin);
+};
+Plot.prototype.iy = function(sy){
+  var p=this.pad,o=this.o;
+  return o.ymin + (this.h-p.b-sy)/(this.h-p.t-p.b)*(o.ymax-o.ymin);
+};
+Plot.prototype.clear = function(){
+  var c=this.ctx;
+  c.clearRect(0,0,this.w,this.h);
+  c.fillStyle = css("--surface"); c.fillRect(0,0,this.w,this.h);
+};
+Plot.prototype.grid = function(){
+  var c=this.ctx,o=this.o,i;
+  c.strokeStyle = css("--grid"); c.lineWidth=1;
+  for(i=Math.ceil(o.xmin);i<=o.xmax;i++){
+    c.beginPath(); c.moveTo(this.px(i),this.py(o.ymin)); c.lineTo(this.px(i),this.py(o.ymax)); c.stroke();
+  }
+  for(i=Math.ceil(o.ymin);i<=o.ymax;i++){
+    c.beginPath(); c.moveTo(this.px(o.xmin),this.py(i)); c.lineTo(this.px(o.xmax),this.py(i)); c.stroke();
+  }
+};
+Plot.prototype.axes = function(){
+  var c=this.ctx,o=this.o,i;
+  c.strokeStyle = css("--muted"); c.lineWidth=1.3;
+  c.beginPath();
+  c.moveTo(this.px(o.xmin),this.py(o.ymin)); c.lineTo(this.px(o.xmax),this.py(o.ymin));
+  c.moveTo(this.px(o.xmin),this.py(o.ymin)); c.lineTo(this.px(o.xmin),this.py(o.ymax));
+  c.stroke();
+  c.fillStyle = css("--muted");
+  c.font = "11px "+css("--sans");
+  c.textAlign="center"; c.textBaseline="top";
+  for(i=Math.ceil(o.xmin);i<=o.xmax;i++){
+    if(i===0) continue;
+    c.fillText(String(i), this.px(i), this.py(o.ymin)+6);
+  }
+  c.textAlign="right"; c.textBaseline="middle";
+  for(i=Math.ceil(o.ymin);i<=o.ymax;i++){
+    if(i===0) continue;
+    c.fillText(String(i), this.px(o.xmin)-7, this.py(i));
+  }
+  c.font = "600 12px "+css("--sans");
+  c.fillStyle = o.xcolor || css("--muted");
+  c.textAlign="right"; c.textBaseline="bottom";
+  c.fillText(o.xlabel||"", this.px(o.xmax), this.py(o.ymin)+this.pad.b-2);
+  c.save();
+  c.translate(12, this.py(o.ymax)+4);
+  c.fillStyle = o.ycolor || css("--muted");
+  c.textAlign="left"; c.textBaseline="top";
+  c.fillText(o.ylabel||"", 0, 0);
+  c.restore();
+};
+Plot.prototype.curve = function(f, color, width, dash){
+  var c=this.ctx,o=this.o,n=240,i,x,y,started=false;
+  c.save();
+  c.beginPath(); c.strokeStyle=color; c.lineWidth=width||2.2;
+  c.lineJoin="round"; c.lineCap="round";
+  if(dash) c.setLineDash(dash);
+  for(i=0;i<=n;i++){
+    x = o.xmin + (o.xmax-o.xmin)*i/n;
+    y = f(x);
+    if(!isFinite(y) || y>o.ymax*3 || y<o.ymin-(o.ymax-o.ymin)){ started=false; continue; }
+    if(!started){ c.moveTo(this.px(x),this.py(y)); started=true; }
+    else c.lineTo(this.px(x),this.py(y));
+  }
+  c.stroke(); c.restore();
+};
+Plot.prototype.seg = function(x1,y1,x2,y2,color,width,dash){
+  var c=this.ctx; c.save();
+  c.beginPath(); c.strokeStyle=color; c.lineWidth=width||1.6;
+  if(dash) c.setLineDash(dash);
+  c.moveTo(this.px(x1),this.py(y1)); c.lineTo(this.px(x2),this.py(y2));
+  c.stroke(); c.restore();
+};
+Plot.prototype.dot = function(x,y,color,r){
+  var c=this.ctx;
+  c.beginPath(); c.fillStyle=color;
+  c.arc(this.px(x),this.py(y),r||5.5,0,6.2832); c.fill();
+  c.lineWidth=2; c.strokeStyle=css("--surface"); c.stroke();
+};
+Plot.prototype.tag = function(x,y,text,color,dx,dy){
+  var c=this.ctx;
+  c.font="600 11.5px "+css("--sans");
+  c.fillStyle=color; c.textAlign="left"; c.textBaseline="middle";
+  var off=(dx===undefined)?8:dx, w=c.measureText(text).width, sx=this.px(x)+off;
+  if(sx+w > this.w-4) sx = this.px(x)-off-w;   /* flip to the left near the edge */
+  if(sx < 2) sx = 2;
+  c.fillText(text, sx, this.py(y)+((dy===undefined)?-12:dy));
+};
+
+/* =================== STAGE 1 =================== */
+var p1, s1x=document.getElementById("s1x"), s1y=document.getElementById("s1y");
+function draw1(){
+  var x=+s1x.value, y=+s1y.value;
+  document.getElementById("v1x").textContent = nice(x);
+  document.getElementById("v1y").textContent = nice(y);
+  var u=U(x,y), d=MUx(x,y);
+  document.getElementById("r1u").textContent = fmt(u,2);
+  document.getElementById("r1d").textContent = fmt(d,3);
+
+  p1.clear(); p1.grid(); p1.axes();
+  /* faint slices at other y, for context */
+  var ys=[0.5,1,2,3,4], i;
+  for(i=0;i<ys.length;i++){
+    if(Math.abs(ys[i]-y)<0.13) continue;
+    (function(yy){ p1.curve(function(xx){ return U(xx,yy); }, css("--line"), 1.2); })(ys[i]);
+  }
+  p1.curve(function(xx){ return U(xx,y); }, css("--gx"), 2.6);
+  /* tangent */
+  var span=1.9, x1=Math.max(p1.o.xmin,x-span), x2=Math.min(p1.o.xmax,x+span);
+  p1.seg(x1, u+d*(x1-x), x2, u+d*(x2-x), css("--accent"), 2, [6,4]);
+  /* drop line */
+  p1.seg(x, p1.o.ymin, x, u, css("--muted"), 1, [3,3]);
+  p1.dot(x,u,css("--gx"));
+  p1.tag(x,u,"slope = "+fmt(d,3),css("--accent"),9,-14);
+  /* which slice */
+  var c=p1.ctx;
+  c.font="600 11.5px "+css("--sans"); c.fillStyle=css("--gy");
+  c.textAlign="right"; c.textBaseline="top";
+  c.fillText("slice at y = "+nice(y), p1.w-p1.pad.r, p1.pad.t);
+}
+
+/* =================== STAGE 2 =================== */
+var p2a,p2b, s2x=document.getElementById("s2x"), s2y=document.getElementById("s2y");
+function draw2(){
+  var x=+s2x.value, y=+s2y.value;
+  document.getElementById("v2x").textContent=nice(x);
+  document.getElementById("v2y").textContent=nice(y);
+  var mx=MUx(x,y), my=MUy(x,y), u=U(x,y);
+  document.getElementById("r2x").textContent=fmt(mx,3);
+  document.getElementById("r2y").textContent=fmt(my,3);
+
+  p2a.clear(); p2a.grid(); p2a.axes();
+  p2a.curve(function(xx){return U(xx,y);}, css("--gx"), 2.6);
+  var s=1.6, a1=Math.max(0,x-s), a2=Math.min(4,x+s);
+  p2a.seg(a1,u+mx*(a1-x),a2,u+mx*(a2-x),css("--accent"),1.9,[6,4]);
+  p2a.dot(x,u,css("--gx"));
+  var c=p2a.ctx; c.font="600 11.5px "+css("--sans");
+  c.fillStyle=css("--gx"); c.textAlign="right"; c.textBaseline="top";
+  c.fillText("MUx = "+fmt(mx,3), p2a.w-p2a.pad.r, p2a.pad.t);
+  c.fillStyle=css("--muted");
+  c.fillText("y fixed at "+nice(y), p2a.w-p2a.pad.r, p2a.pad.t+16);
+
+  p2b.clear(); p2b.grid(); p2b.axes();
+  p2b.curve(function(yy){return U(x,yy);}, css("--gy"), 2.6);
+  var b1=Math.max(0,y-s), b2=Math.min(4,y+s);
+  p2b.seg(b1,u+my*(b1-y),b2,u+my*(b2-y),css("--accent"),1.9,[6,4]);
+  p2b.dot(y,u,css("--gy"));
+  c=p2b.ctx; c.font="600 11.5px "+css("--sans");
+  c.fillStyle=css("--gy"); c.textAlign="right"; c.textBaseline="top";
+  c.fillText("MUy = "+fmt(my,3), p2b.w-p2b.pad.r, p2b.pad.t);
+  c.fillStyle=css("--muted");
+  c.fillText("x fixed at "+nice(x), p2b.w-p2b.pad.r, p2b.pad.t+16);
+}
+
+/* =================== STAGE 3 =================== */
+var p3, s3x=document.getElementById("s3x"), s3y=document.getElementById("s3y");
+function draw3(){
+  var x=+s3x.value, y=+s3y.value;
+  document.getElementById("v3x").textContent=fmt1(x);
+  document.getElementById("v3y").textContent=fmt1(y);
+  var mx=MUx(x,y), my=MUy(x,y), m=mx/my;
+  document.getElementById("r3x").textContent=fmt(mx,3);
+  document.getElementById("r3y").textContent=fmt(my,3);
+  document.getElementById("r3m").textContent=fmt(m,3);
+
+  p3.clear(); p3.grid(); p3.axes();
+  /* background indifference map */
+  var levels=[0.8,1.2,1.6,2.0,2.4,2.8,3.2], i;
+  for(i=0;i<levels.length;i++){
+    (function(L){
+      p3.curve(function(xx){ return Math.pow(L/Math.pow(xx,A),1/B); }, css("--line"), 1.2);
+    })(levels[i]);
+  }
+  /* the one through the point */
+  p3.curve(function(xx){ return iso(xx,x,y); }, css("--accent"), 2.6);
+  /* tangent: slope -mx/my */
+  var sl=-m, span=2.2;
+  var x1=Math.max(p3.o.xmin,x-span), x2=Math.min(p3.o.xmax,x+span);
+  p3.seg(x1,y+sl*(x1-x),x2,y+sl*(x2-x),css("--gx"),2,[6,4]);
+  p3.dot(x,y,css("--accent"));
+  p3.tag(x,y,"MRS = "+fmt(m,2),css("--accent"),10,-13);
+  var c=p3.ctx;
+  c.font="600 11.5px "+css("--sans"); c.fillStyle=css("--muted");
+  c.textAlign="right"; c.textBaseline="top";
+  c.fillText("U = "+fmt(U(x,y),2), p3.w-p3.pad.r, p3.pad.t);
+}
+/* drag on the contour canvas */
+(function(){
+  var cv=document.getElementById("c3"), down=false;
+  function set(e){
+    var r=cv.getBoundingClientRect();
+    var t=(e.touches&&e.touches[0])||e;
+    var gx=p3.ix(t.clientX-r.left), gy=p3.iy(t.clientY-r.top);
+    gx=Math.min(6,Math.max(0.4,gx)); gy=Math.min(6,Math.max(0.4,gy));
+    s3x.value=Math.round(gx*10)/10; s3y.value=Math.round(gy*10)/10;
+    draw3();
+  }
+  cv.addEventListener("mousedown",function(e){down=true;set(e);});
+  window.addEventListener("mousemove",function(e){if(down)set(e);});
+  window.addEventListener("mouseup",function(){down=false;});
+  cv.addEventListener("touchstart",function(e){down=true;set(e);e.preventDefault();},{passive:false});
+  cv.addEventListener("touchmove",function(e){if(down){set(e);e.preventDefault();}},{passive:false});
+  cv.addEventListener("touchend",function(){down=false;});
+})();
+
+/* =================== STAGE 4 : the surface =================== */
+var cv4=document.getElementById("c4"), ctx4=cv4.getContext("2d");
+var yaw=-35*Math.PI/180, pitch=58*Math.PI/180;
+var s4x=document.getElementById("s4x"), s4y=document.getElementById("s4y"),
+    s4r=document.getElementById("s4r");
+var W4,H4;
+
+function size4(){
+  var r=cv4.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+  W4=r.width||600;
+  H4=Math.round(Math.min(420, Math.max(300, W4*0.78)));  /* keeps the hill from sitting in dead space on a phone */
+  cv4.width=Math.round(W4*dpr); cv4.height=Math.round(H4*dpr);
+  cv4.style.height=H4+"px";
+  ctx4.setTransform(dpr,0,0,dpr,0,0);
+}
+/* rotate model coords into view space: u across, v down the screen, d depth */
+function rawp(x,y,z){
+  var dx=(x-3), dy=(y-3), dz=(z-3)*0.78;      /* 0.78 = vertical exaggeration */
+  var ca=Math.cos(yaw), sa=Math.sin(yaw);
+  var rx = dx*ca - dy*sa;
+  var ry = dx*sa + dy*ca;
+  var cb=Math.cos(pitch), sb=Math.sin(pitch);
+  return { u: rx, v: -(ry*sb + dz*cb), d: ry*cb - dz*sb };
+}
+/* scale and centre so the whole surface fits the canvas at any rotation */
+var FIT={sc:40,cx:0,cy:0};
+function fit(){
+  var lo=0.12, hi=6, N=8, i, j, p,
+      minu=1e9, maxu=-1e9, minv=1e9, maxv=-1e9;
+  function note(p){
+    if(p.u<minu)minu=p.u; if(p.u>maxu)maxu=p.u;
+    if(p.v<minv)minv=p.v; if(p.v>maxv)maxv=p.v;
+  }
+  for(i=0;i<=N;i++) for(j=0;j<=N;j++){
+    var x=lo+(hi-lo)*i/N, y=lo+(hi-lo)*j/N;
+    note(rawp(x,y,U(x,y)));
+  }
+  note(rawp(hi+0.5,lo,0)); note(rawp(lo,hi+0.5,0));   /* the axis letters */
+  var mw=30, mh=24;
+  var sw=(maxu-minu)||1, sh=(maxv-minv)||1;
+  FIT.sc = Math.min((W4-2*mw)/sw, (H4-2*mh)/sh);
+  FIT.cx = W4/2 - (minu+maxu)/2*FIT.sc;
+  FIT.cy = H4/2 - (minv+maxv)/2*FIT.sc;
+}
+function proj(x,y,z){
+  var p=rawp(x,y,z);
+  return { x: FIT.cx + p.u*FIT.sc, y: FIT.cy + p.v*FIT.sc, d: p.d };
+}
+function mix(c1,c2,t){
+  function hx(c){ c=c.replace("#",""); 
+    if(c.length===3) c=c[0]+c[0]+c[1]+c[1]+c[2]+c[2];
+    return [parseInt(c.substr(0,2),16),parseInt(c.substr(2,2),16),parseInt(c.substr(4,2),16)]; }
+  var a=hx(c1), b=hx(c2);
+  return "rgb("+Math.round(a[0]+(b[0]-a[0])*t)+","+Math.round(a[1]+(b[1]-a[1])*t)+","+
+         Math.round(a[2]+(b[2]-a[2])*t)+")";
+}
+function draw4(){
+  var x0=+s4x.value, y0=+s4y.value;
+  document.getElementById("v4x").textContent=nice(x0);
+  document.getElementById("v4y").textContent=nice(y0);
+  document.getElementById("v4r").textContent=
+    (Math.round(yaw*180/Math.PI)).toString().replace("-","\u2212")+"\u00B0";
+
+  fit();
+  ctx4.clearRect(0,0,W4,H4);
+  ctx4.fillStyle=css("--surface"); ctx4.fillRect(0,0,W4,H4);
+
+  var N=22, lo=0.12, hi=6, quads=[], i,j;
+  var g=function(k){ return lo+(hi-lo)*k/N; };
+  for(i=0;i<N;i++){
+    for(j=0;j<N;j++){
+      var xa=g(i), xb=g(i+1), ya=g(j), yb=g(j+1);
+      var pA=proj(xa,ya,U(xa,ya)), pB=proj(xb,ya,U(xb,ya)),
+          pC=proj(xb,yb,U(xb,yb)), pD=proj(xa,yb,U(xa,yb));
+      var zm=(U(xa,ya)+U(xb,ya)+U(xb,yb)+U(xa,yb))/4;
+      quads.push({p:[pA,pB,pC,pD], d:(pA.d+pB.d+pC.d+pD.d)/4, z:zm});
+    }
+  }
+  quads.sort(function(a,b){ return b.d-a.d; });   /* farthest first */
+  var dark = matchMedia("(prefers-color-scheme:dark)").matches;
+  var cLow  = dark ? "#223047" : "#dbe5f0";
+  var cHigh = dark ? "#9ec2ea" : "#2f5a7e";
+  for(i=0;i<quads.length;i++){
+    var q=quads[i], t=Math.min(1,Math.max(0,q.z/6));
+    ctx4.beginPath();
+    ctx4.moveTo(q.p[0].x,q.p[0].y);
+    ctx4.lineTo(q.p[1].x,q.p[1].y);
+    ctx4.lineTo(q.p[2].x,q.p[2].y);
+    ctx4.lineTo(q.p[3].x,q.p[3].y);
+    ctx4.closePath();
+    ctx4.fillStyle=mix(cLow,cHigh,t);
+    ctx4.fill();
+    ctx4.strokeStyle=dark?"rgba(255,255,255,.07)":"rgba(0,0,0,.06)";
+    ctx4.lineWidth=1; ctx4.stroke();
+  }
+
+  function poly(pts,color,width){
+    if(pts.length<2) return;
+    ctx4.save(); ctx4.beginPath();
+    ctx4.strokeStyle=color; ctx4.lineWidth=width||2.6;
+    ctx4.lineJoin="round"; ctx4.lineCap="round";
+    ctx4.moveTo(pts[0].x,pts[0].y);
+    for(var k=1;k<pts.length;k++) ctx4.lineTo(pts[k].x,pts[k].y);
+    ctx4.stroke(); ctx4.restore();
+  }
+  /* slice at fixed y0 */
+  var ptsX=[],k;
+  for(k=0;k<=90;k++){ var xx=lo+(hi-lo)*k/90; ptsX.push(proj(xx,y0,U(xx,y0))); }
+  poly(ptsX, css("--gx"), 3);
+  /* slice at fixed x0 */
+  var ptsY=[];
+  for(k=0;k<=90;k++){ var yy=lo+(hi-lo)*k/90; ptsY.push(proj(x0,yy,U(x0,yy))); }
+  poly(ptsY, css("--gy"), 3);
+  /* contour through the point */
+  var u0=U(x0,y0), ptsC=[];
+  for(k=0;k<=120;k++){
+    var cx=lo+(hi-lo)*k/120;
+    var cy=Math.pow(u0/Math.pow(cx,A),1/B);
+    if(cy<lo||cy>hi) { if(ptsC.length>1) poly(ptsC,css("--accent"),3); ptsC=[]; continue; }
+    ptsC.push(proj(cx,cy,u0));
+  }
+  if(ptsC.length>1) poly(ptsC,css("--accent"),3);
+
+  /* the point */
+  var P=proj(x0,y0,u0);
+  ctx4.beginPath(); ctx4.arc(P.x,P.y,6,0,6.2832);
+  ctx4.fillStyle=css("--text"); ctx4.fill();
+  ctx4.lineWidth=2.5; ctx4.strokeStyle=css("--surface"); ctx4.stroke();
+
+  /* axis hints */
+  ctx4.font="600 11.5px "+css("--sans");
+  ctx4.textAlign="center"; ctx4.textBaseline="middle";
+  /* anchor each axis letter to its corner of the surface and push it outward,
+     so it never ends up hidden behind the hill at some rotations */
+  function axisTag(gx,gy,txt,color){
+    var q=proj(gx,gy,U(gx,gy));
+    var vx=q.x-W4/2, vy=q.y-H4/2, L=Math.sqrt(vx*vx+vy*vy)||1;
+    var tx=Math.min(W4-10, Math.max(10, q.x+vx/L*16));
+    var ty=Math.min(H4-10, Math.max(10, q.y+vy/L*16));
+    ctx4.fillStyle=color; ctx4.fillText(txt, tx, ty);
+  }
+  axisTag(hi,lo,"x",css("--gx"));
+  axisTag(lo,hi,"y",css("--gy"));
+  ctx4.fillStyle=css("--muted"); ctx4.textAlign="left"; ctx4.textBaseline="top";
+  ctx4.fillText("U = "+fmt(u0,2), 12, 10);
+}
+/* rotate by dragging */
+(function(){
+  var down=false, lx=0, ly=0;
+  function pt(e){ var t=(e.touches&&e.touches[0])||e; return {x:t.clientX,y:t.clientY}; }
+  function start(e){ down=true; var p=pt(e); lx=p.x; ly=p.y; }
+  function move(e){
+    if(!down) return;
+    var p=pt(e);
+    yaw += (p.x-lx)*0.01;
+    pitch = Math.min(1.52, Math.max(0.05, pitch - (p.y-ly)*0.008));
+    lx=p.x; ly=p.y;
+    while(yaw>Math.PI) yaw-=2*Math.PI;
+    while(yaw<-Math.PI) yaw+=2*Math.PI;
+    s4r.value = Math.round(yaw*180/Math.PI);
+    draw4();
+  }
+  cv4.addEventListener("mousedown",start);
+  window.addEventListener("mousemove",move);
+  window.addEventListener("mouseup",function(){down=false;});
+  cv4.addEventListener("touchstart",function(e){start(e);e.preventDefault();},{passive:false});
+  cv4.addEventListener("touchmove",function(e){move(e);if(down)e.preventDefault();},{passive:false});
+  cv4.addEventListener("touchend",function(){down=false;});
+})();
+s4r.addEventListener("input",function(){ yaw=(+s4r.value)*Math.PI/180; draw4(); });
+document.getElementById("b4top").addEventListener("click",function(){
+  animate(1.5707, 0);          /* yaw 0 → x to the right, y up: the stage-3 picture */
+});
+document.getElementById("b4side").addEventListener("click",function(){
+  animate(58*Math.PI/180, -35*Math.PI/180);
+});
+function animate(tp,ty){
+  var p0=pitch, y0=yaw, t0=performance.now();
+  /* shortest way round */
+  var dy=ty-y0; while(dy>Math.PI) dy-=2*Math.PI; while(dy<-Math.PI) dy+=2*Math.PI;
+  function step(now){
+    var k=Math.min(1,(now-t0)/450);
+    var e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    pitch=p0+(tp-p0)*e; yaw=y0+dy*e;
+    s4r.value=Math.round(yaw*180/Math.PI);
+    draw4();
+    if(k<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* =================== predict-and-reveal =================== */
+var QA = {
+  q1:{ right:0,
+       y:"Steeper. At x = 4 the slope climbs from 0.25 to 0.50 when y goes from 1 to 4.",
+       n:"Not quite — it gets <em>steeper</em>. At x = 4 the slope climbs from 0.25 to 0.50.",
+       why:"∂U/∂x = ½ x<sup>−1/2</sup> y<sup>1/2</sup> has y in it, so the slope along the "+
+            "x-slice depends on where y is frozen. Economically: having more y makes an extra "+
+            "unit of x more valuable at the margin. This is the first sign that the two "+
+            "partials are not independent of each other.",
+       set:function(){ s1x.value=4; s1y.value=4; draw1(); } },
+  q2:{ right:1,
+       y:"It falls — from 0.50 at x = 1 down to 0.25 at x = 4.",
+       n:"It <em>falls</em> — from 0.50 at x = 1 down to 0.25 at x = 4.",
+       why:"This is diminishing marginal utility, and you can read it straight off the "+
+            "exponent: x<sup>−1/2</sup> shrinks as x grows. On the graph, the slice flattens "+
+            "out as you move right — each additional unit of x adds less than the one before.",
+       set:function(){ s2x.value=4; s2y.value=1; draw2(); } },
+  q3:{ right:1,
+       y:"Flatter. MRS = y/x, so moving right (x up, y down) drives it down.",
+       n:"It gets <em>flatter</em>. MRS = y/x, so moving right — x up and y down — drives it down.",
+       why:"This is diminishing MRS, and it is a different statement from diminishing marginal "+
+            "utility even though both are true here. It says that the more x you already have, "+
+            "the less y you will give up for another unit of it. That is what makes "+
+            "indifference curves bow in toward the origin.",
+       set:function(){ s3x.value=5.5; s3y.value=0.8; draw3(); } }
+};
+Array.prototype.forEach.call(document.querySelectorAll(".predict"), function(box){
+  var key = box.getAttribute("data-q"), spec = QA[key];
+  var fb = document.getElementById("fb-"+key);
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"), function(b){
+    b.addEventListener("click", function(){
+      var a = +b.getAttribute("data-a"), ok = (a===spec.right);
+      Array.prototype.forEach.call(box.querySelectorAll(".opt"), function(o){
+        o.disabled = true;
+        if(+o.getAttribute("data-a")===spec.right) o.classList.add("right");
+      });
+      if(!ok) b.classList.add("wrong");
+      fb.innerHTML = '<span class="verdict '+(ok?"y":"n")+'">'+
+        (ok?spec.y:spec.n)+'</span><p style="margin:.45rem 0 0">'+spec.why+'</p>'+
+        '<div class="btnrow"><button class="btn" type="button">Show me on the graph</button></div>';
+      fb.classList.add("on");
+      fb.querySelector("button").addEventListener("click", function(){
+        spec.set();
+        this.textContent = "Done — look at the figure above";
+        this.disabled = true;
+      });
+    });
+  });
+});
+
+/* =================== practice =================== */
+var PROBS = [
+  { tag:"Marginal utility",
+    given:"U(x, y) = x<sup>1/2</sup> y<sup>1/2</sup>, at the bundle (x, y) = (4, 1)",
+    q:"What is MU<sub>x</sub>?",
+    opts:["1/4","1/2","1","2"], right:0,
+    why:"MU<sub>x</sub> = ½ x<sup>−1/2</sup> y<sup>1/2</sup>. At (4, 1): ½ · 4<sup>−1/2</sup> · 1 "+
+        "= ½ · ½ = 1/4. The common slip is forgetting that the exponent on x becomes "+
+        "−1/2, not +1/2." },
+  { tag:"Marginal utility",
+    given:"U(x, y) = x<sup>1/2</sup> y<sup>1/2</sup>, at (4, 1)",
+    q:"And MU<sub>y</sub>?",
+    opts:["1/4","1/2","1","4"], right:2,
+    why:"MU<sub>y</sub> = ½ x<sup>1/2</sup> y<sup>−1/2</sup> = ½ · 2 · 1 = 1. Note how different "+
+        "it is from MU<sub>x</sub> at the same bundle — with little y and plenty of x, another "+
+        "unit of y is worth far more at the margin." },
+  { tag:"MRS",
+    given:"U(x, y) = x<sup>1/2</sup> y<sup>1/2</sup>, at (4, 1)",
+    q:"What is the MRS?",
+    opts:["4","1/4","1/2","2"], right:1,
+    why:"MRS = MU<sub>x</sub>/MU<sub>y</sub> = (1/4)/1 = 1/4. For this utility function the "+
+        "ratio always simplifies to y/x, which you can check: 1/4. You would give up a quarter "+
+        "unit of y for one more x." },
+  { tag:"MRS",
+    given:"U(x, y) = x<sup>1/3</sup> y<sup>2/3</sup>, at (1, 1)",
+    q:"What is the MRS?",
+    opts:["2","1","1/2","1/3"], right:2,
+    why:"MU<sub>x</sub> = (1/3)x<sup>−2/3</sup>y<sup>2/3</sup> and MU<sub>y</sub> = "+
+        "(2/3)x<sup>1/3</sup>y<sup>−1/3</sup>, so MRS = (1/3)y / ((2/3)x) = y/(2x) = 1/2. "+
+        "In general for x<sup>a</sup>y<sup>b</sup> the MRS is (a/b)·(y/x) — worth memorising." },
+  { tag:"Perfect substitutes",
+    given:"U(x, y) = 2x + 3y",
+    q:"What is the MRS at the bundle (5, 5)?",
+    opts:["2/3","3/2","5","It depends on the bundle"], right:0,
+    why:"MU<sub>x</sub> = 2 and MU<sub>y</sub> = 3 everywhere — neither depends on x or y. "+
+        "So MRS = 2/3 at every bundle, which is exactly why the indifference curves are "+
+        "straight lines rather than bowed." },
+  { tag:"Quasi-linear",
+    given:"U(x, y) = x<sup>1/2</sup> + y, at (4, 2)",
+    q:"What is the MRS?",
+    opts:["1/4","1/2","2","4"], right:0,
+    why:"MU<sub>x</sub> = ½x<sup>−1/2</sup> = 1/4 and MU<sub>y</sub> = 1, so MRS = 1/4. "+
+        "Notice y has dropped out entirely: for quasi-linear preferences the MRS depends on x "+
+        "alone, so indifference curves are vertical shifts of one another." },
+  { tag:"Reading the condition",
+    given:"A consumer at her optimum faces prices p<sub>x</sub> = 2 and p<sub>y</sub> = 8.",
+    q:"What must her MRS be at that bundle?",
+    opts:["4","1/4","16","Not enough information"], right:1,
+    why:"At an interior optimum MRS = p<sub>x</sub>/p<sub>y</sub> = 2/8 = 1/4. The sentence "+
+        "behind the algebra: the rate at which she is <em>willing</em> to trade equals the rate "+
+        "at which the market <em>lets</em> her trade. Flipping the ratio is the classic error." },
+  { tag:"Concept",
+    given:"Along a single indifference curve of a Cobb–Douglas utility function.",
+    q:"Moving right along the curve — more x, less y — the MRS…",
+    opts:["rises","falls","stays constant","can do either"], right:1,
+    why:"MRS = (a/b)(y/x). Moving right raises x and lowers y, so the ratio falls on both "+
+        "counts. This is diminishing MRS — the reason indifference curves bow in toward the "+
+        "origin — and it is a claim about willingness to trade, not about the level of utility." }
+];
+var answered = {};
+function buildProbs(){
+  var host=document.getElementById("probs");
+  host.innerHTML="";
+  PROBS.forEach(function(P,idx){
+    var d=document.createElement("div");
+    d.className="prob";
+    var html='<div class="tag">'+P.tag+'</div>'+
+             '<div class="qt">'+P.q+'</div>'+
+             '<div class="given">'+P.given+'</div><div class="opts"></div>'+
+             '<div class="fb" id="pfb-'+idx+'"></div>';
+    d.innerHTML=html;
+    var row=d.querySelector(".opts");
+    P.opts.forEach(function(o,k){
+      var b=document.createElement("button");
+      b.className="opt"; b.type="button"; b.innerHTML=o;
+      b.addEventListener("click",function(){
+        if(answered[idx]!==undefined) return;
+        answered[idx]= (k===P.right);
+        Array.prototype.forEach.call(row.children,function(c,ci){
+          c.disabled=true;
+          if(ci===P.right) c.classList.add("right");
+        });
+        if(k!==P.right) b.classList.add("wrong");
+        var fb=d.querySelector(".fb");
+        fb.innerHTML='<span class="verdict '+(k===P.right?"y":"n")+'">'+
+          (k===P.right?"Correct.":"Not this one.")+'</span> '+P.why;
+        fb.classList.add("on");
+        updateScore();
+      });
+      row.appendChild(b);
+    });
+    host.appendChild(d);
+  });
+}
+function updateScore(){
+  var keys=Object.keys(answered), n=keys.length, right=0;
+  keys.forEach(function(k){ if(answered[k]) right++; });
+  var t=document.getElementById("scoretxt");
+  var note=document.getElementById("scorenote");
+  if(n===0){ t.textContent="0 of "+PROBS.length+" answered";
+             note.textContent="Nothing is recorded or sent anywhere."; return; }
+  t.textContent=right+" of "+n+" correct";
+  note.textContent = (n<PROBS.length)
+    ? (PROBS.length-n)+" left to go."
+    : (right===PROBS.length ? "All eight. Go and do the problem set."
+       : "Re-read the explanations on the ones you missed, then try the problem set.");
+}
+document.getElementById("resetp").addEventListener("click",function(){
+  answered={}; buildProbs(); updateScore();
+  document.getElementById("scorebar").scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+/* =================== stage navigation =================== */
+var TITLES=["The slice","Marginal utility","The MRS","The hill","Practice"];
+var visited={0:true}, current=0;
+function buildNav(){
+  var row=document.getElementById("stagerow");
+  row.innerHTML="";
+  TITLES.forEach(function(t,i){
+    var b=document.createElement("button");
+    b.className="sbtn"; b.type="button";
+    b.innerHTML='<span class="n">'+(i+1)+'</span>'+t;
+    b.addEventListener("click",function(){ go(i); });
+    row.appendChild(b);
+  });
+  syncNav();
+}
+function syncNav(){
+  var row=document.getElementById("stagerow");
+  Array.prototype.forEach.call(row.children,function(b,i){
+    b.setAttribute("aria-current", i===current?"true":"false");
+    if(visited[i] && i!==current) b.classList.add("done"); else b.classList.remove("done");
+  });
+}
+function go(i){
+  current=i; visited[i]=true;
+  for(var k=0;k<TITLES.length;k++){
+    document.getElementById("st"+k).classList.toggle("on", k===i);
+  }
+  syncNav();
+  window.scrollTo({top:0,behavior:"smooth"});
+  redrawAll();
+  if(i===3) setTimeout(function(){ size4(); draw4(); },30);
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-go]"),function(b){
+  b.addEventListener("click",function(){ go(+b.getAttribute("data-go")); });
+});
+
+/* =================== boot =================== */
+function redrawAll(){
+  if(p1){ p1.resize(); draw1(); }
+  if(p2a){ p2a.resize(); p2b.resize(); draw2(); }
+  if(p3){ p3.resize(); draw3(); }
+  size4(); draw4();
+}
+var booted=false;
+function boot(){
+  if(booted) return; booted=true;
+  p1 = new Plot(document.getElementById("c1"),
+    {xmin:0,xmax:4,ymin:0,ymax:4.2,h:340,xlabel:"x",ylabel:"U",
+     xcolor:css("--gx"),ycolor:css("--muted")});
+  p2a = new Plot(document.getElementById("c2a"),
+    {xmin:0,xmax:4,ymin:0,ymax:4.2,h:260,xlabel:"x",ylabel:"U",
+     xcolor:css("--gx"),ycolor:css("--muted"),pad:{l:38,r:12,t:14,b:30}});
+  p2b = new Plot(document.getElementById("c2b"),
+    {xmin:0,xmax:4,ymin:0,ymax:4.2,h:260,xlabel:"y",ylabel:"U",
+     xcolor:css("--gy"),ycolor:css("--muted"),pad:{l:38,r:12,t:14,b:30}});
+  p3 = new Plot(document.getElementById("c3"),
+    {xmin:0,xmax:6,ymin:0,ymax:6,h:360,xlabel:"x",ylabel:"y",
+     xcolor:css("--gx"),ycolor:css("--gy")});
+  size4();
+  [s1x,s1y].forEach(function(s){ s.addEventListener("input",draw1); });
+  [s2x,s2y].forEach(function(s){ s.addEventListener("input",draw2); });
+  [s3x,s3y].forEach(function(s){ s.addEventListener("input",draw3); });
+  [s4x,s4y].forEach(function(s){ s.addEventListener("input",draw4); });
+  buildNav(); buildProbs(); updateScore();
+  redrawAll();
+}
+var rt;
+window.addEventListener("resize",function(){
+  clearTimeout(rt); rt=setTimeout(redrawAll,120);
+});
+if(window.matchMedia){
+  var mq=window.matchMedia("(prefers-color-scheme:dark)");
+  if(mq.addEventListener) mq.addEventListener("change",redrawAll);
+}
+document.addEventListener("DOMContentLoaded",boot);
+if(document.readyState!=="loading") boot();
+</script>
+</body>
+</html>
