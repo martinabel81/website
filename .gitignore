@@ -1,0 +1,9 @@
+# Local working files - never published
+papers/
+podcast/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
+desktop.ini
