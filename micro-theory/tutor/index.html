@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course tutor | Micro Theory | Martin Abel</title>
+<meta name="description" content="An experimental tutor for Econ 2555 that answers from the course's own lecture materials. Anonymous, nothing stored.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<style>
+.t-head{padding-top:48px;max-width:68ch}
+.t-head h1{margin-bottom:.5rem}
+.t-head .lede{color:var(--muted)}
+.scope{border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1.4rem 0;max-width:68ch;font-size:.93rem}
+.scope strong{font-family:var(--serif)}
+.scope p{margin:.3rem 0 0}
+
+.chat{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+  box-shadow:var(--shadow);margin:24px 0;display:flex;flex-direction:column;min-height:440px}
+.log{flex:1 1 auto;padding:20px;overflow-y:auto;max-height:58vh}
+.msg{margin:0 0 18px;max-width:70ch}
+.msg .who{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;font-weight:600;
+  color:var(--muted);margin-bottom:.3rem}
+.msg.me .who{color:var(--accent)}
+.msg .body p{margin:.5rem 0;max-width:none}
+.msg .body p:first-child{margin-top:0}
+.msg .body ul,.msg .body ol{margin:.5rem 0;padding-left:1.3rem}
+.msg .body code{background:var(--chip);padding:1px 5px;border-radius:4px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+.msg .body pre{background:var(--chip);padding:.7rem .9rem;border-radius:8px;overflow-x:auto}
+.msg .body pre code{background:none;padding:0}
+.msg.me .body{color:var(--text)}
+.hint{color:var(--muted);font-size:.93rem}
+.starters{display:flex;flex-wrap:wrap;gap:8px;margin-top:.8rem}
+.starter{border:1px solid var(--line);background:var(--chip);color:var(--text);border-radius:999px;
+  padding:6px 13px;font:inherit;font-size:.85rem;cursor:pointer;text-align:left}
+.starter:hover{border-color:var(--accent)}
+
+.composer{border-top:1px solid var(--line);padding:14px 16px;display:flex;gap:10px;align-items:flex-end}
+.composer textarea{flex:1 1 auto;resize:none;border:1px solid var(--line);border-radius:8px;
+  padding:10px 12px;font:inherit;background:var(--bg);color:var(--text);min-height:44px;max-height:160px}
+.composer textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.composer .btn{height:40px}
+.composer .btn[disabled]{opacity:.5;cursor:default}
+.pass{display:flex;gap:8px;align-items:center;padding:0 16px 12px;font-size:.88rem;color:var(--muted)}
+.pass input{border:1px solid var(--line);border-radius:6px;padding:5px 9px;font:inherit;
+  background:var(--bg);color:var(--text);max-width:190px}
+.err{color:var(--no, #9c2d2d);font-size:.9rem;padding:0 16px 12px}
+.cursor::after{content:"\25CF";margin-left:2px;opacity:.45;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.cursor::after{animation:none}}
+.foot-note{color:var(--muted);font-size:.88rem;max-width:68ch}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav wrap">
+    <a class="brand" href="../../">Martin Abel</a>
+    <ul class="nav-links">
+      <li><a href="../../#about">About</a></li>
+      <li><a href="../../#research">Research</a></li>
+      <li><a href="../../#teaching">Teaching</a></li>
+      <li><a href="../../#students">Student Research</a></li>
+      <li><a href="../" aria-current="page">Micro Theory</a></li>
+      <li><a href="../../assets/Martin-Abel_CV.pdf" target="_blank" rel="noopener">CV</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="t-head">
+    <h1>Course tutor</h1>
+    <p class="lede">Ask about the course material and get an answer built from
+    this course's own lectures, in this course's notation.</p>
+  </div>
+
+  <div class="scope">
+    <strong>What it knows, and what it does not</strong>
+    <p id="scope-text">Loading&hellip;</p>
+    <p>It will not hand over a final answer to a problem until you have made an
+    attempt, and it will tell you when a question falls outside the material it
+    has. If it contradicts the lectures, trust the lectures and let me know.</p>
+  </div>
+
+  <div class="chat">
+    <div class="log" id="log" aria-live="polite">
+      <div class="msg">
+        <div class="who">Tutor</div>
+        <div class="body">
+          <p>Ask me something about utility, indifference curves, the MRS, budget
+          constraints or optimal choice. If you are stuck on a problem, tell me
+          what you have tried and we will work from there.</p>
+          <div class="starters">
+            <button class="starter" type="button">Why does a monotonic transformation preserve preferences?</button>
+            <button class="starter" type="button">What is the MRS and why is it a ratio?</button>
+            <button class="starter" type="button">Where does the tangency condition come from?</button>
+            <button class="starter" type="button">When does tangency fail?</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="err" id="err" hidden></div>
+    <div class="pass" id="passrow" hidden>
+      <label for="pass">Class passphrase</label>
+      <input id="pass" type="text" autocomplete="off" spellcheck="false">
+    </div>
+    <form class="composer" id="composer">
+      <textarea id="input" rows="1" placeholder="Ask a question, or say what you have tried&hellip;"
+        aria-label="Your question" maxlength="2000"></textarea>
+      <button class="btn solid" id="send" type="submit">Send</button>
+    </form>
+  </div>
+
+  <p class="foot-note">Nothing you type is stored or sent anywhere but to the
+  model that answers you, and the conversation disappears when you close the tab.
+  There are no accounts and nothing to sign in to. This is an experiment, so
+  treat its answers the way you would treat a confident classmate's: worth
+  listening to, worth checking.</p>
+</main>
+
+<footer class="footer wrap">
+  <span>&copy; <span id="yr">2026</span> Martin Abel</span>
+  <span><a href="../">Back to Micro Theory</a></span>
+</footer>
+
+<script>
+/* ------------------------------------------------------------------
+   Set this to the Worker's URL after deploying it.
+   ------------------------------------------------------------------ */
+const WORKER_URL = "PASTE_YOUR_WORKER_URL_HERE";
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+const log = document.getElementById("log");
+const input = document.getElementById("input");
+const send = document.getElementById("send");
+const errBox = document.getElementById("err");
+const passRow = document.getElementById("passrow");
+const passInput = document.getElementById("pass");
+let history = [];
+let busy = false;
+
+const configured = WORKER_URL && !WORKER_URL.startsWith("PASTE_");
+
+function showError(text) {
+  errBox.textContent = text;
+  errBox.hidden = !text;
+}
+
+/* Minimal markdown: paragraphs, lists, bold, italic, inline and block code.
+   Deliberately small — everything is escaped first, so nothing the model
+   returns can inject markup. */
+function render(md) {
+  const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  const blocks = esc(md).split(/\n{2,}/);
+  return blocks.map((b) => {
+    if (/^```/.test(b)) return "<pre><code>" + b.replace(/^```\w*\n?|```$/g, "") + "</code></pre>";
+    const inline = (s) => s
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+    const lines = b.split("\n");
+    if (lines.every((l) => /^\s*[-*] /.test(l))) {
+      return "<ul>" + lines.map((l) => "<li>" + inline(l.replace(/^\s*[-*] /, "")) + "</li>").join("") + "</ul>";
+    }
+    if (lines.every((l) => /^\s*\d+[.)] /.test(l))) {
+      return "<ol>" + lines.map((l) => "<li>" + inline(l.replace(/^\s*\d+[.)] /, "")) + "</li>").join("") + "</ol>";
+    }
+    return "<p>" + inline(b.replace(/\n/g, "<br>")) + "</p>";
+  }).join("");
+}
+
+function addMessage(who, isMe) {
+  const d = document.createElement("div");
+  d.className = "msg" + (isMe ? " me" : "");
+  d.innerHTML = '<div class="who"></div><div class="body"></div>';
+  d.querySelector(".who").textContent = who;
+  log.appendChild(d);
+  log.scrollTop = log.scrollHeight;
+  return d.querySelector(".body");
+}
+
+async function ask(question) {
+  if (busy) return;
+  if (!configured) {
+    showError("The tutor is not connected yet. The Worker URL still needs to be set in this page.");
+    return;
+  }
+  busy = true;
+  send.disabled = true;
+  showError("");
+
+  addMessage("You", true).innerHTML = render(question);
+  const out = addMessage("Tutor", false);
+  out.classList.add("cursor");
+  let answer = "";
+
+  try {
+    const res = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: question, history, passphrase: passInput.value || undefined }),
+    });
+
+    if (!res.ok) {
+      let msg = "Something went wrong. Try again in a moment.";
+      try { const j = await res.json(); if (j.error) msg = j.error; } catch {}
+      if (res.status === 401) passRow.hidden = false;
+      out.closest(".msg").remove();
+      showError(msg);
+      return;
+    }
+
+    const reader = res.body.getReader();
+    const dec = new TextDecoder();
+    let buf = "";
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      const frames = buf.split("\n\n");
+      buf = frames.pop() || "";
+      for (const f of frames) {
+        const dataLine = f.split("\n").find((l) => l.startsWith("data: "));
+        if (!dataLine) continue;
+        try {
+          const payload = JSON.parse(dataLine.slice(6));
+          if (payload.text) {
+            answer += payload.text;
+            out.innerHTML = render(answer);
+            log.scrollTop = log.scrollHeight;
+          }
+        } catch {}
+      }
+    }
+
+    if (!answer) {
+      showError("The tutor did not return anything. Try rephrasing the question.");
+      out.closest(".msg").remove();
+    } else {
+      history.push({ role: "user", content: question });
+      history.push({ role: "assistant", content: answer });
+      history = history.slice(-12);
+    }
+  } catch {
+    out.closest(".msg").remove();
+    showError("Could not reach the tutor. Check your connection and try again.");
+  } finally {
+    out.classList.remove("cursor");
+    busy = false;
+    send.disabled = false;
+    input.focus();
+  }
+}
+
+document.getElementById("composer").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const q = input.value.trim();
+  if (!q) return;
+  input.value = "";
+  input.style.height = "auto";
+  ask(q);
+});
+
+input.addEventListener("input", () => {
+  input.style.height = "auto";
+  input.style.height = Math.min(160, input.scrollHeight) + "px";
+});
+input.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    document.getElementById("composer").requestSubmit();
+  }
+});
+log.addEventListener("click", (e) => {
+  if (e.target.classList.contains("starter")) ask(e.target.textContent.trim());
+});
+
+/* Ask the Worker what it has loaded, so the scope note is never out of date. */
+(async function describeScope() {
+  const el = document.getElementById("scope-text");
+  if (!configured) {
+    el.textContent = "The tutor is not connected yet.";
+    return;
+  }
+  try {
+    const r = await fetch(WORKER_URL, { method: "GET" });
+    const j = await r.json();
+    const names = (j.lectures || []).map((s) => s.replace(/^0?(\d+)_/, "Lecture $1: ").replace(/_/g, " "));
+    el.textContent = names.length
+      ? "It has been given " + names.join(" and ") + ". Anything outside that it will answer from general theory, and say so."
+      : "No course material has been loaded yet.";
+  } catch {
+    el.textContent = "It answers from the Econ 2555 lecture materials that have been loaded so far.";
+  }
+})();
+</script>
+</body>
+</html>
