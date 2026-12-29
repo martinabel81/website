@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preferences and Indifference Curves — Interactive Tool</title>
+<meta name="claude:search" content="An interactive teaching tool for intermediate microeconomics. The reader works through the preference relations and the assumptions on them, chains comparisons to see where transitivity does and does not apply, steps through the proof that one person's indifference curves cannot cross, compares five kinds of preferences on one set of axes, and tests convexity by mixing two bundles. Practice problems throughout. Also called a preferences explorer or an indifference curve tool.">
+<meta name="description" content="An interactive, self-paced tool for intermediate microeconomics: preference relations, the assumptions behind them, indifference curves and what their shape encodes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --text:#1d2329; --muted:#5d6670; --line:#e4e1da;
+  --accent:#23446b; --accent-soft:#e7edf4; --chip:#f1efe9;
+  --serif:"Source Serif 4",Georgia,serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --radius:10px; --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.05);
+  --gx:#b4561f; --gy:#1f6f66; --ok:#1f6f45; --no:#9c2d2d;
+  --grid:#eceae4;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14171b;--surface:#1c2026;--text:#e6e8eb;--muted:#9aa3ad;--line:#2c3239;
+    --accent:#8fb4e0;--accent-soft:#1f2a37;--chip:#232830;--shadow:none;
+    --gx:#e8955d;--gy:#63bdb0;--ok:#6cc08d;--no:#e08a8a;--grid:#262c33;}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.25;margin:0}
+a{color:var(--accent)}
+.wrap{max-width:880px;margin:0 auto;padding:0 1.1rem}
+header.top{border-bottom:1px solid var(--line);background:var(--surface)}
+header.top .wrap{padding-top:1.6rem;padding-bottom:1.4rem}
+h1{font-size:1.55rem;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:.45rem 0 0;font-size:.97rem;max-width:62ch}
+.crumb{font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);
+  font-weight:600;margin-bottom:.5rem}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--accent)}
+nav.stages{position:sticky;top:0;z-index:20;background:var(--bg);
+  border-bottom:1px solid var(--line);margin-bottom:1.6rem}
+.stagerow{display:flex;gap:.4rem;overflow-x:auto;padding:.6rem 1.1rem;
+  max-width:880px;margin:0 auto;scrollbar-width:none}
+.stagerow::-webkit-scrollbar{display:none}
+.sbtn{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);
+  color:var(--muted);border-radius:999px;padding:.34rem .78rem;font-size:.84rem;
+  font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap;
+  display:flex;align-items:center;gap:.4rem;transition:.15s}
+.sbtn:hover{border-color:var(--accent);color:var(--text)}
+.sbtn .n{display:inline-flex;align-items:center;justify-content:center;
+  width:1.15rem;height:1.15rem;border-radius:50%;background:var(--chip);
+  font-size:.7rem;font-weight:600;color:var(--muted)}
+.sbtn[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sbtn[aria-current="true"] .n{background:rgba(255,255,255,.25);color:#fff}
+.sbtn.done .n{background:var(--ok);color:#fff}
+.sbtn[aria-current="true"].done .n{background:rgba(255,255,255,.3);color:#fff}
+.stage{display:none;animation:fade .25s ease}
+.stage.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font-size:1.3rem;margin-bottom:.5rem}
+.lede{color:var(--muted);margin:.4rem 0 1.3rem;max-width:64ch}
+p{margin:.9rem 0;max-width:64ch}
+.sechead{font-family:var(--serif);font-size:1.1rem;font-weight:600;
+  margin:2.2rem 0 .2rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.sechead.plain{border-top:none;padding-top:0;margin-top:1.8rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:1.1rem;margin:1.2rem 0}
+.card h3{font-size:1.02rem;margin-bottom:.5rem}
+.card .cap{margin-top:0;font-size:.92rem;color:var(--muted)}
+.figwrap{position:relative;width:100%}
+canvas{display:block;width:100%;border-radius:8px;touch-action:pan-y}
+canvas.grab{cursor:grab;touch-action:none}
+canvas.grab:active{cursor:grabbing}
+.ctrls{display:flex;flex-direction:column;gap:.75rem;margin-top:.9rem;
+  padding-top:.9rem;border-top:1px solid var(--line)}
+.ctrl{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem}
+.ctrl label{font-size:.88rem;font-weight:500;white-space:nowrap}
+.ctrl .val{font-variant-numeric:tabular-nums;font-size:.88rem;font-weight:600;
+  min-width:3.2rem;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;
+  background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--line);border-radius:2px}
+input[type=range]::-moz-range-track{height:4px;background:var(--line);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;
+  border-radius:50%;background:var(--accent);margin-top:-6.5px;border:2px solid var(--surface);
+  box-shadow:0 1px 3px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;
+  background:var(--accent);border:2px solid var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.ctrl.cx input[type=range]::-webkit-slider-thumb{background:var(--gx)}
+.ctrl.cx input[type=range]::-moz-range-thumb{background:var(--gx)}
+.ctrl.cy input[type=range]::-webkit-slider-thumb{background:var(--gy)}
+.ctrl.cy input[type=range]::-moz-range-thumb{background:var(--gy)}
+.ctrl.cx label,.ctrl.cx .val{color:var(--gx)}
+.ctrl.cy label,.ctrl.cy .val{color:var(--gy)}
+.math{font-family:var(--serif);font-size:1.02rem;line-height:1.9}
+.readout{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 0}
+.rbox{flex:1 1 150px;border:1px solid var(--line);border-radius:8px;padding:.6rem .75rem;
+  background:var(--bg)}
+.rbox .k{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);font-weight:600;display:block;margin-bottom:.15rem}
+.rbox .v{font-family:var(--serif);font-size:1.12rem;font-weight:600;
+  font-variant-numeric:tabular-nums}
+.rbox .f{font-size:.76rem;color:var(--muted);font-family:var(--serif);margin-top:.1rem}
+.rbox.bx{border-left:3px solid var(--gx)} .rbox.bx .v{color:var(--gx)}
+.rbox.by{border-left:3px solid var(--gy)} .rbox.by .v{color:var(--gy)}
+.rbox.ba{border-left:3px solid var(--accent)} .rbox.ba .v{color:var(--accent)}
+.rbox.wide{flex:1 1 100%}
+.verdictbar{margin:.9rem 0 0;padding:.65rem .85rem;border-radius:8px;font-size:.93rem;
+  background:var(--accent-soft);border:1px solid var(--line)}
+.verdictbar strong{font-family:var(--serif)}
+.predict{background:var(--accent-soft);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1rem 1.1rem;margin:1.3rem 0}
+.predict .q{font-family:var(--serif);font-size:1.04rem;font-weight:600;margin-bottom:.2rem}
+.predict .hint{font-size:.87rem;color:var(--muted);margin:.25rem 0 .8rem}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opt{border:1px solid var(--line);background:var(--surface);color:var(--text);
+  border-radius:999px;padding:.42rem .95rem;font-size:.89rem;font-weight:500;
+  cursor:pointer;font-family:inherit;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.opt.wrong{background:var(--no);border-color:var(--no);color:#fff;opacity:1}
+.fb{margin-top:.85rem;padding-top:.8rem;border-top:1px solid var(--line);
+  font-size:.93rem;display:none}
+.fb.on{display:block}
+.fb .verdict{font-weight:600;font-family:var(--serif);font-size:1rem}
+.fb .verdict.y{color:var(--ok)} .fb .verdict.n{color:var(--no)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);
+  border-radius:8px;padding:.45rem .9rem;font-size:.88rem;font-weight:500;
+  cursor:pointer;font-family:inherit;transition:.15s}
+.btn:hover{border-color:var(--accent)}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.solid:hover{opacity:.9}
+.btnrow{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;
+  margin:2.2rem 0 1rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.key{border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1.2rem 0}
+.key strong{font-family:var(--serif)}
+.key p{margin:.3rem 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.82rem;color:var(--muted);
+  margin-top:.6rem}
+.legend span{display:flex;align-items:center;gap:.35rem}
+.sw{width:15px;height:3px;border-radius:2px;display:inline-block}
+.prob{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+  padding:1rem 1.1rem;margin:.9rem 0;box-shadow:var(--shadow)}
+.prob .tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;
+  color:var(--muted);font-weight:600}
+.prob .qt{font-family:var(--serif);font-size:1.04rem;margin:.35rem 0 .3rem}
+.prob .given{font-family:var(--serif);color:var(--muted);font-size:.95rem;margin-bottom:.75rem}
+.score{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;
+  background:var(--chip);border-radius:var(--radius);padding:.7rem 1rem;margin:1.2rem 0}
+.score .big{font-family:var(--serif);font-weight:600;font-size:1.1rem}
+.miniscore{font-size:.85rem;color:var(--muted);margin:.7rem 0 0;font-weight:500}
+footer.site{border-top:1px solid var(--line);margin-top:3rem;background:var(--surface)}
+footer.site .wrap{padding:1.4rem 1.1rem;font-size:.85rem;color:var(--muted)}
+footer.site p{margin:.3rem 0;max-width:none}
+sup{font-size:.72em}
+.nowrap{white-space:nowrap}
+.prefrow{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .9rem}
+</style>
+<style>
+/* extras for this module */
+.relrow{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .9rem}
+.steps{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.steptext{margin:.9rem 0 0;padding:.7rem .9rem;border-radius:8px;background:var(--accent-soft);
+  border:1px solid var(--line);font-size:.95rem;min-height:3.1rem}
+.steptext .stepno{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;font-weight:600;
+  color:var(--muted);display:block;margin-bottom:.2rem}
+.btn:disabled{opacity:.4;cursor:default;box-shadow:none}
+table.rel{border-collapse:collapse;margin:1rem 0;font-size:.95rem;width:100%;max-width:60ch}
+table.rel th,table.rel td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line)}
+table.rel th{font-family:var(--serif);font-weight:600}
+table.rel td:first-child{font-family:var(--serif);font-size:1.05rem;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="crumb"><a href="../">Micro Theory</a> &middot; Econ 2555 &middot; Lecture 2</div>
+    <h1>Preferences and indifference curves</h1>
+    <p class="sub">Four assumptions, and what each one does to the picture. The payoff
+    is that the shape of a curve turns out to carry the whole content of a preference.
+    Five stages, with practice at the end of each.</p>
+  </div>
+</header>
+
+<nav class="stages" aria-label="Sections">
+  <div class="stagerow" id="stagerow"></div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ STAGE 1 ============ -->
+<section class="stage on" id="st0" aria-labelledby="h0">
+  <h2 id="h0">Relations and assumptions</h2>
+  <p class="lede">Three symbols, four assumptions. Nothing is measured; everything
+  is ranked.</p>
+
+  <p>A preference relation does one job: given any two bundles, it says which the
+  consumer would rather have, or that she does not mind. There is no scale and no
+  unit. That restraint is deliberate, and it is what the rest of the theory is built
+  to work within.</p>
+
+  <table class="rel">
+    <tr><th>Symbol</th><th>Reads as</th><th>Means</th></tr>
+    <tr><td>x &#8827; y</td><td>strictly preferred</td><td>she would choose x over y</td></tr>
+    <tr><td>x &#8829; y</td><td>at least as good as</td><td>she would not swap x for y</td></tr>
+    <tr><td>x ~ y</td><td>indifferent</td><td>either one suits her equally</td></tr>
+  </table>
+
+  <p>The weak relation is the primitive and the other two are built from it. If
+  <span class="math">x &#8829; y</span> and <span class="math">y &#8829; x</span> both
+  hold then <span class="math">x ~ y</span>. If the first holds and the second does
+  not, then <span class="math">x &#8827; y</span>.</p>
+
+  <h3 class="sechead">The four assumptions</h3>
+
+  <div class="card">
+    <h3>Completeness</h3>
+    <p class="cap" style="margin-bottom:.6rem">Any two bundles can be compared:
+    either <span class="math">x &#8829; y</span> or <span class="math">y &#8829; x</span>.</p>
+    <p style="margin:0">The consumer is never stuck. Note that indifference counts as
+    an answer, not a failure to give one &mdash; and that is the point of the
+    assumption. It rules out the fable of <strong>Buridan's ass</strong>, where a
+    hungry animal placed exactly between two identical bales of hay cannot choose and
+    starves. Under completeness she is simply indifferent, and indifference is a
+    perfectly good basis for picking one.</p>
+  </div>
+
+  <div class="card">
+    <h3>Reflexivity</h3>
+    <p class="cap" style="margin-bottom:.6rem">Any bundle is at least as good as
+    itself: <span class="math">x &#8829; x</span>.</p>
+    <p style="margin:0">The least interesting assumption and the least controversial.
+    It is there so that the relation is well defined rather than because anyone
+    doubts it.</p>
+  </div>
+
+  <div class="card">
+    <h3>Transitivity</h3>
+    <p class="cap" style="margin-bottom:.6rem">If
+    <span class="math">x &#8829; y</span> and <span class="math">y &#8829; z</span>,
+    then <span class="math">x &#8829; z</span>.</p>
+    <p style="margin:0 0 .6rem">Rankings chain. Without this, preferences can cycle,
+    and a consumer whose preferences cycle has no best bundle in any set &mdash; there
+    is nothing left for the theory to predict.</p>
+    <p style="margin:0;font-size:.93rem;color:var(--muted)">Shaquille O'Neal over
+    Dirk Nowitzki, Nowitzki over Kobe Bryant, so O'Neal over Bryant. The Patriots beat
+    the Seahawks and the Seahawks beat the Broncos, so the Patriots over the Broncos
+    &mdash; and sport is exactly where this fails, since beating-in-a-match is not
+    transitive at all. Transitivity can fail for people too. It is not common, and the
+    behavioural literature has catalogued the cases.</p>
+  </div>
+
+  <div class="card">
+    <h3>Monotonicity, or more-is-better</h3>
+    <p class="cap" style="margin-bottom:.6rem">More of a good is preferred to less,
+    assuming free disposal.</p>
+    <p style="margin:0 0 .6rem">Free disposal is what makes this safe: even unwanted
+    extra units could be thrown away at no cost, so having them cannot hurt.</p>
+    <p style="margin:0;font-size:.93rem;color:var(--muted)">The counterexamples are
+    worth having ready. Pollution &mdash; but redefine the axis as pollution
+    <em>reduction</em> and it is a good again. Ice cream past the point of satiation
+    &mdash; and the model assumes we are below it. Both show the same move:
+    monotonicity is a claim about goods, and whatever it fails for was not one.</p>
+  </div>
+
+  <p>Monotonicity is the assumption that orients every picture that follows. Moving
+  up and to the right always reaches a better bundle, which is why indifference curves
+  slope down and why curves further from the origin are better.</p>
+
+  <h3 class="sechead">Chaining the relations</h3>
+  <p style="margin-top:.2rem">Two of these chain cleanly and one does not. Work out
+  which before you answer.</p>
+  <div id="probs1"></div>
+  <p class="miniscore" id="score1"></p>
+
+  <div class="pager"><span></span><button class="btn solid" data-go="1">Next: indifference curves &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 2 ============ -->
+<section class="stage" id="st1" aria-labelledby="h1">
+  <h2 id="h1">Indifference curves</h2>
+  <p class="lede">One curve collects the bundles she ranks equally. The whole plane
+  fills with them, and that is completeness showing up as a picture.</p>
+
+  <div class="card">
+    <h3>Click anywhere to move the bundle</h3>
+    <p class="cap">The curve through your point is the set of bundles she is
+    indifferent between. The shaded region is what she weakly prefers to it.</p>
+    <div class="figwrap"><canvas id="c1" height="380" class="grab"></canvas></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--gy)"></i> the curve through your bundle</span>
+      <span><i class="sw" style="background:var(--line)"></i> other indifference curves</span>
+      <span><i class="sw" style="background:var(--accent);opacity:.3;height:9px"></i> weakly preferred set</span>
+    </div>
+    <div class="ctrls">
+      <div class="ctrl cx"><label for="s1x">x<sub>1</sub></label>
+        <input type="range" id="s1x" min="1" max="18" step="0.25" value="4">
+        <span class="val" id="v1x">4.0</span></div>
+      <div class="ctrl cy"><label for="s1y">x<sub>2</sub></label>
+        <input type="range" id="s1y" min="1" max="18" step="0.25" value="9">
+        <span class="val" id="v1y">9.0</span></div>
+    </div>
+    <div class="btnrow">
+      <button class="btn" id="b1shade">Hide the preferred set</button>
+    </div>
+  </div>
+
+  <p>Three things on that picture are worth naming. The <strong>weakly preferred
+  set</strong> is the curve together with everything above and to the right of it;
+  the <strong>strictly preferred set</strong> is the same region with the curve
+  itself taken out. That is the difference between
+  <span class="math">&#8829;</span> and <span class="math">&#8827;</span>, drawn.</p>
+
+  <p>And there are infinitely many curves, one through every point in the plane. That
+  follows from <strong>completeness</strong>: every bundle must be rankable against
+  every other, so every bundle must sit on some curve. Pick any point at all and one
+  runs through it.</p>
+
+  <div class="predict" data-q="q0">
+    <div class="q">A question about which assumption does what.</div>
+    <p class="hint">Which assumption guarantees that an indifference curve passes
+    through <em>every</em> point in the plane?</p>
+    <div class="opts">
+      <button class="opt" data-a="0">Completeness</button>
+      <button class="opt" data-a="1">Transitivity</button>
+      <button class="opt" data-a="2">Monotonicity</button>
+    </div>
+    <div class="fb" id="fb-q0"></div>
+  </div>
+
+  <div class="pager">
+    <button class="btn" data-go="0">&larr; Back</button>
+    <button class="btn solid" data-go="2">Next: why curves cannot cross &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 3 ============ -->
+<section class="stage" id="st2" aria-labelledby="h2b">
+  <h2 id="h2b">Why one person's curves cannot cross</h2>
+  <p class="lede">The argument is four lines and it uses two of the assumptions. Step
+  through it and watch where the contradiction appears.</p>
+
+  <p>Suppose, for the sake of argument, that two of the same person's indifference
+  curves crossed. The figure below draws exactly that. Nothing about it looks
+  obviously wrong, which is why the argument is worth making carefully rather than
+  asserting that curves just do not do this.</p>
+
+  <div class="card">
+    <h3>Step through the contradiction</h3>
+    <div class="figwrap"><canvas id="c2" height="380"></canvas></div>
+    <div class="steptext" id="steptext"><span class="stepno">Setup</span>
+      Two indifference curves of the <em>same</em> consumer, drawn crossing at A.
+      Press Next to begin.</div>
+    <div class="steps">
+      <button class="btn" id="bprev">&larr; Previous</button>
+      <button class="btn solid" id="bnext">Next &rarr;</button>
+      <button class="btn" id="breset">Start over</button>
+    </div>
+  </div>
+
+  <div class="key">
+    <strong>Which assumption is violated?</strong>
+    <p>Both, working together. Transitivity is what forces B ~ C; monotonicity is what
+    says C is strictly better than B. Either one could be kept by giving up the other,
+    which is why the slide asks the question rather than naming a single culprit.</p>
+  </div>
+
+  <h3 class="sechead plain">A question students get wrong</h3>
+  <p>Can two <em>different people's</em> indifference curves cross? Yes, routinely,
+  and nothing above rules it out. Every step of that argument compares one person's
+  rankings with her own. Two people whose curves cross at a bundle simply value the
+  goods differently there &mdash; and that difference is exactly what makes trade
+  between them worth doing.</p>
+
+  <div class="predict" data-q="q1">
+    <div class="q">Check the logic.</div>
+    <p class="hint">In the argument above, which step uses <em>monotonicity</em>
+    rather than transitivity?</p>
+    <div class="opts">
+      <button class="opt" data-a="0">Concluding A ~ B because they share a curve</button>
+      <button class="opt" data-a="1">Concluding B ~ C from A ~ B and A ~ C</button>
+      <button class="opt" data-a="2">Concluding C &#8827; B because C has more of both goods</button>
+    </div>
+    <div class="fb" id="fb-q1"></div>
+  </div>
+
+  <div class="pager">
+    <button class="btn" data-go="1">&larr; Back</button>
+    <button class="btn solid" data-go="3">Next: five kinds of preferences &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 4 ============ -->
+<section class="stage" id="st3" aria-labelledby="h3">
+  <h2 id="h3">Five kinds of preferences</h2>
+  <p class="lede">The shape of the curve is not decoration. It is the whole content of
+  the preference, and you can read the economics straight off it.</p>
+
+  <div class="card">
+    <h3>Switch between them</h3>
+    <div class="relrow">
+      <button class="btn solid" data-pref="wb">Well-behaved</button>
+      <button class="btn" data-pref="ps">Perfect substitutes</button>
+      <button class="btn" data-pref="pc">Perfect complements</button>
+      <button class="btn" data-pref="bad">A good and a bad</button>
+      <button class="btn" data-pref="neu">A neutral good</button>
+    </div>
+    <div class="figwrap"><canvas id="c3" height="380"></canvas></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--gy)"></i> indifference curves</span>
+      <span><i class="sw" style="background:var(--muted);opacity:.6"></i> direction of increasing preference</span>
+    </div>
+    <div class="readout">
+      <div class="rbox wide"><span class="k">Example</span>
+        <span class="v" id="r3ex" style="font-size:1rem">&mdash;</span></div>
+      <div class="rbox by"><span class="k">Slope of the curves</span>
+        <span class="v" id="r3slope" style="font-size:.98rem">&mdash;</span></div>
+      <div class="rbox ba"><span class="k">Better bundles lie</span>
+        <span class="v" id="r3dir" style="font-size:.98rem">&mdash;</span></div>
+    </div>
+    <div class="verdictbar" id="r3note">&nbsp;</div>
+  </div>
+
+  <p>Two of these break the habit of thinking curves always slope downward. With a
+  <strong>bad</strong> on one axis the curve slopes <em>upward</em>: more noise makes
+  her worse off, so compensating her for it takes more strawberries. With a
+  <strong>neutral</strong> good the curves are vertical, since changing it moves her
+  along a curve rather than across one.</p>
+
+  <h3 class="sechead">Practice</h3>
+  <p style="margin-top:.2rem">Four problems on reading a shape.</p>
+  <div id="probs2"></div>
+  <p class="miniscore" id="score2"></p>
+
+  <div class="pager">
+    <button class="btn" data-go="2">&larr; Back</button>
+    <button class="btn solid" data-go="4">Next: convexity &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 5 ============ -->
+<section class="stage" id="st4" aria-labelledby="h4">
+  <h2 id="h4">Convexity, and mixed practice</h2>
+  <p class="lede">Well-behaved means averages are preferred to extremes. Here is what
+  that sentence looks like.</p>
+
+  <p>Take two bundles the consumer is indifferent between and mix them in any
+  proportion. If the mixture is at least as good as either, preferences are
+  <strong>convex</strong>. If it is strictly better, <strong>strictly convex</strong>.
+  That is the formal content of a taste for variety, and it is what makes curves bow
+  in toward the origin.</p>
+
+  <div class="card">
+    <h3>Mix two bundles</h3>
+    <div class="relrow">
+      <button class="btn solid" data-cvx="yes">Convex preferences</button>
+      <button class="btn" data-cvx="no">Olives and ice cream</button>
+    </div>
+    <p class="cap">A and B sit on the same curve. The slider mixes them; the mixture
+    is marked in orange.</p>
+    <div class="figwrap"><canvas id="c4" height="360"></canvas></div>
+    <div class="ctrls">
+      <div class="ctrl cx"><label for="s4t">mix</label>
+        <input type="range" id="s4t" min="0" max="1" step="0.02" value="0.5">
+        <span class="val" id="v4t">50%</span></div>
+    </div>
+    <div class="verdictbar" id="r4note">&nbsp;</div>
+  </div>
+
+  <p><strong>Convex against strictly convex.</strong> Merely convex allows an
+  indifference curve to contain a straight segment, where a mixture is exactly as
+  good as the extremes rather than better. Harmless here; it matters in Lecture 4,
+  where a flat segment lying along the budget line makes every bundle on it optimal
+  and the answer is no longer unique.</p>
+
+  <p><strong>The counterexample.</strong> Olives and ice cream. A bowl of half each is
+  worse than either alone, so averages are not preferred and these preferences are not
+  convex. The honest caveat is that extending the time horizon weakens the objection:
+  olives this evening and ice cream tomorrow is a perfectly good mixture. Convexity
+  gets more plausible the more broadly the goods are defined.</p>
+
+  <div class="score" id="scorebar">
+    <span class="big" id="scoretxt">0 of 12 answered</span>
+    <span style="color:var(--muted);font-size:.88rem" id="scorenote">Nothing is recorded or sent anywhere.</span>
+  </div>
+  <div id="probs"></div>
+  <div class="btnrow"><button class="btn" id="resetp">Reset all answers</button></div>
+  <div class="pager">
+    <button class="btn" data-go="3">&larr; Back</button><span></span></div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><strong>Preferences and indifference curves</strong> &mdash; a teaching tool
+    for Econ 2555, Intermediate Microeconomics.</p>
+    <p>Martin Abel, Bowdoin College &middot; <a href="../">Micro Theory</a> &middot;
+    Licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>
+    &mdash; adapt it for your own course, with attribution.</p>
+    <p>Runs entirely in your browser. Nothing is stored, recorded or sent anywhere.</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+/* ===================== helpers ===================== */
+function el(id){ return document.getElementById(id); }
+function css(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function fmt(v,d){ d=(d===undefined)?2:d; return isFinite(v)?v.toFixed(d):"\u2014"; }
+function fmt1(v){ return (Math.round(v*10)/10).toFixed(1); }
+function nice(v){ var r=Math.round(v*100)/100; return (r===Math.round(r))?String(Math.round(r)):String(r); }
+function minus(s){ return String(s).replace("-","\u2212"); }
+function niceStep(span,target){
+  var raw=span/(target||5), mag=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)), n=raw/mag;
+  return ((n<1.5)?1:(n<3)?2:(n<7)?5:10)*mag;
+}
+function tickLabel(v,step){
+  if(Math.abs(v)<1e-9) return "0";
+  var dec=Math.max(0,-Math.floor(Math.log(step)/Math.LN10));
+  return minus(v.toFixed(dec>3?3:dec));
+}
+
+/* ===================== 2-D plot ===================== */
+function Plot(cv,opt){ this.cv=cv; this.o=opt; this.ctx=cv.getContext("2d"); this.resize(); }
+Plot.prototype.resize=function(){
+  var r=this.cv.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+  var h=this.o.h||320, w=r.width||600;
+  this.cv.width=Math.round(w*dpr); this.cv.height=Math.round(h*dpr);
+  this.cv.style.height=h+"px";
+  this.ctx.setTransform(dpr,0,0,dpr,0,0);
+  this.w=w; this.h=h; this.pad=this.o.pad||{l:54,r:18,t:28,b:38};
+};
+Plot.prototype.px=function(x){ var p=this.pad,o=this.o;
+  return p.l+(x-o.xmin)/(o.xmax-o.xmin)*(this.w-p.l-p.r); };
+Plot.prototype.py=function(y){ var p=this.pad,o=this.o;
+  return this.h-p.b-(y-o.ymin)/(o.ymax-o.ymin)*(this.h-p.t-p.b); };
+Plot.prototype.ix=function(sx){ var p=this.pad,o=this.o;
+  return o.xmin+(sx-p.l)/(this.w-p.l-p.r)*(o.xmax-o.xmin); };
+Plot.prototype.clear=function(){
+  var c=this.ctx; c.clearRect(0,0,this.w,this.h);
+  c.fillStyle=css("--surface"); c.fillRect(0,0,this.w,this.h);
+};
+Plot.prototype.clipIn=function(){
+  var c=this.ctx,p=this.pad;
+  c.beginPath(); c.rect(p.l-1,p.t-1,this.w-p.l-p.r+2,this.h-p.t-p.b+2); c.clip();
+};
+Plot.prototype.frame=function(){
+  var c=this.ctx,o=this.o,v;
+  var xs=o.xstep||niceStep(o.xmax-o.xmin,6), ys=o.ystep||niceStep(o.ymax-o.ymin,5);
+  c.strokeStyle=css("--grid"); c.lineWidth=1;
+  for(v=Math.ceil(o.xmin/xs)*xs; v<=o.xmax+1e-9; v+=xs){
+    c.beginPath(); c.moveTo(this.px(v),this.py(o.ymin)); c.lineTo(this.px(v),this.py(o.ymax)); c.stroke();
+  }
+  for(v=Math.ceil(o.ymin/ys)*ys; v<=o.ymax+1e-9; v+=ys){
+    c.beginPath(); c.moveTo(this.px(o.xmin),this.py(v)); c.lineTo(this.px(o.xmax),this.py(v)); c.stroke();
+  }
+  c.strokeStyle=css("--muted"); c.lineWidth=1.3; c.beginPath();
+  c.moveTo(this.px(o.xmin),this.py(o.ymin)); c.lineTo(this.px(o.xmax),this.py(o.ymin));
+  c.moveTo(this.px(o.xmin),this.py(o.ymin)); c.lineTo(this.px(o.xmin),this.py(o.ymax));
+  c.stroke();
+  c.fillStyle=css("--muted"); c.font="11px "+css("--sans");
+  c.textAlign="center"; c.textBaseline="top";
+  for(v=Math.ceil(o.xmin/xs)*xs; v<=o.xmax+1e-9; v+=xs) c.fillText(tickLabel(v,xs),this.px(v),this.py(o.ymin)+6);
+  c.textAlign="right"; c.textBaseline="middle";
+  for(v=Math.ceil(o.ymin/ys)*ys; v<=o.ymax+1e-9; v+=ys) c.fillText(tickLabel(v,ys),this.px(o.xmin)-7,this.py(v));
+  c.font="600 12px "+css("--sans");
+  c.fillStyle=o.xcolor||css("--muted"); c.textAlign="right"; c.textBaseline="bottom";
+  c.fillText(o.xlabel||"",this.px(o.xmax),this.py(o.ymin)+this.pad.b-2);
+  c.save(); c.translate(10,Math.max(2,this.py(o.ymax)-18));
+  c.fillStyle=o.ycolor||css("--muted"); c.textAlign="left"; c.textBaseline="top";
+  c.fillText(o.ylabel||"",0,0); c.restore();
+};
+Plot.prototype.curve=function(f,color,width,dash){
+  var c=this.ctx,o=this.o,n=300,i,x,y,started=false;
+  c.save(); c.beginPath(); c.strokeStyle=color; c.lineWidth=width||2.4;
+  c.lineJoin="round"; c.lineCap="round";
+  if(dash) c.setLineDash(dash);
+  for(i=0;i<=n;i++){
+    x=o.xmin+(o.xmax-o.xmin)*i/n; y=f(x);
+    if(!isFinite(y)||y>o.ymax+(o.ymax-o.ymin)||y<o.ymin-(o.ymax-o.ymin)){ started=false; continue; }
+    if(!started){ c.moveTo(this.px(x),this.py(y)); started=true; } else c.lineTo(this.px(x),this.py(y));
+  }
+  c.stroke(); c.restore();
+};
+Plot.prototype.seg=function(x1,y1,x2,y2,color,width,dash){
+  var c=this.ctx; c.save(); c.beginPath();
+  c.strokeStyle=color; c.lineWidth=width||1.6;
+  if(dash) c.setLineDash(dash);
+  c.moveTo(this.px(x1),this.py(y1)); c.lineTo(this.px(x2),this.py(y2));
+  c.stroke(); c.restore();
+};
+Plot.prototype.dot=function(x,y,color,r){
+  var c=this.ctx; c.beginPath(); c.fillStyle=color;
+  c.arc(this.px(x),this.py(y),r||6,0,6.2832); c.fill();
+  c.lineWidth=2.2; c.strokeStyle=css("--surface"); c.stroke();
+};
+Plot.prototype.tag=function(x,y,text,color,dx,dy){
+  var c=this.ctx; c.font="600 11.5px "+css("--sans");
+  c.fillStyle=color; c.textAlign="left"; c.textBaseline="middle";
+  var off=(dx===undefined)?9:dx, w=c.measureText(text).width, sx=this.px(x)+off;
+  if(sx+w>this.w-4) sx=this.px(x)-off-w;
+  if(sx<2) sx=2;
+  c.fillText(text,sx,this.py(y)+((dy===undefined)?-13:dy));
+};
+Plot.prototype.corner=function(lines){
+  var c=this.ctx,i; c.font="600 11.5px "+css("--sans");
+  c.textAlign="right"; c.textBaseline="top";
+  for(i=0;i<lines.length;i++){
+    c.fillStyle=lines[i][1]||css("--muted");
+    c.fillText(lines[i][0],this.w-this.pad.r,this.pad.t+i*16);
+  }
+};
+/* fit the axes to a budget line (plus anything else passed in) */
+Plot.prototype.fitBudget=function(pairs){
+  var o=this.o, mx=0, my=0, i;
+  for(i=0;i<pairs.length;i++){ if(pairs[i][0]>mx) mx=pairs[i][0]; if(pairs[i][1]>my) my=pairs[i][1]; }
+  var xs=niceStep(mx*1.15,5), ys=niceStep(my*1.15,5);
+  o.xmin=0; o.ymin=0;
+  o.xmax=Math.ceil(mx*1.15/xs)*xs; o.ymax=Math.ceil(my*1.15/ys)*ys;
+  o.xstep=xs; o.ystep=ys;
+};
+
+/* --muted at low opacity: pale enough to recede, dark enough to read, and it
+   follows the light/dark theme the way a fixed rgba() would not */
+function fade(name,a){
+  var h=css(name).trim();
+  if(h.charAt(0)==="#"&&h.length===7){
+    return "rgba("+parseInt(h.substr(1,2),16)+","+parseInt(h.substr(3,2),16)+","+
+           parseInt(h.substr(5,2),16)+","+a+")";
+  }
+  return h;
+}
+
+/* ===================== stage 2: the indifference map ===================== */
+var pA, s1x=el("s1x"), s1y=el("s1y"), showShade=true;
+function iso(x,x0,y0){ return (x0*y0)/x; }       /* U = sqrt(x1 x2) level set */
+function draw1(){
+  var x=+s1x.value, y=+s1y.value;
+  el("v1x").textContent=fmt1(x); el("v1y").textContent=fmt1(y);
+  var o=pA.o; o.xmin=0; o.xmax=20; o.ymin=0; o.ymax=20; o.xstep=5; o.ystep=5;
+  o.xlabel="x\u2081"; o.ylabel="x\u2082"; o.xcolor=css("--gx"); o.ycolor=css("--gy");
+  pA.clear(); pA.frame();
+  var c=pA.ctx; c.save(); pA.clipIn();
+  if(showShade){
+    /* everything on or above the curve through (x,y) */
+    c.beginPath();
+    var n=160,i,xx;
+    c.moveTo(pA.px(o.xmax),pA.py(o.ymax));
+    for(i=n;i>=0;i--){ xx=o.xmin+(o.xmax-o.xmin)*i/n;
+      c.lineTo(pA.px(xx),pA.py(Math.min(o.ymax*1.4,iso(xx,x,y)))); }
+    c.lineTo(pA.px(o.xmax),pA.py(o.ymax));
+    c.closePath();
+    c.fillStyle=css("--accent"); c.globalAlpha=.14; c.fill(); c.globalAlpha=1;
+  }
+  var k=x*y, levels=[k*0.25,k*0.55,k,k*1.7,k*2.6], j;
+  for(j=0;j<levels.length;j++){
+    (function(L){
+      var hit=Math.abs(L-k)<1e-9;
+      pA.curve(function(xx){ return L/xx; }, hit?css("--gy"):fade("--muted",.38), hit?2.8:1.5);
+    })(levels[j]);
+  }
+  c.restore();
+  pA.dot(x,y,css("--gy"));
+  pA.tag(x,y,"("+fmt1(x)+", "+fmt1(y)+")",css("--gy"),10,-14);
+  pA.corner([[showShade?"shaded: weakly preferred":"",css("--accent")]]);
+}
+[s1x,s1y].forEach(function(s){ s.addEventListener("input",draw1); });
+el("b1shade").addEventListener("click",function(){
+  showShade=!showShade;
+  this.textContent = showShade ? "Hide the preferred set" : "Show the preferred set";
+  draw1();
+});
+(function(){
+  var cv=el("c1"), down=false;
+  function set(e){
+    var r=cv.getBoundingClientRect(), t=(e.touches&&e.touches[0])||e;
+    var gx=pA.ix(t.clientX-r.left);
+    var p=pA.pad, gy=pA.o.ymin+(pA.h-p.b-(t.clientY-r.top))/(pA.h-p.t-p.b)*(pA.o.ymax-pA.o.ymin);
+    s1x.value=Math.min(18,Math.max(1,Math.round(gx*4)/4));
+    s1y.value=Math.min(18,Math.max(1,Math.round(gy*4)/4));
+    draw1();
+  }
+  cv.addEventListener("mousedown",function(e){down=true;set(e);});
+  window.addEventListener("mousemove",function(e){ if(down) set(e); });
+  window.addEventListener("mouseup",function(){down=false;});
+  cv.addEventListener("touchstart",function(e){down=true;set(e);e.preventDefault();},{passive:false});
+  cv.addEventListener("touchmove",function(e){ if(down){set(e);e.preventDefault();} },{passive:false});
+  cv.addEventListener("touchend",function(){down=false;});
+})();
+
+/* ===================== stage 3: the crossing contradiction ===================== */
+var pB, step=0;
+/* two curves of the SAME consumer, drawn crossing at A - which is the thing we
+   are about to show cannot happen */
+var CROSS={ ax:8, ay:8 };                       /* the crossing point */
+/* two curves through A with different curvature. Their ratio is (x/ax)^0.75,
+   which is below 1 to the left of A and above it to the right, so they touch
+   exactly once - no second crossing to distract from the argument. */
+function curve1(x){ return (CROSS.ax*CROSS.ay)/x; }
+function curve2(x){ return CROSS.ay*Math.pow(x/CROSS.ax,-0.25); }
+var BX=15;
+var PT={ A:{x:CROSS.ax,y:CROSS.ay}, B:{x:BX,y:curve1(BX)}, C:{x:BX,y:curve2(BX)} };
+var STEPS=[
+ {t:"Two indifference curves of the <em>same</em> consumer, drawn crossing at A. Press Next to begin.", n:"Setup"},
+ {t:"Take a bundle <strong>B</strong> further along the first curve. A and B are on one curve, so <strong>A ~ B</strong>.", n:"Step 1"},
+ {t:"Take a bundle <strong>C</strong> on the second curve, directly above B. A and C are on one curve, so <strong>A ~ C</strong>.", n:"Step 2"},
+ {t:"A ~ B and A ~ C. By <strong>transitivity</strong>, <strong>B ~ C</strong>: she is indifferent between them.", n:"Step 3"},
+ {t:"But look at B and C. C has the same x\u2081 and <em>more</em> x\u2082. By <strong>monotonicity</strong>, <strong>C &#8827; B</strong>.", n:"Step 4"},
+ {t:"<strong>B ~ C and C &#8827; B cannot both hold.</strong> The assumption that the curves cross is what produced the contradiction, so one person's indifference curves never cross.", n:"Contradiction"}
+];
+function draw2(){
+  var o=pB.o; o.xmin=0; o.xmax=20; o.ymin=0; o.ymax=20; o.xstep=5; o.ystep=5;
+  o.xlabel="x\u2081"; o.ylabel="x\u2082"; o.xcolor=css("--gx"); o.ycolor=css("--gy");
+  pB.clear(); pB.frame();
+  var c=pB.ctx; c.save(); pB.clipIn();
+  pB.curve(curve1, step>=4?fade("--gy",.3):css("--gy"), 2.4);
+  pB.curve(curve2, step>=4?fade("--accent",.3):css("--accent"), 2.4);
+  if(step>=4){
+    /* highlight the pair that breaks it */
+    pB.seg(PT.B.x,PT.B.y,PT.C.x,PT.C.y,css("--no"),2.4,[5,4]);
+  }
+  c.restore();
+  pB.dot(PT.A.x,PT.A.y,css("--text"),6);
+  pB.tag(PT.A.x,PT.A.y,"A",css("--text"),10,-13);
+  if(step>=1){ pB.dot(PT.B.x,PT.B.y,css("--gy")); pB.tag(PT.B.x,PT.B.y,"B",css("--gy"),10,12); }
+  if(step>=2){ pB.dot(PT.C.x,PT.C.y,css("--accent")); pB.tag(PT.C.x,PT.C.y,"C",css("--accent"),10,-13); }
+  var lines=[];
+  if(step>=1) lines.push(["A ~ B",css("--gy")]);
+  if(step>=2) lines.push(["A ~ C",css("--accent")]);
+  if(step>=3) lines.push(["so B ~ C",css("--muted")]);
+  if(step>=4) lines.push(["but C \u227B B",css("--no")]);
+  pB.corner(lines);
+  var st=STEPS[step];
+  el("steptext").innerHTML='<span class="stepno">'+st.n+'</span>'+st.t;
+  el("bprev").disabled = step===0;
+  el("bnext").disabled = step===STEPS.length-1;
+}
+el("bnext").addEventListener("click",function(){ if(step<STEPS.length-1){ step++; draw2(); } });
+el("bprev").addEventListener("click",function(){ if(step>0){ step--; draw2(); } });
+el("breset").addEventListener("click",function(){ step=0; draw2(); });
+
+/* ===================== stage 4: five shapes ===================== */
+var pC, curPref="wb";
+var SHAPES={
+ wb:{ label:"Well-behaved", ex:"Mangos and chocolate bars",
+      slope:"Negative, and flattening to the right",
+      dir:"Up and to the right",
+      note:"Downward sloping because both are goods, and bowed in toward the origin "+
+           "because averages are preferred to extremes. This is the shape the rest of "+
+           "the course assumes.",
+      draw:function(p,o,faint){ [8,20,40,70,110].forEach(function(L,i){
+        p.curve(function(x){ return L/x; }, i===2?css("--gy"):faint, i===2?2.8:1.5); }); },
+      arrow:[1,1] },
+ ps:{ label:"Perfect substitutes", ex:"Red and blue pencils",
+      slope:"Constant &mdash; here &minus;1",
+      dir:"Up and to the right",
+      note:"Only the total matters, so she trades one for one at every bundle. The "+
+           "willingness to trade never changes, which is what makes the lines straight. "+
+           "It need not be one-for-one: two-for-one substitutes give a slope of &minus;2.",
+      draw:function(p,o,faint){ [6,11,16,21,26].forEach(function(L,i){
+        p.curve(function(x){ return L-x; }, i===2?css("--gy"):faint, i===2?2.8:1.5); }); },
+      arrow:[1,1] },
+ pc:{ label:"Perfect complements", ex:"Right shoes and left shoes",
+      slope:"Zero along one arm, infinite along the other",
+      dir:"Out along the ray through the corners",
+      note:"Useful only in a fixed proportion. A second right shoe with no left shoe to "+
+           "match adds nothing, which is why each arm is flat. The corners lie on the "+
+           "ray set by the recipe &mdash; here one-for-one, but two cookies per coffee "+
+           "would put them on x\u2082 = 2x\u2081.",
+      draw:function(p,o,faint){ [3,6,9,12,15].forEach(function(L,i){
+        var col=i===2?css("--gy"):faint, wd=i===2?2.8:1.5;
+        p.seg(L,L,L,o.ymax,col,wd); p.seg(L,L,o.xmax,L,col,wd); }); },
+      arrow:[1,1] },
+ bad:{ label:"A good and a bad", ex:"Strawberries (x\u2081) and road noise (x\u2082)",
+      slope:"Positive",
+      dir:"Down and to the right",
+      note:"More noise makes her worse off, so to stay indifferent she must be "+
+           "compensated with more strawberries. The curve slopes <em>upward</em>, and the "+
+           "MRS is positive here &mdash; the one case where it is.",
+      draw:function(p,o,faint){ [-9,-4.5,0,4.5,9].forEach(function(L,i){
+        p.curve(function(x){ return 0.9*x+L; }, i===2?css("--gy"):faint, i===2?2.8:1.5); }); },
+      arrow:[1,-1] },
+ neu:{ label:"A neutral good", ex:"Strawberries (x\u2081), road noise she does not notice (x\u2082)",
+      slope:"Vertical",
+      dir:"To the right",
+      note:"The neutral good does not enter her ranking at all, so changing it moves her "+
+           "along a curve rather than across one. Only x\u2081 decides how well off she is.",
+      draw:function(p,o,faint){ [3,7,11,15,19].forEach(function(L,i){
+        p.seg(L,o.ymin,L,o.ymax, i===2?css("--gy"):faint, i===2?2.8:1.5); }); },
+      arrow:[1,0] }
+};
+function draw3(){
+  var S=SHAPES[curPref];
+  el("r3ex").innerHTML=S.ex; el("r3slope").innerHTML=S.slope;
+  el("r3dir").innerHTML=S.dir; el("r3note").innerHTML=S.note;
+  var o=pC.o; o.xmin=0; o.xmax=20; o.ymin=0; o.ymax=20; o.xstep=5; o.ystep=5;
+  o.xlabel="x\u2081"; o.ylabel="x\u2082"; o.xcolor=css("--gx"); o.ycolor=css("--gy");
+  pC.clear(); pC.frame();
+  var c=pC.ctx; c.save(); pC.clipIn();
+  S.draw(pC,o,fade("--muted",.34));
+  if(curPref==="pc"){           /* the recipe: corners sit on this ray */
+    pC.seg(0,0,o.xmax,o.ymax,fade("--muted",.55),1.6,[6,5]);
+    pC.tag(4.6,4.6,"x\u2082 = x\u2081",fade("--muted",.95),10,18);
+  }
+  c.restore();
+  /* the arrow showing which way is better */
+  var cx=14.5, cy=14, dx=S.arrow[0], dy=S.arrow[1];
+  if(curPref==="bad"){ cx=15.5; cy=6; }
+  if(curPref==="neu"){ cx=14; cy=16.5; }
+  if(curPref==="pc"){ cx=15.5; cy=11; }   /* clear of the ray it runs beside */
+  var len=2.6;
+  pC.seg(cx,cy,cx+dx*len,cy+dy*len,css("--muted"),2.4);
+  c.save();
+  var hx=pC.px(cx+dx*len), hy=pC.py(cy+dy*len);
+  var ang=Math.atan2(pC.py(cy+dy*len)-pC.py(cy), pC.px(cx+dx*len)-pC.px(cx));
+  c.translate(hx,hy); c.rotate(ang);
+  c.beginPath(); c.moveTo(0,0); c.lineTo(-9,-4.5); c.lineTo(-9,4.5); c.closePath();
+  c.fillStyle=css("--muted"); c.fill(); c.restore();
+  pC.tag(cx+dx*len,cy+dy*len,"better",css("--muted"),8,dy>=0?-12:14);
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-pref]"),function(btn){
+  btn.addEventListener("click",function(){
+    curPref=btn.getAttribute("data-pref");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pref]"),function(o){
+      o.classList.toggle("solid",o===btn); });
+    draw3();
+  });
+});
+
+/* ===================== stage 5: convexity ===================== */
+var pD, s4t=el("s4t"), convex=true;
+var CA={x:3,y:14}, CB={x:14,y:3};
+function draw4(){
+  var t=+s4t.value;
+  el("v4t").textContent=Math.round(t*100)+"%";
+  var mx=CA.x+(CB.x-CA.x)*t, my=CA.y+(CB.y-CA.y)*t;
+  var o=pD.o; o.xmin=0; o.xmax=20; o.ymin=0; o.ymax=20; o.xstep=5; o.ystep=5;
+  o.xlabel="x\u2081"; o.ylabel="x\u2082"; o.xcolor=css("--gx"); o.ycolor=css("--gy");
+  pD.clear(); pD.frame();
+  var c=pD.ctx; c.save(); pD.clipIn();
+  /* the curve through A and B: convex bows toward the origin, the other away */
+  var k=CA.x*CA.y;
+  var f = convex
+    ? function(x){ return k/x; }
+    : function(x){   /* an arc bowing AWAY from the origin, through both A and B */
+        var R=Math.sqrt(CA.x*CA.x+CA.y*CA.y);
+        return (x>CB.x+0.5)?NaN:Math.sqrt(Math.max(0,R*R-x*x)); };
+  pD.curve(f,css("--gy"),2.8);
+  pD.seg(CA.x,CA.y,CB.x,CB.y,css("--muted"),1.8,[5,4]);
+  c.restore();
+  pD.dot(CA.x,CA.y,css("--gy"),5.5); pD.tag(CA.x,CA.y,"A",css("--gy"),10,-13);
+  pD.dot(CB.x,CB.y,css("--gy"),5.5); pD.tag(CB.x,CB.y,"B",css("--gy"),10,-13);
+  pD.dot(mx,my,css("--gx"));
+  pD.tag(mx,my,"mixture",css("--gx"),12,24);
+  var v=el("r4note");
+  if(t<=0.001||t>=0.999){
+    v.innerHTML="At the ends the mixture <em>is</em> one of the original bundles, so "+
+      "there is nothing to compare yet. Move the slider toward the middle.";
+  } else if(convex){
+    v.innerHTML="<strong>The mixture lies above the curve</strong>, in the preferred "+
+      "set, so it is strictly better than either A or B. Averages beaten extremes: "+
+      "these preferences are strictly convex.";
+  } else {
+    v.innerHTML="<strong>The mixture lies below the curve.</strong> Half olives and "+
+      "half ice cream is worse than either alone, so averages are <em>not</em> "+
+      "preferred and these preferences are not convex.";
+  }
+  pD.corner([[convex?"convex":"not convex",convex?css("--ok"):css("--no")]]);
+}
+s4t.addEventListener("input",draw4);
+Array.prototype.forEach.call(document.querySelectorAll("[data-cvx]"),function(btn){
+  btn.addEventListener("click",function(){
+    convex = btn.getAttribute("data-cvx")==="yes";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cvx]"),function(o){
+      o.classList.toggle("solid",o===btn); });
+    draw4();
+  });
+});
+
+/* ===================== predict-and-reveal ===================== */
+var QA={
+ q0:{ right:0,
+   y:"Completeness.", n:"It is <em>completeness</em>.",
+   why:"Completeness says any two bundles can be compared. So every bundle in the "+
+        "plane must be rankable against every other, which means every bundle sits on "+
+        "some indifference curve. Pick any point at all and one runs through it. "+
+        "Transitivity stops the curves crossing; monotonicity decides which direction "+
+        "is better. Neither of those produces the infinite family." },
+ q1:{ right:2,
+   y:"Correct.", n:"It is the third step.",
+   why:"Concluding C \u227B B from C having more of a good is exactly monotonicity: "+
+        "more is better. The first step is the definition of an indifference curve, "+
+        "and the second is transitivity chaining A ~ B with A ~ C. The contradiction "+
+        "needs both assumptions, which is why neither alone is the culprit." }
+};
+Array.prototype.forEach.call(document.querySelectorAll(".predict"),function(box){
+  var key=box.getAttribute("data-q"), spec=QA[key], fb=el("fb-"+key);
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(b){
+    b.addEventListener("click",function(){
+      var a=+b.getAttribute("data-a"), ok=(a===spec.right);
+      Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(o){
+        o.disabled=true;
+        if(+o.getAttribute("data-a")===spec.right) o.classList.add("right"); });
+      if(!ok) b.classList.add("wrong");
+      fb.innerHTML='<span class="verdict '+(ok?"y":"n")+'">'+(ok?spec.y:spec.n)+
+        '</span><p style="margin:.45rem 0 0">'+spec.why+'</p>';
+      fb.classList.add("on");
+    });
+  });
+});
+
+/* ===================== practice ===================== */
+function Quiz(hostId,probs,opts){ this.host=el(hostId); this.probs=probs; this.o=opts||{}; this.answered={}; this.build(); }
+Quiz.prototype.build=function(){
+  var self=this; this.host.innerHTML="";
+  this.probs.forEach(function(P,idx){
+    var d=document.createElement("div"); d.className="prob";
+    d.innerHTML='<div class="tag">'+P.tag+'</div><div class="qt">'+P.q+'</div>'+
+                '<div class="given">'+P.given+'</div><div class="opts"></div><div class="fb"></div>';
+    var row=d.querySelector(".opts");
+    P.opts.forEach(function(o,k){
+      var b=document.createElement("button");
+      b.className="opt"; b.type="button"; b.innerHTML=o;
+      b.addEventListener("click",function(){
+        if(self.answered[idx]!==undefined) return;
+        self.answered[idx]=(k===P.right);
+        Array.prototype.forEach.call(row.children,function(c,ci){
+          c.disabled=true; if(ci===P.right) c.classList.add("right"); });
+        if(k!==P.right) b.classList.add("wrong");
+        var fb=d.querySelector(".fb");
+        fb.innerHTML='<span class="verdict '+(k===P.right?"y":"n")+'">'+
+          (k===P.right?"Correct.":"Not this one.")+'</span> '+P.why;
+        fb.classList.add("on"); self.score();
+      });
+      row.appendChild(b);
+    });
+    self.host.appendChild(d);
+  });
+  this.score();
+};
+Quiz.prototype.score=function(){
+  var keys=Object.keys(this.answered), n=keys.length, right=0, self=this, total=this.probs.length;
+  keys.forEach(function(k){ if(self.answered[k]) right++; });
+  if(this.o.mini){
+    el(this.o.mini).textContent = n===0 ? "" : right+" of "+n+" correct"+(n<total?", "+(total-n)+" to go.":".");
+    return;
+  }
+  var t=el("scoretxt"), note=el("scorenote");
+  if(n===0){ t.textContent="0 of "+total+" answered";
+             note.textContent="Nothing is recorded or sent anywhere."; return; }
+  t.textContent=right+" of "+n+" correct";
+  note.textContent=(n<total)?(total-n)+" left to go."
+    :(right===total?"All twelve. Go and do the problem set."
+      :"Re-read the explanations on the ones you missed, then try the problem set.");
+};
+
+var P_CHAIN=[
+ { tag:"Chaining", given:"x &#8829; y and y ~ z", q:"What follows about x and z?",
+   opts:["x &#8829; z","z &#8827; x","x ~ z","Nothing"], right:0,
+   why:"y and z are interchangeable in any comparison, since she is indifferent "+
+       "between them. So anything true of y against x is true of z against x: "+
+       "x &#8829; z." },
+ { tag:"Chaining", given:"x ~ y and y &#8826; z", q:"What follows about x and z?",
+   opts:["x &#8826; z","x &#8827; z","x ~ z","Nothing"], right:0,
+   why:"x and y are interchangeable. y is strictly worse than z, so x is strictly "+
+       "worse than z: x &#8826; z." },
+ { tag:"Chaining", given:"x &#8827; y and y &#8826; z", q:"What follows about x and z?",
+   opts:["Nothing","x &#8827; z","x &#8826; z","x ~ z"], right:0,
+   why:"This is the case the slide marks with a question mark. x beats y, and z also "+
+       "beats y. Both comparisons point <em>away</em> from y, so there is no chain "+
+       "through it. x and z could go either way, or be indifferent. Transitivity only "+
+       "chains comparisons running in the same direction." },
+ { tag:"Completeness", given:"An animal placed exactly between two identical bales of hay.",
+   q:"Which assumption rules out its starving?",
+   opts:["Completeness","Transitivity","Monotonicity","Convexity"], right:0,
+   why:"Buridan's ass. Completeness says any two bundles can be compared, and "+
+       "indifference counts as a comparison rather than a failure to make one. She is "+
+       "indifferent, and indifference is a perfectly good basis for picking one." }
+];
+
+var P_SHAPES=[
+ { tag:"Reading a shape", given:"A consumer's indifference curves slope upward.",
+   q:"What does that tell you?",
+   opts:["One of the two is a bad","Both are goods","They are perfect substitutes",
+         "The preferences are not convex"], right:0,
+   why:"More of a bad makes her worse off, so staying indifferent requires "+
+       "compensation with more of the good. That is an upward-sloping curve, and it "+
+       "is the one case where the MRS is positive." },
+ { tag:"Reading a shape", given:"The indifference curves are vertical lines.",
+   q:"What does that tell you?",
+   opts:["The good on the vertical axis is neutral","The goods are perfect complements",
+         "The good on the horizontal axis is neutral","Preferences are not complete"], right:0,
+   why:"Moving vertically changes only x\u2082 and leaves her equally well off, so "+
+       "x\u2082 does not enter her ranking. Only x\u2081 decides how well off she is." },
+ { tag:"Reading a shape", given:"The curves are L-shaped, with corners along a ray from the origin.",
+   q:"What kind of preferences are these?",
+   opts:["Perfect complements","Perfect substitutes","Well-behaved","A good and a bad"], right:0,
+   why:"The goods are useful only in a fixed proportion, so extra units of whichever "+
+       "is already abundant add nothing &mdash; hence the flat arms. The ray through "+
+       "the corners is set by the recipe: one-for-one for shoes, x\u2082 = 2x\u2081 for "+
+       "two cookies per coffee." },
+ { tag:"Reading a shape", given:"The curves are straight, parallel and downward sloping.",
+   q:"What is true of the MRS?",
+   opts:["It is the same at every bundle","It falls as x\u2081 rises",
+         "It is undefined","It is positive"], right:0,
+   why:"A straight line has one slope everywhere, so her willingness to trade never "+
+       "changes no matter how much of each she already has. That constant MRS is what "+
+       "makes goods perfect substitutes, and it is why they lead to corner solutions "+
+       "once a budget constraint arrives." }
+];
+
+var P_MIX=[
+ { tag:"Relations", given:"x &#8829; y holds and y &#8829; x also holds.",
+   q:"What follows?", opts:["x ~ y","x &#8827; y","y &#8827; x","Nothing"], right:0,
+   why:"Each is at least as good as the other, which is exactly what indifference "+
+       "means. If only the first held, it would be strict preference." },
+ { tag:"Transitivity", given:"A consumer with cyclic preferences: x &#8827; y &#8827; z &#8827; x.",
+   q:"What is the problem?",
+   opts:["She has no best bundle in any set","Her curves would be vertical",
+         "She violates completeness","Her preferences are not convex"], right:0,
+   why:"Whatever she picks, something else beats it. Transitivity is less a claim "+
+       "about psychology than the condition that makes 'most preferred' mean anything "+
+       "at all." },
+ { tag:"Monotonicity", given:"Pollution on one axis.",
+   q:"How does the course handle this?",
+   opts:["Redefine the axis as pollution reduction","Drop monotonicity",
+         "Assume the consumer is indifferent","Use perfect complements"], right:0,
+   why:"Monotonicity is a claim about goods, and pollution is not one. Relabelling "+
+       "the axis as a reduction turns it into a good and the assumption holds again. "+
+       "The other standard counterexample, ice cream past satiation, is handled by "+
+       "assuming we stay below that point." },
+ { tag:"Indifference curves", given:"Two indifference curves of the <em>same</em> consumer cross.",
+   q:"What is wrong?",
+   opts:["It contradicts transitivity and monotonicity together",
+         "It contradicts completeness","It contradicts convexity","Nothing is wrong"], right:0,
+   why:"At the crossing A, pick B and C further out on the two curves. A ~ B and "+
+       "A ~ C, so B ~ C by transitivity. But one has more of both goods, so it is "+
+       "strictly preferred by monotonicity. Both assumptions are needed to get the "+
+       "contradiction." },
+ { tag:"Indifference curves", given:"Two <em>different people's</em> indifference curves cross.",
+   q:"Is that a problem?",
+   opts:["No &mdash; and it is what makes trade worthwhile","Yes, for the same reason as before",
+         "Only if both are well-behaved","Only if they cross twice"], right:0,
+   why:"The argument compares one person's rankings with her own. Two people whose "+
+       "curves cross simply value the goods differently at that bundle, and that "+
+       "difference is precisely the basis for a mutually beneficial trade." },
+ { tag:"Completeness", given:"An indifference curve passes through every point in the plane.",
+   q:"Which assumption delivers this?",
+   opts:["Completeness","Transitivity","Monotonicity","Reflexivity"], right:0,
+   why:"Every bundle must be rankable against every other, so every bundle must lie "+
+       "on some curve. The infinite family of curves is completeness drawn." },
+ { tag:"Preferred sets", given:"A bundle x and the curve through it.",
+   q:"What is the difference between the weakly and strictly preferred sets?",
+   opts:["The weakly preferred set includes the curve itself","They are the same",
+         "The strictly preferred set includes the curve itself",
+         "The weakly preferred set is below the curve"], right:0,
+   why:"Weakly preferred means at least as good, which includes the bundles she is "+
+       "indifferent to &mdash; the curve. Strictly preferred excludes them. It is the "+
+       "difference between &#8829; and &#8827;, drawn as a region." },
+ { tag:"Perfect substitutes", given:"A consumer always trades two reds for one blue.",
+   q:"What is the slope of her indifference curves?",
+   opts:["Constant, at &minus;1/2 or &minus;2 depending on the axes","&minus;1",
+         "It varies along the curve","Vertical"], right:0,
+   why:"Perfect substitutes need not be one-for-one. The slope is constant, and its "+
+       "value is the rate of exchange she is willing to make; which of &minus;1/2 or "+
+       "&minus;2 you write depends on which good is on which axis." },
+ { tag:"Convexity", given:"Averages are strictly preferred to extremes.",
+   q:"What does this mean geometrically?",
+   opts:["Curves bow in toward the origin","Curves are straight lines",
+         "Curves bow away from the origin","Curves are vertical"], right:0,
+   why:"Mixing two bundles she is indifferent between lands above the curve, in the "+
+       "preferred set. That is what a curve bowed toward the origin looks like, and it "+
+       "is the formal content of a taste for variety." },
+ { tag:"Convexity", given:"Preferences are convex but not strictly convex.",
+   q:"What does that allow?",
+   opts:["An indifference curve with a straight segment","Curves that cross",
+         "Upward-sloping curves","Vertical curves"], right:0,
+   why:"Along a flat segment a mixture is exactly as good as the extremes rather than "+
+       "better. Harmless here; it matters in Lecture 4, where a flat segment lying "+
+       "along the budget line makes every bundle on it optimal and the answer is no "+
+       "longer unique." },
+ { tag:"Convexity", given:"Olives and ice cream: she prefers either one to a mixture.",
+   q:"What does this show?",
+   opts:["These preferences are not convex","These goods are perfect complements",
+         "One of them is a bad","Transitivity fails"], right:0,
+   why:"Averages are worse than extremes, which is the opposite of convexity. The "+
+       "honest caveat is that a longer time horizon weakens the objection: olives this "+
+       "evening and ice cream tomorrow is a fine mixture. Convexity is more plausible "+
+       "the more broadly the goods are defined." },
+ { tag:"Big picture", given:"The mountain analogy used through this part of the course.",
+   q:"What does an indifference curve correspond to on the mountain?",
+   opts:["A contour line, joining points at one altitude","The steepest path up",
+         "The summit","The path the consumer takes"], right:0,
+   why:"Altitude is how well off she is, so a path that keeps altitude constant joins "+
+       "the bundles she is indifferent between. Lecture 3 makes this exact, and "+
+       "Lecture 4 adds a fence round the part of the mountain she can afford." }
+];
+
+/* ===================== navigation and boot ===================== */
+var TITLES=["Assumptions","Indifference curves","Why curves cannot cross","Five kinds","Convexity"];
+var visited={0:true}, current=0;
+function buildNav(){
+  var row=el("stagerow"); row.innerHTML="";
+  TITLES.forEach(function(t,i){
+    var b=document.createElement("button");
+    b.className="sbtn"; b.type="button";
+    b.innerHTML='<span class="n">'+(i+1)+'</span>'+t;
+    b.addEventListener("click",function(){ go(i); });
+    row.appendChild(b);
+  });
+  syncNav();
+}
+function syncNav(){
+  var row=el("stagerow");
+  Array.prototype.forEach.call(row.children,function(b,i){
+    b.setAttribute("aria-current", i===current?"true":"false");
+    if(visited[i]&&i!==current) b.classList.add("done"); else b.classList.remove("done");
+  });
+}
+function go(i){
+  current=i; visited[i]=true;
+  for(var k=0;k<TITLES.length;k++) el("st"+k).classList.toggle("on",k===i);
+  syncNav(); window.scrollTo({top:0,behavior:"smooth"}); redrawAll();
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-go]"),function(b){
+  b.addEventListener("click",function(){ go(+b.getAttribute("data-go")); });
+});
+function redrawAll(){
+  if(pA){ pA.resize(); draw1(); }
+  if(pB){ pB.resize(); draw2(); }
+  if(pC){ pC.resize(); draw3(); }
+  if(pD){ pD.resize(); draw4(); }
+}
+var booted=false;
+function boot(){
+  if(booted) return; booted=true;
+  var base={xmin:0,xmax:20,ymin:0,ymax:20};
+  pA=new Plot(el("c1"),Object.assign({},base,{h:380}));
+  pB=new Plot(el("c2"),Object.assign({},base,{h:380}));
+  pC=new Plot(el("c3"),Object.assign({},base,{h:380}));
+  pD=new Plot(el("c4"),Object.assign({},base,{h:360}));
+  new Quiz("probs1",P_CHAIN,{mini:"score1"});
+  new Quiz("probs2",P_SHAPES,{mini:"score2"});
+  var mix=new Quiz("probs",P_MIX,{});
+  el("resetp").addEventListener("click",function(){
+    mix.answered={}; mix.build();
+    el("scorebar").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  buildNav(); redrawAll();
+}
+var rt;
+window.addEventListener("resize",function(){ clearTimeout(rt); rt=setTimeout(redrawAll,120); });
+if(window.matchMedia){
+  var mq=window.matchMedia("(prefers-color-scheme:dark)");
+  if(mq.addEventListener) mq.addEventListener("change",redrawAll);
+}
+document.addEventListener("DOMContentLoaded",boot);
+if(document.readyState!=="loading") boot();
+</script>
+</body>
+</html>
