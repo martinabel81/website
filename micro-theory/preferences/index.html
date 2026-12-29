@@ -175,6 +175,34 @@ table.rel{border-collapse:collapse;margin:1rem 0;font-size:.95rem;width:100%;max
 table.rel th,table.rel td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line)}
 table.rel th{font-family:var(--serif);font-weight:600}
 table.rel td:first-child{font-family:var(--serif);font-size:1.05rem;white-space:nowrap}
+
+/* ---- video: click to load. Nothing is requested from Panopto until the
+   viewer presses play, so the page stays fast and no third party is told
+   about a visit to a page that merely mentions a video. ---- */
+.vid{margin:1.3rem 0;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.vid .vtop{display:flex;gap:.85rem;align-items:flex-start;padding:.95rem 1.05rem}
+.vid .vkind{flex:0 0 auto;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);background:var(--chip);border-radius:999px;padding:.24rem .62rem;
+  margin-top:.18rem;white-space:nowrap}
+.vid .vmeta{flex:1 1 auto;min-width:0}
+.vid .vmeta h4{margin:0;font-family:var(--serif);font-size:1.02rem;font-weight:600;line-height:1.3}
+.vid .vmeta p{margin:.28rem 0 0;font-size:.89rem;color:var(--muted);max-width:none}
+.vid .vlen{flex:0 0 auto;font-size:.82rem;color:var(--muted);margin-top:.3rem;white-space:nowrap}
+.vplay{display:block;width:100%;border:0;border-top:1px solid var(--line);
+  background:var(--accent-soft);color:var(--accent);cursor:pointer;font:inherit;
+  font-size:.92rem;font-weight:500;padding:.78rem 1rem;text-align:center}
+.vplay:hover{filter:brightness(.97)}
+.vplay:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.vplay .tri{display:inline-block;margin-right:.45rem;transform:translateY(1px)}
+.vframe{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vsoon{border-top:1px solid var(--line);padding:.78rem 1rem;text-align:center;
+  font-size:.89rem;color:var(--muted);background:var(--chip)}
+@media (max-width:560px){
+  .vid .vtop{flex-wrap:wrap}
+  .vid .vlen{margin-top:0}
+}
 </style>
 </head>
 <body>
@@ -200,6 +228,11 @@ table.rel td:first-child{font-family:var(--serif);font-size:1.05rem;white-space:
   <h2 id="h0">Relations and assumptions</h2>
   <p class="lede">Three symbols, four assumptions. Nothing is measured; everything
   is ranked.</p>
+
+  <div class="vid" data-pid=""
+       data-kind="Core concept" data-len="~10 min"
+       data-title="Preferences and indifference curves"
+       data-note="The lecture version of this material, if you would rather watch it first."></div>
 
   <p>A preference relation does one job: given any two bundles, it says which the
   consumer would rather have, or that she does not mind. There is no scale and no
@@ -483,6 +516,11 @@ table.rel td:first-child{font-family:var(--serif);font-size:1.05rem;white-space:
   olives this evening and ice cream tomorrow is a perfectly good mixture. Convexity
   gets more plausible the more broadly the goods are defined.</p>
 
+  <div class="vid" data-pid=""
+       data-kind="Practice walkthrough" data-len="~10 min"
+       data-title="A preferences problem, worked"
+       data-note="A full problem talked through end to end, of the kind below."></div>
+
   <div class="score" id="scorebar">
     <span class="big" id="scoretxt">0 of 12 answered</span>
     <span style="color:var(--muted);font-size:.88rem" id="scorenote">Nothing is recorded or sent anywhere.</span>
@@ -502,7 +540,9 @@ table.rel td:first-child{font-family:var(--serif);font-size:1.05rem;white-space:
     <p>Martin Abel, Bowdoin College &middot; <a href="../">Micro Theory</a> &middot;
     Licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>
     &mdash; adapt it for your own course, with attribution.</p>
-    <p>Runs entirely in your browser. Nothing is stored, recorded or sent anywhere.</p>
+    <p>The exercises run entirely in your browser: nothing you type is stored,
+    recorded or sent anywhere. The videos are hosted on Bowdoin&rsquo;s Panopto, and
+    nothing is requested from it unless you press play.</p>
   </div>
 </footer>
 
@@ -1138,6 +1178,49 @@ function redrawAll(){
   if(pD){ pD.resize(); draw4(); }
 }
 var booted=false;
+/* ===================== video (Panopto, click to load) =====================
+   To add a recording: open the video in Panopto, set "Who can access this
+   video" to Public (unlisted), click Embed, and copy the id out of the embed
+   code's src. Paste it into that card's data-pid and nothing else changes.
+   A card with no id renders as "Recording to come" rather than a dead player. */
+var PANOPTO = "https://bowdoin.hosted.panopto.com/Panopto/Pages/Embed.aspx";
+function buildVideos(){
+  Array.prototype.forEach.call(document.querySelectorAll(".vid"),function(box){
+    if(box.getAttribute("data-built")) return;
+    box.setAttribute("data-built","1");
+    var at=function(n){ return box.getAttribute(n)||""; };
+    var pid=at("data-pid").trim();
+    var top=document.createElement("div"); top.className="vtop";
+    top.innerHTML='<span class="vkind">'+(at("data-kind")||"Video")+'</span>'+
+      '<span class="vmeta"><h4>'+at("data-title")+'</h4>'+
+      (at("data-note")?'<p>'+at("data-note")+'</p>':'')+'</span>'+
+      (at("data-len")?'<span class="vlen">'+at("data-len")+'</span>':'');
+    box.appendChild(top);
+    if(!/^[0-9a-fA-F-]{30,}$/.test(pid)){
+      var soon=document.createElement("div");
+      soon.className="vsoon"; soon.textContent="Recording to come.";
+      box.appendChild(soon); return;
+    }
+    var btn=document.createElement("button");
+    btn.type="button"; btn.className="vplay";
+    btn.innerHTML='<span class="tri" aria-hidden="true">&#9654;</span>Play the video';
+    btn.setAttribute("aria-label","Play the video: "+(at("data-title")||"lecture video"));
+    btn.addEventListener("click",function(){
+      var wrap=document.createElement("div"); wrap.className="vframe";
+      var fr=document.createElement("iframe");
+      fr.src=PANOPTO+"?id="+encodeURIComponent(pid)+
+        "&autoplay=true&offerviewer=true&showtitle=false&showbrand=false"+
+        "&captions=false&interactivity=all";
+      fr.setAttribute("title",at("data-title")||"Lecture video");
+      fr.setAttribute("allow","autoplay; fullscreen");
+      fr.setAttribute("allowfullscreen","");
+      wrap.appendChild(fr);
+      btn.parentNode.replaceChild(wrap,btn);
+    });
+    box.appendChild(btn);
+  });
+}
+
 function boot(){
   if(booted) return; booted=true;
   var base={xmin:0,xmax:20,ymin:0,ymax:20};
@@ -1152,6 +1235,7 @@ function boot(){
     mix.answered={}; mix.build();
     el("scorebar").scrollIntoView({behavior:"smooth",block:"center"});
   });
+  buildVideos();
   buildNav(); redrawAll();
 }
 var rt;

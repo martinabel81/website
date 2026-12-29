@@ -59,6 +59,30 @@
   .topic .t-meta{flex-basis:100%;order:3}
   .t-body{padding:0 16px 18px}
 }
+
+/* ---- video: click to load. Nothing is requested from Panopto until the
+   viewer presses play. ---- */
+.vid{margin:1rem 0 0;border:1px solid var(--line);border-radius:10px;
+  background:var(--surface,#fff);overflow:hidden}
+.vid .vtop{display:flex;gap:.85rem;align-items:flex-start;padding:.9rem 1rem}
+.vid .vkind{flex:0 0 auto;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);background:var(--chip,#f1efe9);border-radius:999px;
+  padding:.24rem .62rem;margin-top:.18rem;white-space:nowrap}
+.vid .vmeta{flex:1 1 auto;min-width:0}
+.vid .vmeta h4{margin:0;font-size:1rem;font-weight:600;line-height:1.3}
+.vid .vmeta p{margin:.28rem 0 0;font-size:.89rem;color:var(--muted)}
+.vid .vlen{flex:0 0 auto;font-size:.82rem;color:var(--muted);margin-top:.3rem;white-space:nowrap}
+.vplay{display:block;width:100%;border:0;border-top:1px solid var(--line);
+  background:var(--accent-soft,#e7edf4);color:var(--accent,#23446b);cursor:pointer;
+  font:inherit;font-size:.92rem;font-weight:500;padding:.78rem 1rem;text-align:center}
+.vplay:hover{filter:brightness(.97)}
+.vplay:focus-visible{outline:2px solid var(--accent,#23446b);outline-offset:-3px}
+.vplay .tri{display:inline-block;margin-right:.45rem;transform:translateY(1px)}
+.vframe{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vsoon{border-top:1px solid var(--line);padding:.78rem 1rem;text-align:center;
+  font-size:.89rem;color:var(--muted);background:var(--chip,#f1efe9)}
+@media (max-width:560px){ .vid .vtop{flex-wrap:wrap} .vid .vlen{margin-top:0} }
 </style>
 </head>
 <body>
@@ -113,6 +137,14 @@
             problems. Nothing is recorded or sent anywhere.</p>
           </div>
         </div>
+
+        <div class="vid" data-pid=""
+             data-kind="Core concept" data-len="~10 min"
+             data-title="Preferences and indifference curves"></div>
+
+        <div class="vid" data-pid=""
+             data-kind="Practice walkthrough" data-len="~10 min"
+             data-title="A preferences problem, worked"></div>
       </div>
     </details>
 
@@ -139,6 +171,14 @@
             24 practice problems. Nothing is recorded or sent anywhere.</p>
           </div>
         </div>
+
+        <div class="vid" data-pid=""
+             data-kind="Core concept" data-len="~10 min"
+             data-title="Partial derivatives and the MRS"></div>
+
+        <div class="vid" data-pid=""
+             data-kind="Practice walkthrough" data-len="~10 min"
+             data-title="A partial derivatives problem, worked"></div>
       </div>
     </details>
 
@@ -165,6 +205,14 @@
             four preference types side by side &middot; 24 practice problems.</p>
           </div>
         </div>
+
+        <div class="vid" data-pid=""
+             data-kind="Core concept" data-len="~10 min"
+             data-title="Budget constraints and optimal choice"></div>
+
+        <div class="vid" data-pid=""
+             data-kind="Practice walkthrough" data-len="~10 min"
+             data-title="An optimal choice problem, worked"></div>
       </div>
     </details>
   </section>
@@ -198,6 +246,44 @@ document.getElementById("yr").textContent = new Date().getFullYear();
   var el = document.getElementById(id);
   if(el && el.tagName === "DETAILS"){ el.open = true; el.scrollIntoView(); }
 })();
+
+// ---- video cards: the Panopto player is only fetched once you press play ----
+// To add a recording: in Panopto set the video's access to Public (unlisted),
+// click Embed, and copy the id out of the src. Paste it into data-pid below.
+var PANOPTO = "https://bowdoin.hosted.panopto.com/Panopto/Pages/Embed.aspx";
+Array.prototype.forEach.call(document.querySelectorAll(".vid"), function(box){
+  var at = function(n){ return box.getAttribute(n) || ""; };
+  var pid = at("data-pid").trim();
+  var top = document.createElement("div");
+  top.className = "vtop";
+  top.innerHTML = '<span class="vkind">' + (at("data-kind") || "Video") + '</span>' +
+    '<span class="vmeta"><h4>' + at("data-title") + '</h4>' +
+    (at("data-note") ? '<p>' + at("data-note") + '</p>' : '') + '</span>' +
+    (at("data-len") ? '<span class="vlen">' + at("data-len") + '</span>' : '');
+  box.appendChild(top);
+  if(!/^[0-9a-fA-F-]{30,}$/.test(pid)){
+    var soon = document.createElement("div");
+    soon.className = "vsoon"; soon.textContent = "Recording to come.";
+    box.appendChild(soon); return;
+  }
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "vplay";
+  btn.innerHTML = '<span class="tri" aria-hidden="true">&#9654;</span>Play the video';
+  btn.setAttribute("aria-label", "Play the video: " + (at("data-title") || "lecture video"));
+  btn.addEventListener("click", function(){
+    var wrap = document.createElement("div"); wrap.className = "vframe";
+    var fr = document.createElement("iframe");
+    fr.src = PANOPTO + "?id=" + encodeURIComponent(pid) +
+      "&autoplay=true&offerviewer=true&showtitle=false&showbrand=false" +
+      "&captions=false&interactivity=all";
+    fr.setAttribute("title", at("data-title") || "Lecture video");
+    fr.setAttribute("allow", "autoplay; fullscreen");
+    fr.setAttribute("allowfullscreen", "");
+    wrap.appendChild(fr);
+    btn.parentNode.replaceChild(wrap, btn);
+  });
+  box.appendChild(btn);
+});
 </script>
 </body>
 </html>
