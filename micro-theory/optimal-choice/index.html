@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget Constraints and Optimal Choice — Interactive Tool</title>
+<meta name="claude:search" content="An interactive teaching tool for intermediate microeconomics. The reader drags sliders to pivot and shift a budget line, compares the marginal rate of substitution against the price ratio to see which way to move along the line, finds the optimum where the two are equal, and then works through four preference types where the tangency condition succeeds, fails at a corner, fails at a kink, or finds a minimum instead of a maximum. Practice problems throughout. Also called a budget constraint explorer or a consumer optimum tool.">
+<meta name="description" content="An interactive, self-paced tool for intermediate microeconomics: the budget constraint, the tangency condition, and the cases where tangency does not apply.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --text:#1d2329; --muted:#5d6670; --line:#e4e1da;
+  --accent:#23446b; --accent-soft:#e7edf4; --chip:#f1efe9;
+  --serif:"Source Serif 4",Georgia,serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --radius:10px; --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.05);
+  --gx:#b4561f; --gy:#1f6f66; --ok:#1f6f45; --no:#9c2d2d;
+  --grid:#eceae4;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14171b;--surface:#1c2026;--text:#e6e8eb;--muted:#9aa3ad;--line:#2c3239;
+    --accent:#8fb4e0;--accent-soft:#1f2a37;--chip:#232830;--shadow:none;
+    --gx:#e8955d;--gy:#63bdb0;--ok:#6cc08d;--no:#e08a8a;--grid:#262c33;}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.25;margin:0}
+a{color:var(--accent)}
+.wrap{max-width:880px;margin:0 auto;padding:0 1.1rem}
+header.top{border-bottom:1px solid var(--line);background:var(--surface)}
+header.top .wrap{padding-top:1.6rem;padding-bottom:1.4rem}
+h1{font-size:1.55rem;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:.45rem 0 0;font-size:.97rem;max-width:62ch}
+.crumb{font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);
+  font-weight:600;margin-bottom:.5rem}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--accent)}
+nav.stages{position:sticky;top:0;z-index:20;background:var(--bg);
+  border-bottom:1px solid var(--line);margin-bottom:1.6rem}
+.stagerow{display:flex;gap:.4rem;overflow-x:auto;padding:.6rem 1.1rem;
+  max-width:880px;margin:0 auto;scrollbar-width:none}
+.stagerow::-webkit-scrollbar{display:none}
+.sbtn{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);
+  color:var(--muted);border-radius:999px;padding:.34rem .78rem;font-size:.84rem;
+  font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap;
+  display:flex;align-items:center;gap:.4rem;transition:.15s}
+.sbtn:hover{border-color:var(--accent);color:var(--text)}
+.sbtn .n{display:inline-flex;align-items:center;justify-content:center;
+  width:1.15rem;height:1.15rem;border-radius:50%;background:var(--chip);
+  font-size:.7rem;font-weight:600;color:var(--muted)}
+.sbtn[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sbtn[aria-current="true"] .n{background:rgba(255,255,255,.25);color:#fff}
+.sbtn.done .n{background:var(--ok);color:#fff}
+.sbtn[aria-current="true"].done .n{background:rgba(255,255,255,.3);color:#fff}
+.stage{display:none;animation:fade .25s ease}
+.stage.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font-size:1.3rem;margin-bottom:.5rem}
+.lede{color:var(--muted);margin:.4rem 0 1.3rem;max-width:64ch}
+p{margin:.9rem 0;max-width:64ch}
+.sechead{font-family:var(--serif);font-size:1.1rem;font-weight:600;
+  margin:2.2rem 0 .2rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.sechead.plain{border-top:none;padding-top:0;margin-top:1.8rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:1.1rem;margin:1.2rem 0}
+.card h3{font-size:1.02rem;margin-bottom:.5rem}
+.card .cap{margin-top:0;font-size:.92rem;color:var(--muted)}
+.figwrap{position:relative;width:100%}
+canvas{display:block;width:100%;border-radius:8px;touch-action:pan-y}
+canvas.grab{cursor:grab;touch-action:none}
+canvas.grab:active{cursor:grabbing}
+.ctrls{display:flex;flex-direction:column;gap:.75rem;margin-top:.9rem;
+  padding-top:.9rem;border-top:1px solid var(--line)}
+.ctrl{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem}
+.ctrl label{font-size:.88rem;font-weight:500;white-space:nowrap}
+.ctrl .val{font-variant-numeric:tabular-nums;font-size:.88rem;font-weight:600;
+  min-width:3.2rem;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;
+  background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--line);border-radius:2px}
+input[type=range]::-moz-range-track{height:4px;background:var(--line);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;
+  border-radius:50%;background:var(--accent);margin-top:-6.5px;border:2px solid var(--surface);
+  box-shadow:0 1px 3px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;
+  background:var(--accent);border:2px solid var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.ctrl.cx input[type=range]::-webkit-slider-thumb{background:var(--gx)}
+.ctrl.cx input[type=range]::-moz-range-thumb{background:var(--gx)}
+.ctrl.cy input[type=range]::-webkit-slider-thumb{background:var(--gy)}
+.ctrl.cy input[type=range]::-moz-range-thumb{background:var(--gy)}
+.ctrl.cx label,.ctrl.cx .val{color:var(--gx)}
+.ctrl.cy label,.ctrl.cy .val{color:var(--gy)}
+.math{font-family:var(--serif);font-size:1.02rem;line-height:1.9}
+.readout{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 0}
+.rbox{flex:1 1 150px;border:1px solid var(--line);border-radius:8px;padding:.6rem .75rem;
+  background:var(--bg)}
+.rbox .k{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);font-weight:600;display:block;margin-bottom:.15rem}
+.rbox .v{font-family:var(--serif);font-size:1.12rem;font-weight:600;
+  font-variant-numeric:tabular-nums}
+.rbox .f{font-size:.76rem;color:var(--muted);font-family:var(--serif);margin-top:.1rem}
+.rbox.bx{border-left:3px solid var(--gx)} .rbox.bx .v{color:var(--gx)}
+.rbox.by{border-left:3px solid var(--gy)} .rbox.by .v{color:var(--gy)}
+.rbox.ba{border-left:3px solid var(--accent)} .rbox.ba .v{color:var(--accent)}
+.rbox.wide{flex:1 1 100%}
+.verdictbar{margin:.9rem 0 0;padding:.65rem .85rem;border-radius:8px;font-size:.93rem;
+  background:var(--accent-soft);border:1px solid var(--line)}
+.verdictbar strong{font-family:var(--serif)}
+.predict{background:var(--accent-soft);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1rem 1.1rem;margin:1.3rem 0}
+.predict .q{font-family:var(--serif);font-size:1.04rem;font-weight:600;margin-bottom:.2rem}
+.predict .hint{font-size:.87rem;color:var(--muted);margin:.25rem 0 .8rem}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opt{border:1px solid var(--line);background:var(--surface);color:var(--text);
+  border-radius:999px;padding:.42rem .95rem;font-size:.89rem;font-weight:500;
+  cursor:pointer;font-family:inherit;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.opt.wrong{background:var(--no);border-color:var(--no);color:#fff;opacity:1}
+.fb{margin-top:.85rem;padding-top:.8rem;border-top:1px solid var(--line);
+  font-size:.93rem;display:none}
+.fb.on{display:block}
+.fb .verdict{font-weight:600;font-family:var(--serif);font-size:1rem}
+.fb .verdict.y{color:var(--ok)} .fb .verdict.n{color:var(--no)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);
+  border-radius:8px;padding:.45rem .9rem;font-size:.88rem;font-weight:500;
+  cursor:pointer;font-family:inherit;transition:.15s}
+.btn:hover{border-color:var(--accent)}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.solid:hover{opacity:.9}
+.btnrow{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;
+  margin:2.2rem 0 1rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.key{border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1.2rem 0}
+.key strong{font-family:var(--serif)}
+.key p{margin:.3rem 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.82rem;color:var(--muted);
+  margin-top:.6rem}
+.legend span{display:flex;align-items:center;gap:.35rem}
+.sw{width:15px;height:3px;border-radius:2px;display:inline-block}
+.prob{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+  padding:1rem 1.1rem;margin:.9rem 0;box-shadow:var(--shadow)}
+.prob .tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;
+  color:var(--muted);font-weight:600}
+.prob .qt{font-family:var(--serif);font-size:1.04rem;margin:.35rem 0 .3rem}
+.prob .given{font-family:var(--serif);color:var(--muted);font-size:.95rem;margin-bottom:.75rem}
+.score{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;
+  background:var(--chip);border-radius:var(--radius);padding:.7rem 1rem;margin:1.2rem 0}
+.score .big{font-family:var(--serif);font-weight:600;font-size:1.1rem}
+.miniscore{font-size:.85rem;color:var(--muted);margin:.7rem 0 0;font-weight:500}
+footer.site{border-top:1px solid var(--line);margin-top:3rem;background:var(--surface)}
+footer.site .wrap{padding:1.4rem 1.1rem;font-size:.85rem;color:var(--muted)}
+footer.site p{margin:.3rem 0;max-width:none}
+sup{font-size:.72em}
+.nowrap{white-space:nowrap}
+.prefrow{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .9rem}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="crumb"><a href="../">Micro Theory</a> &middot; Econ 2555 &middot; Lecture 4</div>
+    <h1>Budget constraints and optimal choice</h1>
+    <p class="sub">Lecture 3 gave the rate at which a consumer is <em>willing</em> to trade.
+    This adds the rate at which the market <em>lets</em> her, and puts the two together.
+    Five stages, with practice at the end of each.</p>
+  </div>
+</header>
+
+<nav class="stages" aria-label="Sections">
+  <div class="stagerow" id="stagerow"></div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ STAGE 1 ============ -->
+<section class="stage on" id="st0" aria-labelledby="h0">
+  <h2 id="h0">The budget line</h2>
+  <p class="lede">What the consumer can afford, and the one number that summarises
+  the terms the market offers.</p>
+
+  <p>Preferences on their own cannot determine a choice. If more is always better,
+  then asked for the best bundle with nothing standing in the way, the answer runs
+  off to infinity. Something has to limit what is available, and the simplest
+  version of that is a budget: income <span class="math">m</span>, prices
+  <span class="math">p<sub>1</sub></span> and <span class="math">p<sub>2</sub></span>,
+  and the requirement that spending not exceed income.</p>
+
+  <div class="card" style="text-align:center;padding:.9rem">
+    <span class="math" style="font-size:1.08rem">
+      p<sub>1</sub>x<sub>1</sub> + p<sub>2</sub>x<sub>2</sub> &le; m
+      &nbsp;&nbsp;<span style="color:var(--muted);font-size:.85rem;font-family:var(--sans)">
+      the budget <em>set</em></span>
+      &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+      p<sub>1</sub>x<sub>1</sub> + p<sub>2</sub>x<sub>2</sub> = m
+      &nbsp;&nbsp;<span style="color:var(--muted);font-size:.85rem;font-family:var(--sans)">
+      the budget <em>line</em></span>
+    </span>
+  </div>
+
+  <div class="card">
+    <h3>Move the three sliders</h3>
+    <p class="cap">Watch what each one does to the line. They do not all do the same
+    kind of thing, and the difference is the point of this page.</p>
+    <div class="figwrap"><canvas id="c1" height="340"></canvas></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--accent)"></i> budget line</span>
+      <span><i class="sw" style="background:var(--muted);opacity:.45"></i> where it started</span>
+    </div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="s1m">income m</label>
+        <input type="range" id="s1m" min="40" max="200" step="4" value="100">
+        <span class="val" id="v1m">100</span></div>
+      <div class="ctrl cx"><label for="s1p1">price p<sub>1</sub></label>
+        <input type="range" id="s1p1" min="1" max="12" step="0.5" value="4">
+        <span class="val" id="v1p1">4</span></div>
+      <div class="ctrl cy"><label for="s1p2">price p<sub>2</sub></label>
+        <input type="range" id="s1p2" min="1" max="12" step="0.5" value="6">
+        <span class="val" id="v1p2">6</span></div>
+    </div>
+    <div class="readout">
+      <div class="rbox bx"><span class="k">Intercept on x<sub>1</sub></span>
+        <span class="v" id="r1a">25.0</span><div class="f">m / p<sub>1</sub></div></div>
+      <div class="rbox by"><span class="k">Intercept on x<sub>2</sub></span>
+        <span class="v" id="r1b">16.7</span><div class="f">m / p<sub>2</sub></div></div>
+      <div class="rbox ba"><span class="k">Slope</span>
+        <span class="v" id="r1s">&minus;0.67</span><div class="f">&minus;p<sub>1</sub>/p<sub>2</sub></div></div>
+    </div>
+    <div class="btnrow"><button class="btn" id="b1reset">Reset to m = 100, p&#8321; = 4, p&#8322; = 6</button></div>
+  </div>
+
+  <h3 class="sechead plain">Where the slope comes from</h3>
+  <p>Solve the budget line for <span class="math">x<sub>2</sub></span> and it is an
+  ordinary straight line:</p>
+
+  <div class="card" style="text-align:center">
+    <div class="math" style="font-size:1.06rem">
+      p<sub>1</sub>x<sub>1</sub> + p<sub>2</sub>x<sub>2</sub> = m
+      <div style="margin:.4rem 0;color:var(--muted);font-size:.9rem;font-family:var(--sans)">so</div>
+      x<sub>2</sub> = m/p<sub>2</sub> &minus; (p<sub>1</sub>/p<sub>2</sub>)&middot;x<sub>1</sub>
+    </div>
+  </div>
+
+  <p>The intercepts are what you get spending everything on one good. The slope is
+  <span class="math">&minus;p<sub>1</sub>/p<sub>2</sub></span>, and it is the
+  <strong>opportunity cost</strong> of good 1: to get one more unit of
+  <span class="math">x<sub>1</sub></span> you must give up
+  <span class="math">p<sub>1</sub>/p<sub>2</sub></span> units of
+  <span class="math">x<sub>2</sub></span>. Nothing about the consumer's tastes appears
+  in it. This is the market's offer, the same for everybody facing these prices.</p>
+
+  <div class="predict" data-q="q0">
+    <div class="q">Predict before you slide.</div>
+    <p class="hint">Starting from m = 100, p<sub>1</sub> = 4, p<sub>2</sub> = 6:
+    raise <span class="math">p<sub>1</sub></span> on its own. What happens to the line?</p>
+    <div class="opts">
+      <button class="opt" data-a="0">It shifts inward, staying parallel</button>
+      <button class="opt" data-a="1">It pivots about the x<sub>2</sub> intercept</button>
+      <button class="opt" data-a="2">It pivots about the x<sub>1</sub> intercept</button>
+    </div>
+    <div class="fb" id="fb-q0"></div>
+  </div>
+
+  <div class="key">
+    <strong>Two kinds of change</strong>
+    <p>Changing income moves the line in or out without turning it: the trade-off
+    between the goods is untouched, only the scale of what is affordable changes.
+    Changing one price turns the line about the other good's intercept: the trade-off
+    itself has changed. Keeping those apart is most of what comparative statics is.</p>
+  </div>
+
+  <h3 class="sechead">Practice</h3>
+  <p style="margin-top:.2rem">Four problems on budget constraints.</p>
+  <div id="probs1"></div>
+  <p class="miniscore" id="score1"></p>
+
+  <div class="pager"><span></span><button class="btn solid" data-go="1">Next: two ratios &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 2 ============ -->
+<section class="stage" id="st1" aria-labelledby="h1">
+  <h2 id="h1">Two ratios, in the same units</h2>
+  <p class="lede">The consumer has a rate at which she is willing to trade. The market
+  has a rate at which it lets her. Both are ratios, and they are comparable.</p>
+
+  <p>From Lecture 3, the slope of an indifference curve is
+  <span class="math">&minus;MU<sub>1</sub>/MU<sub>2</sub></span>, and its magnitude,
+  the MRS, is how much <span class="math">x<sub>2</sub></span> she would hand over for
+  one more <span class="math">x<sub>1</sub></span> and feel no different. From this
+  page, the slope of the budget line is
+  <span class="math">&minus;p<sub>1</sub>/p<sub>2</sub></span>, how much
+  <span class="math">x<sub>2</sub></span> the market <em>makes</em> her give up for one
+  more <span class="math">x<sub>1</sub></span>.</p>
+
+  <p>Put them side by side and the comparison does real work. If she would give up more
+  than the market charges, she should buy more <span class="math">x<sub>1</sub></span>.
+  If she would give up less, she is buying too much of it already.</p>
+
+  <div class="card">
+    <h3>Drag the point along the budget line</h3>
+    <p class="cap">Preferences are <span class="math">U = &radic;(x<sub>1</sub>x<sub>2</sub>)</span>,
+    with m = 100, p<sub>1</sub> = 4, p<sub>2</sub> = 6. The blue curve is the indifference
+    curve through wherever you are standing.</p>
+    <div class="figwrap"><canvas id="c2" height="360" class="grab"></canvas></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--accent)"></i> budget line</span>
+      <span><i class="sw" style="background:var(--gy)"></i> indifference curve through your point</span>
+      <span><i class="sw" style="background:var(--gx)"></i> its tangent</span>
+    </div>
+    <div class="ctrls">
+      <div class="ctrl cx"><label for="s2x">x<sub>1</sub></label>
+        <input type="range" id="s2x" min="1" max="24" step="0.25" value="4">
+        <span class="val" id="v2x">4.0</span></div>
+    </div>
+    <div class="readout">
+      <div class="rbox by"><span class="k">MRS (willing)</span><span class="v" id="r2mrs">&mdash;</span>
+        <div class="f">MU<sub>1</sub>/MU<sub>2</sub> = x<sub>2</sub>/x<sub>1</sub></div></div>
+      <div class="rbox bx"><span class="k">Price ratio (allowed)</span><span class="v" id="r2pr">0.67</span>
+        <div class="f">p<sub>1</sub>/p<sub>2</sub> = 4/6</div></div>
+      <div class="rbox ba"><span class="k">Utility here</span><span class="v" id="r2u">&mdash;</span></div>
+    </div>
+    <div class="verdictbar" id="r2verdict">&nbsp;</div>
+  </div>
+
+  <div class="predict" data-q="q1">
+    <div class="q">Reason it through.</div>
+    <p class="hint">At some bundle on the line the MRS is 2 while the price ratio is
+    2/3. She values an extra <span class="math">x<sub>1</sub></span> at 2 units of
+    <span class="math">x<sub>2</sub></span>; the market charges her 2/3. What should
+    she do?</p>
+    <div class="opts">
+      <button class="opt" data-a="0">Buy more x<sub>1</sub>, less x<sub>2</sub></button>
+      <button class="opt" data-a="1">Buy more x<sub>2</sub>, less x<sub>1</sub></button>
+      <button class="opt" data-a="2">Stay where she is</button>
+    </div>
+    <div class="fb" id="fb-q1"></div>
+  </div>
+
+  <div class="key">
+    <strong>The one idea</strong>
+    <p>Anywhere the two ratios differ, there is a trade she wants to make and can
+    afford. So no such bundle can be her best. That leaves only bundles where they
+    are equal, which is the next page.</p>
+  </div>
+
+  <div class="pager">
+    <button class="btn" data-go="0">&larr; Back</button>
+    <button class="btn solid" data-go="2">Next: the optimum &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 3 ============ -->
+<section class="stage" id="st2" aria-labelledby="h2b">
+  <h2 id="h2b">The optimum</h2>
+  <p class="lede">Where the two ratios meet, and what that condition says when you
+  read it the other way round.</p>
+
+  <p>Searching along the budget line for the highest indifference curve you can
+  reach, the answer is where a curve just touches the line rather than crossing it.
+  At a crossing there are affordable bundles on both sides sitting on higher curves.
+  At a tangency there is nowhere better to go.</p>
+
+  <div class="card">
+    <h3>Find the highest curve you can afford</h3>
+    <p class="cap">Drag along the line and watch utility. The faint curves are other
+    utility levels, for reference.</p>
+    <div class="figwrap"><canvas id="c3" height="380" class="grab"></canvas></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--accent)"></i> budget line</span>
+      <span><i class="sw" style="background:var(--gy)"></i> curve through your point</span>
+      <span><i class="sw" style="background:var(--line)"></i> other utility levels</span>
+    </div>
+    <div class="ctrls">
+      <div class="ctrl cx"><label for="s3x">x<sub>1</sub></label>
+        <input type="range" id="s3x" min="1" max="24" step="0.25" value="4">
+        <span class="val" id="v3x">4.0</span></div>
+    </div>
+    <div class="readout">
+      <div class="rbox ba"><span class="k">Utility</span><span class="v" id="r3u">&mdash;</span></div>
+      <div class="rbox by"><span class="k">MU<sub>1</sub>/p<sub>1</sub></span><span class="v" id="r3a">&mdash;</span>
+        <div class="f">utility per dollar on good 1</div></div>
+      <div class="rbox bx"><span class="k">MU<sub>2</sub>/p<sub>2</sub></span><span class="v" id="r3b">&mdash;</span>
+        <div class="f">utility per dollar on good 2</div></div>
+    </div>
+    <div class="verdictbar" id="r3verdict">&nbsp;</div>
+    <div class="btnrow"><button class="btn" id="b3best">Jump to the optimum</button></div>
+  </div>
+
+  <h3 class="sechead plain">The condition, two ways</h3>
+  <div class="card" style="text-align:center">
+    <div class="math" style="font-size:1.08rem">
+      &minus;MU<sub>1</sub>/MU<sub>2</sub> = &minus;p<sub>1</sub>/p<sub>2</sub>
+      <div style="margin:.5rem 0;color:var(--muted);font-size:.9rem;font-family:var(--sans)">
+        cross-multiply, and the same statement reads</div>
+      MU<sub>1</sub>/p<sub>1</sub> = MU<sub>2</sub>/p<sub>2</sub>
+    </div>
+  </div>
+
+  <p>The first form says the rate at which she is willing to trade equals the rate at
+  which the market lets her. The second says the last dollar spent on each good buys
+  the same amount of utility. If it did not, she could move a dollar from the good
+  with the lower return to the one with the higher and be better off, so she would
+  not have been at her best.</p>
+
+  <p>This is the reason the condition is sometimes called <em>bang for your buck</em>.
+  If an extra unit of coffee gives twice the marginal utility of an extra donut, then
+  at the optimum coffee costs twice as much. Otherwise there is a dollar in the wrong
+  place.</p>
+
+  <div class="predict" data-q="q2">
+    <div class="q">One more.</div>
+    <p class="hint">At her current bundle,
+    <span class="math">MU<sub>1</sub>/p<sub>1</sub> = 3</span> and
+    <span class="math">MU<sub>2</sub>/p<sub>2</sub> = 5</span>. Where should the next
+    dollar go?</p>
+    <div class="opts">
+      <button class="opt" data-a="0">Into good 1</button>
+      <button class="opt" data-a="1">Into good 2</button>
+      <button class="opt" data-a="2">It makes no difference</button>
+    </div>
+    <div class="fb" id="fb-q2"></div>
+  </div>
+
+  <h3 class="sechead">Practice</h3>
+  <p style="margin-top:.2rem">Four problems on the tangency condition.</p>
+  <div id="probs2"></div>
+  <p class="miniscore" id="score2"></p>
+
+  <div class="pager">
+    <button class="btn" data-go="1">&larr; Back</button>
+    <button class="btn solid" data-go="3">Next: when tangency fails &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 4 ============ -->
+<section class="stage" id="st3" aria-labelledby="h3">
+  <h2 id="h3">When tangency fails</h2>
+  <p class="lede">Setting MRS equal to the price ratio is a condition for an interior
+  optimum with well-behaved preferences. Three of the four cases below are not that.</p>
+
+  <p>Tangency is <strong>necessary</strong> for an interior optimum when the
+  indifference curves are smooth: if you are at the best affordable bundle and the
+  slopes differed, there would be a profitable trade left. It is not
+  <strong>sufficient</strong>. A point can satisfy it and not be the optimum, and an
+  optimum can exist where no tangency does.</p>
+
+  <p>Convexity is what closes the gap. With convex preferences any tangency point is
+  the optimum. Switch between the four cases and watch where the best affordable
+  bundle actually lands.</p>
+
+  <div class="card">
+    <h3>Four kinds of preferences, one budget line</h3>
+    <div class="prefrow">
+      <button class="btn solid" data-pref="cd">Cobb&ndash;Douglas</button>
+      <button class="btn" data-pref="ps">Perfect substitutes</button>
+      <button class="btn" data-pref="pc">Perfect complements</button>
+      <button class="btn" data-pref="cc">Concave</button>
+    </div>
+    <div class="figwrap"><canvas id="c4" height="380"></canvas></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--accent)"></i> budget line</span>
+      <span><i class="sw" style="background:var(--gy)"></i> curve through the optimum</span>
+      <span><i class="sw" style="background:var(--line)"></i> other utility levels</span>
+    </div>
+    <div class="ctrls">
+      <div class="ctrl cx"><label for="s4p1">price p<sub>1</sub></label>
+        <input type="range" id="s4p1" min="1" max="12" step="0.5" value="4">
+        <span class="val" id="v4p1">4</span></div>
+      <div class="ctrl cy"><label for="s4p2">price p<sub>2</sub></label>
+        <input type="range" id="s4p2" min="1" max="12" step="0.5" value="6">
+        <span class="val" id="v4p2">6</span></div>
+    </div>
+    <div class="readout">
+      <div class="rbox wide"><span class="k">Utility function</span>
+        <span class="v math" id="r4fn" style="font-size:1rem">&mdash;</span></div>
+      <div class="rbox ba"><span class="k">Optimum</span><span class="v" id="r4opt">&mdash;</span></div>
+      <div class="rbox by"><span class="k">Does tangency find it?</span>
+        <span class="v" id="r4tan" style="font-size:.98rem">&mdash;</span></div>
+    </div>
+    <div class="verdictbar" id="r4note">&nbsp;</div>
+  </div>
+
+  <p>Two things are worth doing with the price sliders before moving on. With
+  <strong>perfect substitutes</strong>, move <span class="math">p<sub>1</sub></span>
+  slowly through the point where the price ratio equals the MRS: the optimum jumps
+  from one axis to the other with nothing in between. With
+  <strong>concave</strong> preferences, notice that a tangency point exists and is the
+  <em>worst</em> affordable bundle rather than the best.</p>
+
+  <div class="predict" data-q="q3">
+    <div class="q">A question about uniqueness.</div>
+    <p class="hint">Preferences are convex but not <em>strictly</em> convex, so an
+    indifference curve has a straight segment, and that segment happens to lie along
+    the budget line. What is the optimum?</p>
+    <div class="opts">
+      <button class="opt" data-a="0">A single bundle, at one end of the segment</button>
+      <button class="opt" data-a="1">Every bundle on the segment, all equally good</button>
+      <button class="opt" data-a="2">There is no optimum</button>
+    </div>
+    <div class="fb" id="fb-q3"></div>
+  </div>
+
+  <div class="key">
+    <strong>What convexity buys, precisely</strong>
+    <p>Convex preferences guarantee a tangency point <em>is</em> an optimum.
+    <em>Strict</em> convexity, meaning no flat segments, guarantees it is the
+    <em>only</em> one. Without convexity at all, the tangency condition can hand you
+    a minimum, and the real optimum sits at a corner where the slopes never match.</p>
+  </div>
+
+  <h3 class="sechead">Practice</h3>
+  <p style="margin-top:.2rem">Four problems on the cases where the standard recipe
+  does not apply.</p>
+  <div id="probs3"></div>
+  <p class="miniscore" id="score3"></p>
+
+  <div class="pager">
+    <button class="btn" data-go="2">&larr; Back</button>
+    <button class="btn solid" data-go="4">Next: solving it &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 5 ============ -->
+<section class="stage" id="st4" aria-labelledby="h4">
+  <h2 id="h4">Solving it, and mixed practice</h2>
+  <p class="lede">The tangency method in three steps, then twelve problems drawn from
+  all four stages.</p>
+
+  <div class="card">
+    <h3>The recipe</h3>
+    <p style="margin-top:.4rem">1. Compute the MRS from the utility function.<br>
+    2. Set it equal to <span class="math">p<sub>1</sub>/p<sub>2</sub></span>. This
+    gives a <em>relationship</em> between the two goods, not yet their levels.<br>
+    3. Substitute that relationship into the budget constraint, which fixes the levels.</p>
+    <p style="font-size:.93rem;color:var(--muted);margin-bottom:0">Two equations doing
+    two different jobs: tangency fixes the ratio in which the goods are consumed, the
+    budget fixes how far from the origin you can go.</p>
+  </div>
+
+  <div class="card">
+    <h3>Worked: <span class="math">max U = x<sup>2/3</sup>y<sup>2</sup></span> subject to <span class="math">3x + 6y = 20</span></h3>
+    <div class="math" style="font-size:.99rem;line-height:1.95">
+      MU<sub>x</sub> = &#8532;x<sup>&minus;1/3</sup>y<sup>2</sup>,
+      &nbsp; MU<sub>y</sub> = 2x<sup>2/3</sup>y<br>
+      MRS = MU<sub>x</sub>/MU<sub>y</sub> = y / (3x)<br>
+      tangency: &nbsp; y/(3x) = p<sub>x</sub>/p<sub>y</sub> = 3/6 = &frac12;
+      &nbsp;&rArr;&nbsp; y = (3/2)x<br>
+      budget: &nbsp; 3x + 6&middot;(3/2)x = 12x = 20 &nbsp;&rArr;&nbsp;
+      <strong>x* = 5/3</strong>, &nbsp; <strong>y* = 5/2</strong>
+    </div>
+    <p class="cap" style="margin-top:.8rem;margin-bottom:0">Check against the budget:
+    3(5/3) + 6(5/2) = 5 + 15 = 20. &#10003;</p>
+  </div>
+
+  <div class="score" id="scorebar">
+    <span class="big" id="scoretxt">0 of 12 answered</span>
+    <span style="color:var(--muted);font-size:.88rem" id="scorenote">Nothing is recorded or sent anywhere.</span>
+  </div>
+  <div id="probs"></div>
+  <div class="btnrow"><button class="btn" id="resetp">Reset all answers</button></div>
+  <div class="pager">
+    <button class="btn" data-go="3">&larr; Back</button><span></span></div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><strong>Budget constraints and optimal choice</strong> &mdash; a teaching tool
+    for Econ 2555, Intermediate Microeconomics.</p>
+    <p>Martin Abel, Bowdoin College &middot; <a href="../">Micro Theory</a> &middot;
+    Licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>
+    &mdash; adapt it for your own course, with attribution.</p>
+    <p>Runs entirely in your browser. Nothing is stored, recorded or sent anywhere.</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+/* ===================== helpers ===================== */
+function el(id){ return document.getElementById(id); }
+function css(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function fmt(v,d){ d=(d===undefined)?2:d; return isFinite(v)?v.toFixed(d):"\u2014"; }
+function fmt1(v){ return (Math.round(v*10)/10).toFixed(1); }
+function nice(v){ var r=Math.round(v*100)/100; return (r===Math.round(r))?String(Math.round(r)):String(r); }
+function minus(s){ return String(s).replace("-","\u2212"); }
+function niceStep(span,target){
+  var raw=span/(target||5), mag=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)), n=raw/mag;
+  return ((n<1.5)?1:(n<3)?2:(n<7)?5:10)*mag;
+}
+function tickLabel(v,step){
+  if(Math.abs(v)<1e-9) return "0";
+  var dec=Math.max(0,-Math.floor(Math.log(step)/Math.LN10));
+  return minus(v.toFixed(dec>3?3:dec));
+}
+
+/* ===================== 2-D plot ===================== */
+function Plot(cv,opt){ this.cv=cv; this.o=opt; this.ctx=cv.getContext("2d"); this.resize(); }
+Plot.prototype.resize=function(){
+  var r=this.cv.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+  var h=this.o.h||320, w=r.width||600;
+  this.cv.width=Math.round(w*dpr); this.cv.height=Math.round(h*dpr);
+  this.cv.style.height=h+"px";
+  this.ctx.setTransform(dpr,0,0,dpr,0,0);
+  this.w=w; this.h=h; this.pad=this.o.pad||{l:54,r:18,t:28,b:38};
+};
+Plot.prototype.px=function(x){ var p=this.pad,o=this.o;
+  return p.l+(x-o.xmin)/(o.xmax-o.xmin)*(this.w-p.l-p.r); };
+Plot.prototype.py=function(y){ var p=this.pad,o=this.o;
+  return this.h-p.b-(y-o.ymin)/(o.ymax-o.ymin)*(this.h-p.t-p.b); };
+Plot.prototype.ix=function(sx){ var p=this.pad,o=this.o;
+  return o.xmin+(sx-p.l)/(this.w-p.l-p.r)*(o.xmax-o.xmin); };
+Plot.prototype.clear=function(){
+  var c=this.ctx; c.clearRect(0,0,this.w,this.h);
+  c.fillStyle=css("--surface"); c.fillRect(0,0,this.w,this.h);
+};
+Plot.prototype.clipIn=function(){
+  var c=this.ctx,p=this.pad;
+  c.beginPath(); c.rect(p.l-1,p.t-1,this.w-p.l-p.r+2,this.h-p.t-p.b+2); c.clip();
+};
+Plot.prototype.frame=function(){
+  var c=this.ctx,o=this.o,v;
+  var xs=o.xstep||niceStep(o.xmax-o.xmin,6), ys=o.ystep||niceStep(o.ymax-o.ymin,5);
+  c.strokeStyle=css("--grid"); c.lineWidth=1;
+  for(v=Math.ceil(o.xmin/xs)*xs; v<=o.xmax+1e-9; v+=xs){
+    c.beginPath(); c.moveTo(this.px(v),this.py(o.ymin)); c.lineTo(this.px(v),this.py(o.ymax)); c.stroke();
+  }
+  for(v=Math.ceil(o.ymin/ys)*ys; v<=o.ymax+1e-9; v+=ys){
+    c.beginPath(); c.moveTo(this.px(o.xmin),this.py(v)); c.lineTo(this.px(o.xmax),this.py(v)); c.stroke();
+  }
+  c.strokeStyle=css("--muted"); c.lineWidth=1.3; c.beginPath();
+  c.moveTo(this.px(o.xmin),this.py(o.ymin)); c.lineTo(this.px(o.xmax),this.py(o.ymin));
+  c.moveTo(this.px(o.xmin),this.py(o.ymin)); c.lineTo(this.px(o.xmin),this.py(o.ymax));
+  c.stroke();
+  c.fillStyle=css("--muted"); c.font="11px "+css("--sans");
+  c.textAlign="center"; c.textBaseline="top";
+  for(v=Math.ceil(o.xmin/xs)*xs; v<=o.xmax+1e-9; v+=xs) c.fillText(tickLabel(v,xs),this.px(v),this.py(o.ymin)+6);
+  c.textAlign="right"; c.textBaseline="middle";
+  for(v=Math.ceil(o.ymin/ys)*ys; v<=o.ymax+1e-9; v+=ys) c.fillText(tickLabel(v,ys),this.px(o.xmin)-7,this.py(v));
+  c.font="600 12px "+css("--sans");
+  c.fillStyle=o.xcolor||css("--muted"); c.textAlign="right"; c.textBaseline="bottom";
+  c.fillText(o.xlabel||"",this.px(o.xmax),this.py(o.ymin)+this.pad.b-2);
+  c.save(); c.translate(10,Math.max(2,this.py(o.ymax)-18));
+  c.fillStyle=o.ycolor||css("--muted"); c.textAlign="left"; c.textBaseline="top";
+  c.fillText(o.ylabel||"",0,0); c.restore();
+};
+Plot.prototype.curve=function(f,color,width,dash){
+  var c=this.ctx,o=this.o,n=300,i,x,y,started=false;
+  c.save(); c.beginPath(); c.strokeStyle=color; c.lineWidth=width||2.4;
+  c.lineJoin="round"; c.lineCap="round";
+  if(dash) c.setLineDash(dash);
+  for(i=0;i<=n;i++){
+    x=o.xmin+(o.xmax-o.xmin)*i/n; y=f(x);
+    if(!isFinite(y)||y>o.ymax+(o.ymax-o.ymin)||y<o.ymin-(o.ymax-o.ymin)){ started=false; continue; }
+    if(!started){ c.moveTo(this.px(x),this.py(y)); started=true; } else c.lineTo(this.px(x),this.py(y));
+  }
+  c.stroke(); c.restore();
+};
+Plot.prototype.seg=function(x1,y1,x2,y2,color,width,dash){
+  var c=this.ctx; c.save(); c.beginPath();
+  c.strokeStyle=color; c.lineWidth=width||1.6;
+  if(dash) c.setLineDash(dash);
+  c.moveTo(this.px(x1),this.py(y1)); c.lineTo(this.px(x2),this.py(y2));
+  c.stroke(); c.restore();
+};
+Plot.prototype.dot=function(x,y,color,r){
+  var c=this.ctx; c.beginPath(); c.fillStyle=color;
+  c.arc(this.px(x),this.py(y),r||6,0,6.2832); c.fill();
+  c.lineWidth=2.2; c.strokeStyle=css("--surface"); c.stroke();
+};
+Plot.prototype.tag=function(x,y,text,color,dx,dy){
+  var c=this.ctx; c.font="600 11.5px "+css("--sans");
+  c.fillStyle=color; c.textAlign="left"; c.textBaseline="middle";
+  var off=(dx===undefined)?9:dx, w=c.measureText(text).width, sx=this.px(x)+off;
+  if(sx+w>this.w-4) sx=this.px(x)-off-w;
+  if(sx<2) sx=2;
+  c.fillText(text,sx,this.py(y)+((dy===undefined)?-13:dy));
+};
+Plot.prototype.corner=function(lines){
+  var c=this.ctx,i; c.font="600 11.5px "+css("--sans");
+  c.textAlign="right"; c.textBaseline="top";
+  for(i=0;i<lines.length;i++){
+    c.fillStyle=lines[i][1]||css("--muted");
+    c.fillText(lines[i][0],this.w-this.pad.r,this.pad.t+i*16);
+  }
+};
+/* fit the axes to a budget line (plus anything else passed in) */
+Plot.prototype.fitBudget=function(pairs){
+  var o=this.o, mx=0, my=0, i;
+  for(i=0;i<pairs.length;i++){ if(pairs[i][0]>mx) mx=pairs[i][0]; if(pairs[i][1]>my) my=pairs[i][1]; }
+  var xs=niceStep(mx*1.15,5), ys=niceStep(my*1.15,5);
+  o.xmin=0; o.ymin=0;
+  o.xmax=Math.ceil(mx*1.15/xs)*xs; o.ymax=Math.ceil(my*1.15/ys)*ys;
+  o.xstep=xs; o.ystep=ys;
+};
+
+/* ===================== the four preference types ===================== */
+var PREFS = {
+  cd: {
+    label:"Cobb\u2013Douglas", fn:"U = x\u2081<sup>1/2</sup> x\u2082<sup>1/2</sup>",
+    U:function(a,b){ return Math.sqrt(a*b); },
+    MRS:function(a,b){ return b/a; },                        /* MU1/MU2 */
+    iso:function(x,x0,y0){ return (x0*y0)/x; },
+    levels:function(m,p1,p2){ var o=this.opt(m,p1,p2), u=this.U(o.x,o.y);
+      return [0.45,0.7,1,1.3,1.6].map(function(k){ return u*k; }); },
+    isoAt:function(x,u){ return (u*u)/x; },
+    opt:function(m,p1,p2){ return { x:0.5*m/p1, y:0.5*m/p2 }; },
+    tangency:"Yes, and uniquely",
+    note:"Smooth, strictly convex and asymptotic to both axes, so the optimum is "+
+         "interior, unique, and exactly where the tangency condition puts it. This is "+
+         "the case the standard recipe is built for."
+  },
+  ps: {
+    label:"Perfect substitutes", fn:"U = 2x\u2081 + x\u2082",
+    U:function(a,b){ return 2*a+b; },
+    MRS:function(){ return 2; },
+    iso:function(x,x0,y0){ return (2*x0+y0)-2*x; },
+    levels:function(m,p1,p2){ var o=this.opt(m,p1,p2), u=this.U(o.x,o.y);
+      return [0.5,0.75,1,1.25].map(function(k){ return u*k; }); },
+    isoAt:function(x,u){ return u-2*x; },
+    opt:function(m,p1,p2){
+      var r=p1/p2;
+      if(Math.abs(2-r)<1e-9) return { x:m/(2*p1), y:m/(2*p2), tie:true };
+      return (2>r) ? { x:m/p1, y:0 } : { x:0, y:m/p2 };
+    },
+    tangency:"No \u2014 corner",
+    note:"The MRS is 2 at every bundle, so it equals the price ratio only by "+
+         "coincidence. Everywhere else one inequality holds throughout and the "+
+         "consumer specialises completely. Move the price sliders until the ratio "+
+         "passes 2 and the optimum jumps from one axis to the other with nothing in between."
+  },
+  pc: {
+    label:"Perfect complements", fn:"U = min{2x\u2081, x\u2082}",
+    U:function(a,b){ return Math.min(2*a,b); },
+    MRS:function(){ return NaN; },
+    levels:function(m,p1,p2){ var o=this.opt(m,p1,p2), u=this.U(o.x,o.y);
+      return [0.5,0.75,1,1.25].map(function(k){ return u*k; }); },
+    opt:function(m,p1,p2){ var x=m/(p1+2*p2); return { x:x, y:2*x }; },
+    tangency:"No \u2014 kink",
+    note:"The curves have a corner at the vertex, so there is no slope there and the "+
+         "MRS is undefined. The optimum is still perfectly well defined: it is where "+
+         "the budget line crosses the ray through the vertices, x\u2082 = 2x\u2081. "+
+         "Found by solving two equations, not by differentiating."
+  },
+  cc: {
+    label:"Concave", fn:"U = 4x\u2081<sup>2</sup> + 3x\u2082<sup>2</sup>",
+    U:function(a,b){ return 4*a*a+3*b*b; },
+    MRS:function(a,b){ return (8*a)/(6*b); },
+    levels:function(m,p1,p2){ var u=Math.max(this.U(m/p1,0),this.U(0,m/p2));
+      return [0.12,0.25,0.45,0.7,1].map(function(k){ return u*k; }); },
+    isoAt:function(x,u){ var t=(u-4*x*x)/3; return t<0?NaN:Math.sqrt(t); },
+    opt:function(m,p1,p2){
+      var a={x:m/p1,y:0}, b={x:0,y:m/p2};
+      return this.U(a.x,a.y) >= this.U(b.x,b.y) ? a : b;
+    },
+    /* the point where the slopes DO match, which is the worst affordable bundle */
+    tangencyPoint:function(m,p1,p2){
+      /* 8x1/(6x2) = p1/p2  =>  x2 = (8 p2 x1)/(6 p1); substitute in the budget */
+      var k=(8*p2)/(6*p1);
+      var x=m/(p1+p2*k);
+      return { x:x, y:k*x };
+    },
+    tangency:"No \u2014 finds the minimum",
+    note:"Marginal utility rises rather than falls, so the indifference curves bow "+
+         "away from the origin. A tangency point exists, marked in red, and it is the "+
+         "<em>worst</em> affordable bundle. The optimum is at whichever corner reaches "+
+         "the higher curve."
+  }
+};
+
+/* ===================== stage 1: the budget line ===================== */
+var p1plot, s1m=el("s1m"), s1p1=el("s1p1"), s1p2=el("s1p2");
+var BASE={m:100,p1:4,p2:6};
+function drawBudget(){
+  var m=+s1m.value, a=+s1p1.value, b=+s1p2.value;
+  el("v1m").textContent=nice(m); el("v1p1").textContent=nice(a); el("v1p2").textContent=nice(b);
+  el("r1a").textContent=fmt1(m/a); el("r1b").textContent=fmt1(m/b);
+  el("r1s").textContent=minus(fmt(-(a/b),2));
+
+  var o=p1plot.o;
+  p1plot.fitBudget([[m/a,m/b],[BASE.m/BASE.p1,BASE.m/BASE.p2]]);
+  o.xlabel="x\u2081"; o.ylabel="x\u2082"; o.xcolor=css("--gx"); o.ycolor=css("--gy");
+  p1plot.clear(); p1plot.frame();
+  var c=p1plot.ctx; c.save(); p1plot.clipIn();
+  /* the starting line, for reference */
+  p1plot.seg(0,BASE.m/BASE.p2,BASE.m/BASE.p1,0,css("--muted"),1.4,[5,4]);
+  /* the shaded budget set */
+  c.beginPath();
+  c.moveTo(p1plot.px(0),p1plot.py(0));
+  c.lineTo(p1plot.px(0),p1plot.py(m/b));
+  c.lineTo(p1plot.px(m/a),p1plot.py(0));
+  c.closePath();
+  c.fillStyle=css("--accent-soft"); c.globalAlpha=.75; c.fill(); c.globalAlpha=1;
+  p1plot.seg(0,m/b,m/a,0,css("--accent"),2.8);
+  c.restore();
+  p1plot.dot(m/a,0,css("--gx"),5); p1plot.dot(0,m/b,css("--gy"),5);
+  p1plot.tag(m/a,0,"m/p\u2081 = "+fmt1(m/a),css("--gx"),-8,-15);
+  p1plot.tag(0,m/b,"m/p\u2082 = "+fmt1(m/b),css("--gy"),9,-13);
+  p1plot.corner([["budget set",css("--accent")],
+                 ["slope "+minus(fmt(-(a/b),2)),css("--muted")]]);
+}
+[s1m,s1p1,s1p2].forEach(function(s){ s.addEventListener("input",drawBudget); });
+el("b1reset").addEventListener("click",function(){
+  s1m.value=BASE.m; s1p1.value=BASE.p1; s1p2.value=BASE.p2; drawBudget();
+});
+
+/* ===================== stages 2 and 3: Cobb-Douglas with m=100 ===================== */
+var M=100, PX=4, PY=6;
+function U(a,b){ return Math.sqrt(a*b); }
+function MU1(a,b){ return 0.5*Math.sqrt(b/a); }
+function MU2(a,b){ return 0.5*Math.sqrt(a/b); }
+function onLine(x){ return (M-PX*x)/PY; }
+var XOPT=0.5*M/PX, YOPT=0.5*M/PY;
+
+var p2plot, s2x=el("s2x");
+function draw2(){
+  var x=+s2x.value, y=onLine(x);
+  el("v2x").textContent=fmt1(x);
+  var mrs=y/x, pr=PX/PY;
+  el("r2mrs").textContent=fmt(mrs,2);
+  el("r2pr").textContent=fmt(pr,2);
+  el("r2u").textContent=fmt(U(x,y),2);
+
+  var o=p2plot.o;
+  p2plot.fitBudget([[M/PX,M/PY]]);
+  o.xlabel="x\u2081"; o.ylabel="x\u2082"; o.xcolor=css("--gx"); o.ycolor=css("--gy");
+  p2plot.clear(); p2plot.frame();
+  var c=p2plot.ctx; c.save(); p2plot.clipIn();
+  p2plot.seg(0,M/PY,M/PX,0,css("--accent"),2.6);
+  p2plot.curve(function(xx){ return (x*y)/xx; },css("--gy"),2.6);
+  var sl=-mrs, sp=(o.xmax-o.xmin)*0.22;
+  p2plot.seg(x-sp,y-sl*sp,x+sp,y+sl*sp,css("--gx"),2,[6,4]);
+  c.restore();
+  p2plot.dot(x,y,css("--gy"));
+  p2plot.tag(x,y,"("+fmt1(x)+", "+fmt1(y)+")",css("--gy"),10,-14);
+
+  var v=el("r2verdict"), d=mrs-pr;
+  if(Math.abs(d)<0.015){
+    v.innerHTML="<strong>The two ratios match.</strong> There is no trade left that she "+
+      "both wants and can afford. This is the optimum.";
+  } else if(d>0){
+    v.innerHTML="<strong>MRS &gt; p\u2081/p\u2082.</strong> She would give up "+fmt(mrs,2)+
+      " of x\u2082 for another x\u2081, and the market only asks "+fmt(pr,2)+
+      ". Buying more x\u2081 makes her better off \u2014 move right.";
+  } else {
+    v.innerHTML="<strong>MRS &lt; p\u2081/p\u2082.</strong> Another x\u2081 is worth only "+
+      fmt(mrs,2)+" of x\u2082 to her, and it costs "+fmt(pr,2)+
+      ". She is holding too much x\u2081 \u2014 move left.";
+  }
+}
+s2x.addEventListener("input",draw2);
+
+var p3plot, s3x=el("s3x");
+function draw3(){
+  var x=+s3x.value, y=onLine(x);
+  el("v3x").textContent=fmt1(x);
+  var u=U(x,y), a=MU1(x,y)/PX, b=MU2(x,y)/PY;
+  el("r3u").textContent=fmt(u,3);
+  el("r3a").textContent=fmt(a,4);
+  el("r3b").textContent=fmt(b,4);
+
+  var o=p3plot.o;
+  p3plot.fitBudget([[M/PX,M/PY]]);
+  o.xlabel="x\u2081"; o.ylabel="x\u2082"; o.xcolor=css("--gx"); o.ycolor=css("--gy");
+  p3plot.clear(); p3plot.frame();
+  var c=p3plot.ctx; c.save(); p3plot.clipIn();
+  var umax=U(XOPT,YOPT), i;
+  for(i=0;i<5;i++){
+    (function(L){ p3plot.curve(function(xx){ return (L*L)/xx; },css("--line"),1.4); })(umax*[0.5,0.72,0.88,1.1,1.25][i]);
+  }
+  p3plot.seg(0,M/PY,M/PX,0,css("--accent"),2.6);
+  p3plot.curve(function(xx){ return (x*y)/xx; },css("--gy"),2.8);
+  c.restore();
+  p3plot.dot(x,y,css("--gy"));
+  p3plot.tag(x,y,"U = "+fmt(u,2),css("--gy"),10,-14);
+
+  var v=el("r3verdict"), d=a-b;
+  if(Math.abs(d)<2e-4){
+    v.innerHTML="<strong>Equal.</strong> The last dollar buys the same utility in each "+
+      "good, so there is nowhere better to put it. x\u2081* = "+fmt1(XOPT)+
+      ", x\u2082* = "+fmt1(YOPT)+".";
+  } else if(d>0){
+    v.innerHTML="<strong>A dollar does more in good 1.</strong> Shift spending toward "+
+      "x\u2081 and utility rises.";
+  } else {
+    v.innerHTML="<strong>A dollar does more in good 2.</strong> Shift spending toward "+
+      "x\u2082 and utility rises.";
+  }
+}
+s3x.addEventListener("input",draw3);
+el("b3best").addEventListener("click",function(){
+  s3x.value=Math.round(XOPT*4)/4; draw3();
+});
+
+/* drag along the budget line on both canvases */
+function dragLine(canvasId, slider, redraw, plotRef){
+  var cv=el(canvasId), down=false;
+  function set(e){
+    var r=cv.getBoundingClientRect(), t=(e.touches&&e.touches[0])||e;
+    var gx=plotRef().ix(t.clientX-r.left);
+    gx=Math.min(+slider.max,Math.max(+slider.min,gx));
+    slider.value=Math.round(gx*4)/4; redraw();
+  }
+  cv.addEventListener("mousedown",function(e){down=true;set(e);});
+  window.addEventListener("mousemove",function(e){ if(down) set(e); });
+  window.addEventListener("mouseup",function(){down=false;});
+  cv.addEventListener("touchstart",function(e){down=true;set(e);e.preventDefault();},{passive:false});
+  cv.addEventListener("touchmove",function(e){ if(down){set(e);e.preventDefault();} },{passive:false});
+  cv.addEventListener("touchend",function(){down=false;});
+}
+
+/* ===================== stage 4: four preference types ===================== */
+var p4plot, curPref="cd", s4p1=el("s4p1"), s4p2=el("s4p2");
+function draw4(){
+  var P=PREFS[curPref], a=+s4p1.value, b=+s4p2.value;
+  el("v4p1").textContent=nice(a); el("v4p2").textContent=nice(b);
+  var opt=P.opt(M,a,b);
+  el("r4fn").innerHTML=P.fn;
+  el("r4opt").textContent="("+fmt1(opt.x)+", "+fmt1(opt.y)+")";
+  el("r4tan").textContent=P.tangency;
+  el("r4note").innerHTML=P.note;
+
+  var o=p4plot.o;
+  p4plot.fitBudget([[M/a,M/b],[opt.x,opt.y]]);
+  o.xlabel="x\u2081"; o.ylabel="x\u2082"; o.xcolor=css("--gx"); o.ycolor=css("--gy");
+  p4plot.clear(); p4plot.frame();
+  var c=p4plot.ctx; c.save(); p4plot.clipIn();
+
+  var levels=P.levels(M,a,b);
+  /* highlight the curve through the optimum by its utility VALUE, not by its
+     position in the list: for concave preferences the optimum is the highest
+     level, for the others it is in the middle. */
+  var uopt=P.U(opt.x,opt.y);
+  var isOpt=function(L){ return Math.abs(L-uopt) <= Math.max(1e-9, Math.abs(uopt)*0.02); };
+  if(curPref==="pc"){
+    /* L-shaped curves: vertical arm then horizontal arm, meeting on x2 = 2 x1 */
+    levels.forEach(function(L){
+      var hit=isOpt(L), col=hit?css("--gy"):css("--line"), wd=hit?2.8:1.4;
+      var vx=L/2, vy=L;
+      p4plot.seg(vx,vy,vx,o.ymax,col,wd);
+      p4plot.seg(vx,vy,o.xmax,vy,col,wd);
+    });
+  } else {
+    levels.forEach(function(L){
+      var hit=isOpt(L), col=hit?css("--gy"):css("--line"), wd=hit?2.8:1.4;
+      p4plot.curve(function(xx){ return P.isoAt(xx,L); },col,wd);
+    });
+  }
+  p4plot.seg(0,M/b,M/a,0,css("--accent"),2.6);
+  if(curPref==="cc"){
+    var tp=P.tangencyPoint(M,a,b);
+    p4plot.curve(function(xx){ return P.isoAt(xx,P.U(tp.x,tp.y)); },css("--no"),2,[5,4]);
+    c.restore();
+    p4plot.dot(tp.x,tp.y,css("--no"),5.5);
+    p4plot.tag(tp.x,tp.y,"tangency (worst)",css("--no"),10,14);
+    c.save(); p4plot.clipIn();
+  }
+  c.restore();
+  p4plot.dot(opt.x,opt.y,css("--accent"));
+  p4plot.tag(opt.x,opt.y,"optimum",css("--accent"),10,-14);
+  p4plot.corner([[P.label,css("--muted")],
+                 ["p\u2081/p\u2082 = "+fmt(a/b,2),css("--muted")]]);
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-pref]"),function(btn){
+  btn.addEventListener("click",function(){
+    curPref=btn.getAttribute("data-pref");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pref]"),function(o){
+      o.classList.toggle("solid",o===btn);
+    });
+    draw4();
+  });
+});
+[s4p1,s4p2].forEach(function(s){ s.addEventListener("input",draw4); });
+
+/* ===================== predict-and-reveal ===================== */
+var QA = {
+  q0:{ right:1,
+    y:"It pivots about the x\u2082 intercept.",
+    n:"It <em>pivots about the x\u2082 intercept</em>.",
+    why:"Only x\u2081 has become more expensive, so m/p\u2081 falls while m/p\u2082 is "+
+         "untouched. The line swings inward about the point where she spends everything "+
+         "on good 2, and it gets flatter: the trade-off between the goods has changed. "+
+         "Compare that with raising income, which moves the line without turning it.",
+    set:function(){ s1m.value=100; s1p1.value=8; s1p2.value=6; drawBudget(); } },
+  q1:{ right:0,
+    y:"Buy more x\u2081.",
+    n:"She should buy <em>more</em> x\u2081.",
+    why:"She is willing to give up 2 units of x\u2082 for another x\u2081, and the market "+
+         "only asks 2/3 of a unit. The trade is available and she wants it, so she cannot "+
+         "already be at her best bundle. She keeps going until the MRS has fallen to 2/3, "+
+         "which happens because moving right raises x\u2081 and lowers x\u2082.",
+    set:function(){ s2x.value=3; draw2(); } },
+  q2:{ right:1,
+    y:"Into good 2.",
+    n:"It should go into <em>good 2</em>.",
+    why:"A dollar spent on good 2 returns 5 units of utility against 3 for good 1, so "+
+         "moving spending toward good 2 raises total utility. That remains true until "+
+         "the two are equal, which is exactly the condition MU\u2081/p\u2081 = "+
+         "MU\u2082/p\u2082. Diminishing marginal utility is what brings them together.",
+    set:function(){ s3x.value=20; draw3(); } },
+  q3:{ right:1,
+    y:"Every bundle on the segment.",
+    n:"<em>Every bundle on the segment</em> is optimal.",
+    why:"Convexity is enough to guarantee that a tangency point is an optimum, but not "+
+         "that it is the only one. With a flat segment lying along the budget line, every "+
+         "bundle on it reaches the same highest curve. Strict convexity rules out flat "+
+         "segments, which is what delivers a unique answer." }
+};
+Array.prototype.forEach.call(document.querySelectorAll(".predict"),function(box){
+  var key=box.getAttribute("data-q"), spec=QA[key], fb=el("fb-"+key);
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(b){
+    b.addEventListener("click",function(){
+      var a=+b.getAttribute("data-a"), ok=(a===spec.right);
+      Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(o){
+        o.disabled=true;
+        if(+o.getAttribute("data-a")===spec.right) o.classList.add("right");
+      });
+      if(!ok) b.classList.add("wrong");
+      fb.innerHTML='<span class="verdict '+(ok?"y":"n")+'">'+(ok?spec.y:spec.n)+
+        '</span><p style="margin:.45rem 0 0">'+spec.why+'</p>'+
+        (spec.set?'<div class="btnrow"><button class="btn" type="button">Show me on the graph</button></div>':'');
+      fb.classList.add("on");
+      if(spec.set) fb.querySelector("button").addEventListener("click",function(){
+        spec.set(); this.textContent="Done, look at the figure above"; this.disabled=true;
+      });
+    });
+  });
+});
+
+/* ===================== practice engine ===================== */
+function Quiz(hostId,probs,opts){ this.host=el(hostId); this.probs=probs; this.o=opts||{}; this.answered={}; this.build(); }
+Quiz.prototype.build=function(){
+  var self=this; this.host.innerHTML="";
+  this.probs.forEach(function(P,idx){
+    var d=document.createElement("div"); d.className="prob";
+    d.innerHTML='<div class="tag">'+P.tag+'</div><div class="qt">'+P.q+'</div>'+
+                '<div class="given">'+P.given+'</div><div class="opts"></div><div class="fb"></div>';
+    var row=d.querySelector(".opts");
+    P.opts.forEach(function(o,k){
+      var b=document.createElement("button");
+      b.className="opt"; b.type="button"; b.innerHTML=o;
+      b.addEventListener("click",function(){
+        if(self.answered[idx]!==undefined) return;
+        self.answered[idx]=(k===P.right);
+        Array.prototype.forEach.call(row.children,function(c,ci){
+          c.disabled=true; if(ci===P.right) c.classList.add("right");
+        });
+        if(k!==P.right) b.classList.add("wrong");
+        var fb=d.querySelector(".fb");
+        fb.innerHTML='<span class="verdict '+(k===P.right?"y":"n")+'">'+
+          (k===P.right?"Correct.":"Not this one.")+'</span> '+P.why;
+        fb.classList.add("on");
+        self.score();
+      });
+      row.appendChild(b);
+    });
+    self.host.appendChild(d);
+  });
+  this.score();
+};
+Quiz.prototype.score=function(){
+  var keys=Object.keys(this.answered), n=keys.length, right=0, self=this, total=this.probs.length;
+  keys.forEach(function(k){ if(self.answered[k]) right++; });
+  if(this.o.mini){
+    el(this.o.mini).textContent = n===0 ? "" : right+" of "+n+" correct"+(n<total?", "+(total-n)+" to go.":".");
+    return;
+  }
+  var t=el("scoretxt"), note=el("scorenote");
+  if(n===0){ t.textContent="0 of "+total+" answered";
+             note.textContent="Nothing is recorded or sent anywhere."; return; }
+  t.textContent=right+" of "+n+" correct";
+  note.textContent=(n<total)?(total-n)+" left to go."
+    :(right===total?"All twelve. Go and do the problem set."
+      :"Re-read the explanations on the ones you missed, then try the problem set.");
+};
+
+var P_BUDGET=[
+ { tag:"Intercepts", given:"m = 120, p<sub>1</sub> = 3, p<sub>2</sub> = 8",
+   q:"How much x<sub>1</sub> can she buy if she spends everything on it?",
+   opts:["40","15","24","360"], right:0,
+   why:"m/p<sub>1</sub> = 120/3 = 40. The other intercept, m/p<sub>2</sub> = 15, is what "+
+       "she would get spending everything on good 2." },
+ { tag:"Slope", given:"5x<sub>1</sub> + 2x<sub>2</sub> = 60",
+   q:"What is the slope of this budget line?",
+   opts:["&minus;5/2","&minus;2/5","&minus;30","5/2"], right:0,
+   why:"Solving for x<sub>2</sub> gives x<sub>2</sub> = 30 &minus; (5/2)x<sub>1</sub>, so "+
+       "the slope is &minus;p<sub>1</sub>/p<sub>2</sub> = &minus;5/2. Each extra unit of "+
+       "good 1 costs two and a half units of good 2. Inverting the ratio is the usual slip." },
+ { tag:"Comparative statics", given:"Income doubles; both prices are unchanged.",
+   q:"What happens to the budget line?",
+   opts:["It shifts out, parallel to the old one","It pivots about the x<sub>1</sub> intercept",
+         "It gets steeper","Nothing changes"], right:0,
+   why:"Both intercepts double but their ratio does not, so the slope "+
+       "&minus;p<sub>1</sub>/p<sub>2</sub> is untouched. More is affordable; the terms of "+
+       "trade between the goods are exactly as before." },
+ { tag:"Comparative statics", given:"p<sub>2</sub> falls; m and p<sub>1</sub> are unchanged.",
+   q:"What happens to the budget line?",
+   opts:["It pivots about the x<sub>1</sub> intercept and gets steeper",
+         "It pivots about the x<sub>2</sub> intercept and gets flatter",
+         "It shifts out, parallel","It pivots about the x<sub>1</sub> intercept and gets flatter"], right:0,
+   why:"m/p<sub>1</sub> does not move, so the line turns about that point. m/p<sub>2</sub> "+
+       "rises, and the slope &minus;p<sub>1</sub>/p<sub>2</sub> becomes more negative, so "+
+       "the line is steeper. Good 2 is now cheap, and giving up one x<sub>1</sub> buys more "+
+       "of it than before." }
+];
+
+var P_TANGENCY=[
+ { tag:"Solving", given:"U = x<sub>1</sub><sup>1/2</sup>x<sub>2</sub><sup>1/2</sup>, m = 100, p<sub>1</sub> = 4, p<sub>2</sub> = 6",
+   q:"What is x<sub>1</sub>*?",
+   opts:["12.5","25","8.33","16.7"], right:0,
+   why:"MRS = x<sub>2</sub>/x<sub>1</sub>. Setting that equal to 4/6 gives "+
+       "x<sub>2</sub> = (2/3)x<sub>1</sub>. Substituting into 4x<sub>1</sub> + "+
+       "6x<sub>2</sub> = 100 gives 8x<sub>1</sub> = 100, so x<sub>1</sub>* = 12.5. "+
+       "25 is the x<sub>1</sub> intercept, which is what she would buy spending everything "+
+       "on good 1." },
+ { tag:"Reading the condition", given:"A consumer is at an interior optimum with p<sub>1</sub> = 2 and p<sub>2</sub> = 8.",
+   q:"What is her MRS?", opts:["1/4","4","16","Not enough information"], right:0,
+   why:"At an interior optimum MRS = p<sub>1</sub>/p<sub>2</sub> = 2/8 = 1/4. No "+
+       "information about her utility function is needed; that is what makes the condition "+
+       "useful. Inverting the price ratio is the classic error." },
+ { tag:"Bang for your buck", given:"At her current bundle, MU<sub>1</sub>/p<sub>1</sub> = 6 and MU<sub>2</sub>/p<sub>2</sub> = 2.",
+   q:"What should she do?",
+   opts:["Spend more on good 1","Spend more on good 2","Nothing, she is optimising","Spend less overall"], right:0,
+   why:"A dollar moved into good 1 gains 6 and loses 2, so total utility rises. She keeps "+
+       "shifting until the two are equal. Diminishing marginal utility is what makes them "+
+       "converge rather than diverge." },
+ { tag:"Cobb-Douglas", given:"U = x<sub>1</sub><sup>a</sup>x<sub>2</sub><sup>b</sup>, with income m.",
+   q:"What fraction of income goes on good 1 at the optimum?",
+   opts:["a/(a+b)","a/b","1/2","It depends on the prices"], right:0,
+   why:"MRS = (a/b)(x<sub>2</sub>/x<sub>1</sub>) = p<sub>1</sub>/p<sub>2</sub> gives "+
+       "p<sub>2</sub>x<sub>2</sub> = (b/a)p<sub>1</sub>x<sub>1</sub>. Substituting into the "+
+       "budget gives p<sub>1</sub>x<sub>1</sub> = m&middot;a/(a+b). The budget share is "+
+       "fixed by the exponents alone, which is the striking feature of Cobb-Douglas: prices "+
+       "and income change what she buys, never the proportions she spends." }
+];
+
+var P_FAILS=[
+ { tag:"Perfect substitutes", given:"U = 3x<sub>1</sub> + x<sub>2</sub>, m = 20, p<sub>1</sub> = 2, p<sub>2</sub> = 1",
+   q:"What does she buy?",
+   opts:["10 of x<sub>1</sub>, none of x<sub>2</sub>","None of x<sub>1</sub>, 20 of x<sub>2</sub>",
+         "5 of each","Half her income on each"], right:0,
+   why:"MRS = 3 everywhere; the price ratio is 2. Since 3 &gt; 2 at every bundle, there is "+
+       "always a gain from buying more x<sub>1</sub>, right up to the boundary. She spends "+
+       "everything on good 1: 20/2 = 10 units. No tangency exists anywhere." },
+ { tag:"Perfect complements", given:"U = min{3x<sub>1</sub>, x<sub>2</sub>}, m = 70, p<sub>1</sub> = 2, p<sub>2</sub> = 4",
+   q:"What is the optimal bundle?",
+   opts:["(5, 15)","(15, 5)","(35, 0)","Undefined, since the MRS does not exist"], right:0,
+   why:"Nothing is gained from extra units of either good beyond the ratio "+
+       "x<sub>2</sub> = 3x<sub>1</sub>, so the optimum is on that ray. Substituting into "+
+       "2x<sub>1</sub> + 4x<sub>2</sub> = 70 gives 14x<sub>1</sub> = 70, so "+
+       "x<sub>1</sub> = 5 and x<sub>2</sub> = 15. The MRS really is undefined at the kink, "+
+       "and the optimum is still perfectly well defined." },
+ { tag:"Concave preferences", given:"Indifference curves bow away from the origin, and a point on the budget line satisfies MRS = p<sub>1</sub>/p<sub>2</sub>.",
+   q:"What is that point?",
+   opts:["The worst affordable bundle","The best affordable bundle",
+         "One of several equally good bundles","Not affordable"], right:0,
+   why:"With concave preferences the tangency point is a minimum, not a maximum: moving "+
+       "along the budget line in either direction reaches a higher indifference curve. The "+
+       "optimum is at whichever corner reaches the highest curve. This is why tangency is "+
+       "necessary but not sufficient." },
+ { tag:"Uniqueness", given:"Preferences are convex, but not strictly convex.",
+   q:"What can go wrong?",
+   opts:["The optimum may not be unique","Tangency may find a minimum",
+         "No optimum exists","The budget line may not be reached"], right:0,
+   why:"Convexity guarantees that a tangency point is an optimum. Without strictness an "+
+       "indifference curve can have a flat segment lying along the budget line, and every "+
+       "bundle on it is equally good. The optimum exists; it is just not a single point." }
+];
+
+var P_MIX=[
+ { tag:"Budget line", given:"m = 60, p<sub>1</sub> = 5, p<sub>2</sub> = 4",
+   q:"What is the slope of the budget line?",
+   opts:["&minus;5/4","&minus;4/5","&minus;12","&minus;15"], right:0,
+   why:"&minus;p<sub>1</sub>/p<sub>2</sub> = &minus;5/4. The intercepts, 12 and 15, are "+
+       "separate quantities and neither is the slope." },
+ { tag:"Opportunity cost", given:"p<sub>1</sub> = 3 and p<sub>2</sub> = 9.",
+   q:"One more unit of good 1 costs how much good 2?",
+   opts:["1/3 of a unit","3 units","9 units","27 units"], right:0,
+   why:"p<sub>1</sub>/p<sub>2</sub> = 3/9 = 1/3. Good 1 is the cheap one here, so an extra "+
+       "unit of it costs only a third of a unit of good 2." },
+ { tag:"Comparative statics", given:"Both prices and income all double.",
+   q:"What happens to the budget set?",
+   opts:["Nothing at all","It shifts out","It shifts in","It pivots"], right:0,
+   why:"Both intercepts, m/p<sub>1</sub> and m/p<sub>2</sub>, are unchanged, and so is the "+
+       "slope. The budget set is identical. Only relative prices and real income matter, "+
+       "which is why doubling everything is no change." },
+ { tag:"Tangency", given:"An interior optimum with p<sub>1</sub> = 6, p<sub>2</sub> = 3.",
+   q:"What is the MRS there?", opts:["2","1/2","18","9"], right:0,
+   why:"MRS = p<sub>1</sub>/p<sub>2</sub> = 6/3 = 2. She gives up 2 units of good 2 for "+
+       "one more unit of good 1, and the market asks exactly that." },
+ { tag:"Solving", given:"max u(x, y) = xy subject to 6x + 3y = 24",
+   q:"What is the optimal bundle?",
+   opts:["(2, 4)","(4, 2)","(1, 6)","(2, 2)"], right:0,
+   why:"MRS = y/x = 6/3 = 2, so y = 2x. Substituting: 6x + 3(2x) = 12x = 24, giving "+
+       "x* = 2 and y* = 4. Check it against the budget: 12 + 12 = 24." },
+ { tag:"Cobb-Douglas", given:"U = x<sub>1</sub><sup>1/3</sup>x<sub>2</sub><sup>2/3</sup>, m = 90, p<sub>1</sub> = 3",
+   q:"What is x<sub>1</sub>*?", opts:["10","30","20","Depends on p<sub>2</sub>"], right:0,
+   why:"The budget share on good 1 is a/(a+b) = (1/3)/1 = 1/3, so she spends 30 on it, "+
+       "giving 30/3 = 10 units. p<sub>2</sub> does not enter: with Cobb-Douglas the "+
+       "spending on each good depends only on its own price and the exponents." },
+ { tag:"Marginal utility per dollar", given:"MU<sub>1</sub>/p<sub>1</sub> = 4 and MU<sub>2</sub>/p<sub>2</sub> = 4.",
+   q:"What does this tell you?",
+   opts:["The tangency condition holds here","Good 1 is the better buy",
+         "She should spend more overall","The goods are perfect substitutes"], right:0,
+   why:"MU<sub>1</sub>/p<sub>1</sub> = MU<sub>2</sub>/p<sub>2</sub> is the tangency "+
+       "condition rearranged. It says nothing on its own about whether this is a maximum: "+
+       "that needs convex preferences, and it must also be affordable." },
+ { tag:"Corner solution", given:"U = x<sub>1</sub> + x<sub>2</sub>, with p<sub>1</sub> &lt; p<sub>2</sub>.",
+   q:"What does she buy?",
+   opts:["Only good 1","Only good 2","Equal amounts","It depends on income"], right:0,
+   why:"The goods are perfect one-for-one substitutes, so MRS = 1 everywhere while the "+
+       "price ratio is below 1. She buys whichever is cheaper, and here that is good 1. "+
+       "Income changes how much, never which." },
+ { tag:"Kinks", given:"U = min{x<sub>1</sub>, x<sub>2</sub>}.",
+   q:"What is the MRS at the vertex of an indifference curve?",
+   opts:["Undefined","1","0","Infinite"], right:0,
+   why:"The function is not differentiable at the vertex, so there is no slope and no MRS. "+
+       "Along the arms it is 0 on one and infinite on the other. The optimum is still well "+
+       "defined, found by combining x<sub>1</sub> = x<sub>2</sub> with the budget." },
+ { tag:"Concept", given:"Smooth, strictly convex preferences and a linear budget constraint.",
+   q:"The tangency condition is:",
+   opts:["Both necessary and sufficient for the optimum","Necessary but not sufficient",
+         "Sufficient but not necessary","Neither"], right:0,
+   why:"Smoothness makes it necessary, strict convexity makes it sufficient and the "+
+       "optimum unique. Drop convexity and tangency can find a minimum; drop smoothness, "+
+       "as with perfect complements, and the optimum may be at a point with no slope at all." },
+ { tag:"Concept", given:"Preferences are monotonic.",
+   q:"Why does the consumer always end up on the budget line rather than inside the set?",
+   opts:["Any bundle inside leaves income unspent, and more of either good is preferred",
+         "The budget set is only defined on its boundary",
+         "Because prices are positive","Because utility is ordinal"], right:0,
+   why:"Monotonicity means more is better, so any bundle with income left over can be "+
+       "improved by spending it. That is why the inequality p<sub>1</sub>x<sub>1</sub> + "+
+       "p<sub>2</sub>x<sub>2</sub> &le; m can be treated as an equality when solving." },
+ { tag:"Concept", given:"The tangency condition sets a ratio of marginal utilities equal to a ratio of prices.",
+   q:"Why is comparing those two ratios legitimate?",
+   opts:["Both are rates of exchange between the same two goods, so the utility units cancel",
+         "Because utility is measured in dollars",
+         "Because marginal utility is always positive",
+         "It is an assumption, not a result"], right:0,
+   why:"MU<sub>1</sub>/MU<sub>2</sub> is units of good 2 per unit of good 1, and so is "+
+       "p<sub>1</sub>/p<sub>2</sub>. Whatever arbitrary units utility is measured in cancel "+
+       "in the ratio, which is exactly why an ordinal theory can still deliver a sharp "+
+       "prediction about choice." }
+];
+
+/* ===================== navigation and boot ===================== */
+var TITLES=["The budget line","Two ratios","The optimum","When tangency fails","Solving it"];
+var visited={0:true}, current=0;
+function buildNav(){
+  var row=el("stagerow"); row.innerHTML="";
+  TITLES.forEach(function(t,i){
+    var b=document.createElement("button");
+    b.className="sbtn"; b.type="button";
+    b.innerHTML='<span class="n">'+(i+1)+'</span>'+t;
+    b.addEventListener("click",function(){ go(i); });
+    row.appendChild(b);
+  });
+  syncNav();
+}
+function syncNav(){
+  var row=el("stagerow");
+  Array.prototype.forEach.call(row.children,function(b,i){
+    b.setAttribute("aria-current", i===current?"true":"false");
+    if(visited[i]&&i!==current) b.classList.add("done"); else b.classList.remove("done");
+  });
+}
+function go(i){
+  current=i; visited[i]=true;
+  for(var k=0;k<TITLES.length;k++) el("st"+k).classList.toggle("on",k===i);
+  syncNav(); window.scrollTo({top:0,behavior:"smooth"}); redrawAll();
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-go]"),function(b){
+  b.addEventListener("click",function(){ go(+b.getAttribute("data-go")); });
+});
+
+function redrawAll(){
+  if(p1plot){ p1plot.resize(); drawBudget(); }
+  if(p2plot){ p2plot.resize(); draw2(); }
+  if(p3plot){ p3plot.resize(); draw3(); }
+  if(p4plot){ p4plot.resize(); draw4(); }
+}
+var booted=false;
+function boot(){
+  if(booted) return; booted=true;
+  var base={xmin:0,xmax:30,ymin:0,ymax:20};
+  p1plot=new Plot(el("c1"),Object.assign({},base,{h:340}));
+  p2plot=new Plot(el("c2"),Object.assign({},base,{h:360}));
+  p3plot=new Plot(el("c3"),Object.assign({},base,{h:380}));
+  p4plot=new Plot(el("c4"),Object.assign({},base,{h:380}));
+  dragLine("c2",s2x,draw2,function(){ return p2plot; });
+  dragLine("c3",s3x,draw3,function(){ return p3plot; });
+  new Quiz("probs1",P_BUDGET,{mini:"score1"});
+  new Quiz("probs2",P_TANGENCY,{mini:"score2"});
+  new Quiz("probs3",P_FAILS,{mini:"score3"});
+  var mix=new Quiz("probs",P_MIX,{});
+  el("resetp").addEventListener("click",function(){
+    mix.answered={}; mix.build();
+    el("scorebar").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  buildNav(); redrawAll();
+}
+var rt;
+window.addEventListener("resize",function(){ clearTimeout(rt); rt=setTimeout(redrawAll,120); });
+if(window.matchMedia){
+  var mq=window.matchMedia("(prefers-color-scheme:dark)");
+  if(mq.addEventListener) mq.addEventListener("change",redrawAll);
+}
+document.addEventListener("DOMContentLoaded",boot);
+if(document.readyState!=="loading") boot();
+</script>
+</body>
+</html>
