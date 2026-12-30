@@ -250,13 +250,13 @@ sup{font-size:.72em}
     </div>
     <div class="ctrls">
       <div class="ctrl"><label for="s1m">income m</label>
-        <input type="range" id="s1m" min="40" max="200" step="4" value="100">
+        <input type="range" id="s1m" min="60" max="120" step="5" value="100">
         <span class="val" id="v1m">100</span></div>
       <div class="ctrl cx"><label for="s1p1">price p<sub>1</sub></label>
-        <input type="range" id="s1p1" min="1" max="12" step="0.5" value="4">
+        <input type="range" id="s1p1" min="3" max="10" step="0.5" value="4">
         <span class="val" id="v1p1">4</span></div>
       <div class="ctrl cy"><label for="s1p2">price p<sub>2</sub></label>
-        <input type="range" id="s1p2" min="1" max="12" step="0.5" value="6">
+        <input type="range" id="s1p2" min="3" max="10" step="0.5" value="6">
         <span class="val" id="v1p2">6</span></div>
     </div>
     <div class="readout">
@@ -320,55 +320,92 @@ sup{font-size:.72em}
 
 <!-- ============ STAGE 2 ============ -->
 <section class="stage" id="st1" aria-labelledby="h1">
-  <h2 id="h1">Two ratios, in the same units</h2>
-  <p class="lede">The consumer has a rate at which she is willing to trade. The market
-  has a rate at which it lets her. Both are ratios, and they are comparable.</p>
+  <h2 id="h1">Finding the optimum</h2>
+  <p class="lede">Look for it first. The argument for why it sits where it does lands
+  better once you have hunted for it yourself.</p>
 
-  <p>From Lecture 3, the slope of an indifference curve is
-  <span class="math">&minus;MU<sub>1</sub>/MU<sub>2</sub></span>, and its magnitude,
-  the MRS, is how much <span class="math">x<sub>2</sub></span> she would hand over for
-  one more <span class="math">x<sub>1</sub></span> and feel no different. From this
-  page, the slope of the budget line is
-  <span class="math">&minus;p<sub>1</sub>/p<sub>2</sub></span>, how much
-  <span class="math">x<sub>2</sub></span> the market <em>makes</em> her give up for one
-  more <span class="math">x<sub>1</sub></span>.</p>
-
-  <p>Put them side by side and the comparison does real work. If she would give up more
-  than the market charges, she should buy more <span class="math">x<sub>1</sub></span>.
-  If she would give up less, she is buying too much of it already.</p>
+  <p>Every bundle on the budget line costs exactly her income, so all of them are
+  affordable and none of them wastes a penny. They are not equally good. Below is the
+  line, and the indifference curve running through whichever bundle she is currently
+  holding.</p>
 
   <div class="card">
-    <h3>Drag the point along the budget line</h3>
+    <h3>Drag along the line. How high can you get?</h3>
     <p class="cap">Preferences are <span class="math">U = &radic;(x<sub>1</sub>x<sub>2</sub>)</span>,
-    with m = 100, p<sub>1</sub> = 4, p<sub>2</sub> = 6. The blue curve is the indifference
-    curve through wherever you are standing.</p>
+    with <span class="math">m = 80</span>, <span class="math">p<sub>1</sub> = 4</span> and
+    <span class="math">p<sub>2</sub> = 2</span>, so the budget line has slope
+    <span class="math">&minus;2</span>. The dotted curve is the utility level you started
+    on. Push the solid curve above it, and keep going until you cannot do better.</p>
     <div class="figwrap"><canvas id="c2" height="360" class="grab"></canvas></div>
     <div class="legend">
       <span><i class="sw" style="background:var(--accent)"></i> budget line</span>
-      <span><i class="sw" style="background:var(--gy)"></i> indifference curve through your point</span>
+      <span><i class="sw" style="background:var(--gy)"></i> curve through your bundle</span>
+      <span><i class="sw" style="background:var(--muted);opacity:.55"></i> where you started</span>
       <span><i class="sw" style="background:var(--gx)"></i> its tangent</span>
     </div>
     <div class="ctrls">
       <div class="ctrl cx"><label for="s2x">x<sub>1</sub></label>
-        <input type="range" id="s2x" min="1" max="24" step="0.25" value="4">
+        <input type="range" id="s2x" min="1" max="19" step="0.25" value="4">
         <span class="val" id="v2x">4.0</span></div>
     </div>
     <div class="readout">
-      <div class="rbox by"><span class="k">MRS (willing)</span><span class="v" id="r2mrs">&mdash;</span>
+      <div class="rbox ba"><span class="k">Utility here</span><span class="v" id="r2u">&mdash;</span>
+        <div class="f" id="r2cmp">&nbsp;</div></div>
+      <div class="rbox by"><span class="k">MRS: willing to give up</span>
+        <span class="v" id="r2mrs">&mdash;</span>
         <div class="f">MU<sub>1</sub>/MU<sub>2</sub> = x<sub>2</sub>/x<sub>1</sub></div></div>
-      <div class="rbox bx"><span class="k">Price ratio (allowed)</span><span class="v" id="r2pr">0.67</span>
-        <div class="f">p<sub>1</sub>/p<sub>2</sub> = 4/6</div></div>
-      <div class="rbox ba"><span class="k">Utility here</span><span class="v" id="r2u">&mdash;</span></div>
+      <div class="rbox bx"><span class="k">Price ratio: has to give up</span>
+        <span class="v" id="r2pr">2.00</span>
+        <div class="f">p<sub>1</sub>/p<sub>2</sub> = 4/2</div></div>
     </div>
     <div class="verdictbar" id="r2verdict">&nbsp;</div>
+    <div class="btnrow"><button class="btn" id="b2reset">Back to the start</button></div>
   </div>
+
+  <p>The best she can do is <span class="math">x<sub>1</sub> = 10</span>,
+  <span class="math">x<sub>2</sub> = 20</span>, where utility reaches
+  <span class="math">&radic;200 &asymp; 14.1</span>. Notice what the picture does there:
+  the indifference curve stops crossing the budget line and merely touches it. Every
+  other bundle has a curve that cuts through, and a curve that cuts through always has
+  affordable bundles on one side of it sitting on something higher.</p>
+
+  <h3 class="sechead">Why anywhere else fails</h3>
+  <p>Two numbers were on the screen the whole time, and between them they explain it.
+  The <strong>MRS</strong> is what she is willing to give up: at a bundle with
+  <span class="math">x<sub>2</sub>/x<sub>1</sub> = 8</span> she would hand over 8 units
+  of <span class="math">x<sub>2</sub></span> for one more
+  <span class="math">x<sub>1</sub></span> and feel no worse. The <strong>price
+  ratio</strong> is what the market makes her give up: here 2, and it never changes,
+  because it is not about her.</p>
+
+  <div class="key">
+    <strong>Case 1 &mdash; MRS above the price ratio</strong>
+    <p>Start at <span class="math">x<sub>1</sub> = 4</span>, where the MRS is 8 and the
+    price ratio is 2. She would pay up to 8 units of <span class="math">x<sub>2</sub></span>
+    for another <span class="math">x<sub>1</sub></span>; the market charges 2. The trade
+    is one she wants and can afford, so this bundle cannot be her best. Move right.</p>
+  </div>
+
+  <div class="key">
+    <strong>Case 2 &mdash; MRS below the price ratio</strong>
+    <p>Now go out to <span class="math">x<sub>1</sub> = 16</span>, where the MRS has
+    fallen to 0.5. Another <span class="math">x<sub>1</sub></span> is worth only half a
+    unit of <span class="math">x<sub>2</sub></span> to her, and it costs 2. She is
+    holding too much of good 1. The profitable trade now runs the other way: move
+    left.</p>
+  </div>
+
+  <p>Moving right lowers the MRS and moving left raises it, so the two cases squeeze
+  her from both sides toward the single bundle where the gap closes. That is the force
+  behind the picture: not that tangency is a rule, but that any gap between the two
+  ratios is an unexploited trade.</p>
 
   <div class="predict" data-q="q1">
     <div class="q">Reason it through.</div>
-    <p class="hint">At some bundle on the line the MRS is 2 while the price ratio is
-    2/3. She values an extra <span class="math">x<sub>1</sub></span> at 2 units of
-    <span class="math">x<sub>2</sub></span>; the market charges her 2/3. What should
-    she do?</p>
+    <p class="hint">At some bundle on the line her MRS is 5, while the price ratio is
+    still 2. She values an extra <span class="math">x<sub>1</sub></span> at 5 units of
+    <span class="math">x<sub>2</sub></span>; the market charges 2. What should she
+    do?</p>
     <div class="opts">
       <button class="opt" data-a="0">Buy more x<sub>1</sub>, less x<sub>2</sub></button>
       <button class="opt" data-a="1">Buy more x<sub>2</sub>, less x<sub>1</sub></button>
@@ -377,42 +414,106 @@ sup{font-size:.72em}
     <div class="fb" id="fb-q1"></div>
   </div>
 
-  <div class="key">
-    <strong>The one idea</strong>
-    <p>Anywhere the two ratios differ, there is a trade she wants to make and can
-    afford. So no such bundle can be her best. That leaves only bundles where they
-    are equal, which is the next page.</p>
+  <h3 class="sechead">What equal ratios mean</h3>
+  <p>Only one bundle on the line survives both cases, and there</p>
+
+  <div class="card" style="text-align:center;padding:.9rem">
+    <span class="math" style="font-size:1.06rem">
+      MRS = MU<sub>1</sub>/MU<sub>2</sub> = p<sub>1</sub>/p<sub>2</sub></span>
   </div>
+
+  <p>Read it as a sentence rather than a formula: <em>the rate at which she is willing
+  to trade equals the rate at which the market lets her.</em> The left-hand side is
+  entirely about her tastes and carries no prices; the right-hand side is entirely
+  about the market and carries no tastes. The optimum is the one bundle at which those
+  two separate things agree, and it is the only place where she has run out of trades
+  worth making.</p>
+
+  <p>Here that reads <span class="math">x<sub>2</sub>/x<sub>1</sub> = 2</span>, so
+  <span class="math">x<sub>2</sub> = 2x<sub>1</sub></span>. Put that into the budget
+  line, <span class="math">4x<sub>1</sub> + 2x<sub>2</sub> = 80</span>, and you get
+  <span class="math">8x<sub>1</sub> = 80</span>, so
+  <span class="math">x<sub>1</sub> = 10</span> and
+  <span class="math">x<sub>2</sub> = 20</span> &mdash; the bundle you found by dragging.
+  Tangency fixed the <em>ratio</em> in which she buys the goods; the budget fixed
+  <em>how much</em>. That division of labour is the whole solving method, and it comes
+  back on the last page.</p>
 
   <div class="pager">
     <button class="btn" data-go="0">&larr; Back</button>
-    <button class="btn solid" data-go="2">Next: the optimum &rarr;</button></div>
+    <button class="btn solid" data-go="2">Next: reading the optimum &rarr;</button></div>
 </section>
 
 <!-- ============ STAGE 3 ============ -->
 <section class="stage" id="st2" aria-labelledby="h2b">
-  <h2 id="h2b">The optimum</h2>
-  <p class="lede">Where the two ratios meet, and what that condition says when you
-  read it the other way round.</p>
+  <h2 id="h2b">Reading the optimum</h2>
+  <p class="lede">The same condition, rearranged, says something the first version
+  hides.</p>
 
-  <p>Searching along the budget line for the highest indifference curve you can
-  reach, the answer is where a curve just touches the line rather than crossing it.
-  At a crossing there are affordable bundles on both sides sitting on higher curves.
-  At a tangency there is nowhere better to go.</p>
+  <h3 class="sechead plain">Recap</h3>
+  <p>The best affordable bundle was the one where the indifference curve touched the
+  budget line instead of crossing it, and there the two ratios agreed. Cross-multiply
+  that condition and it turns into a different-looking statement:</p>
+
+  <div class="card" style="text-align:center">
+    <div class="math" style="font-size:1.08rem">
+      MU<sub>1</sub>/MU<sub>2</sub> = p<sub>1</sub>/p<sub>2</sub>
+      <div style="margin:.5rem 0;color:var(--muted);font-size:.9rem;font-family:var(--sans)">
+        cross-multiply, and the same condition reads</div>
+      MU<sub>1</sub>/p<sub>1</sub> = MU<sub>2</sub>/p<sub>2</sub>
+    </div>
+  </div>
+
+  <p>Nothing new has been assumed; the algebra is one step. But the second form is
+  about <strong>dollars</strong> rather than about goods.
+  <span class="math">MU<sub>1</sub>/p<sub>1</sub></span> is the extra utility bought by
+  the last dollar spent on good 1. At the optimum the last dollar buys the same amount
+  of utility whichever good it goes into. If it did not, she could move a dollar from
+  the good with the lower return to the one with the higher and end up better off,
+  which means she was not at her best to begin with.</p>
+
+  <h3 class="sechead">Bang for your buck: donuts and coffee</h3>
+  <p>Donuts cost $1 and coffee costs $2. Suppose at her current basket one more donut
+  would be worth 6 utils to her and one more coffee 8 utils. Coffee is worth more per
+  cup &mdash; and that is the wrong comparison, because a coffee costs twice as much.
+  Per dollar:</p>
+
+  <div class="card" style="text-align:center">
+    <div class="math" style="font-size:1.02rem;line-height:1.9">
+      donuts: &nbsp;6 utils &divide; $1 = <strong>6 utils per dollar</strong><br>
+      coffee: &nbsp;8 utils &divide; $2 = <strong>4 utils per dollar</strong>
+    </div>
+  </div>
+
+  <p>So she should move a dollar out of coffee and into donuts: she gains 6 and gives
+  up 4, a net 2 utils for no extra money. She keeps going, and as she does the extra
+  donut becomes less exciting while the coffee she is giving up becomes more precious
+  &mdash; diminishing marginal utility, working on both sides at once. She stops when
+  the two per-dollar figures are level, which here means</p>
+
+  <div class="card" style="text-align:center;padding:.8rem">
+    <span class="math" style="font-size:1.04rem">MU<sub>coffee</sub> = 2 &times;
+    MU<sub>donut</sub></span>
+  </div>
+
+  <p>At the optimum coffee <em>must</em> deliver twice the marginal utility of a donut
+  &mdash; not because she likes it more, but because it costs twice as much. A good
+  being more valuable at the margin is not a reason to buy more of it. Being more
+  valuable <em>per dollar</em> is.</p>
 
   <div class="card">
-    <h3>Find the highest curve you can afford</h3>
-    <p class="cap">Drag along the line and watch utility. The faint curves are other
-    utility levels, for reference.</p>
+    <h3>The same optimum, read as utility per dollar</h3>
+    <p class="cap">The bundle from the previous page, with the two per-dollar figures
+    shown instead of the two ratios. Drag and watch them converge.</p>
     <div class="figwrap"><canvas id="c3" height="380" class="grab"></canvas></div>
     <div class="legend">
       <span><i class="sw" style="background:var(--accent)"></i> budget line</span>
-      <span><i class="sw" style="background:var(--gy)"></i> curve through your point</span>
+      <span><i class="sw" style="background:var(--gy)"></i> curve through your bundle</span>
       <span><i class="sw" style="background:var(--line)"></i> other utility levels</span>
     </div>
     <div class="ctrls">
       <div class="ctrl cx"><label for="s3x">x<sub>1</sub></label>
-        <input type="range" id="s3x" min="1" max="24" step="0.25" value="4">
+        <input type="range" id="s3x" min="1" max="19" step="0.25" value="4">
         <span class="val" id="v3x">4.0</span></div>
     </div>
     <div class="readout">
@@ -425,27 +526,6 @@ sup{font-size:.72em}
     <div class="verdictbar" id="r3verdict">&nbsp;</div>
     <div class="btnrow"><button class="btn" id="b3best">Jump to the optimum</button></div>
   </div>
-
-  <h3 class="sechead plain">The condition, two ways</h3>
-  <div class="card" style="text-align:center">
-    <div class="math" style="font-size:1.08rem">
-      &minus;MU<sub>1</sub>/MU<sub>2</sub> = &minus;p<sub>1</sub>/p<sub>2</sub>
-      <div style="margin:.5rem 0;color:var(--muted);font-size:.9rem;font-family:var(--sans)">
-        cross-multiply, and the same statement reads</div>
-      MU<sub>1</sub>/p<sub>1</sub> = MU<sub>2</sub>/p<sub>2</sub>
-    </div>
-  </div>
-
-  <p>The first form says the rate at which she is willing to trade equals the rate at
-  which the market lets her. The second says the last dollar spent on each good buys
-  the same amount of utility. If it did not, she could move a dollar from the good
-  with the lower return to the one with the higher and be better off, so she would
-  not have been at her best.</p>
-
-  <p>This is the reason the condition is sometimes called <em>bang for your buck</em>.
-  If an extra unit of coffee gives twice the marginal utility of an extra donut, then
-  at the optimum coffee costs twice as much. Otherwise there is a dollar in the wrong
-  place.</p>
 
   <div class="predict" data-q="q2">
     <div class="q">One more.</div>
@@ -503,10 +583,10 @@ sup{font-size:.72em}
     </div>
     <div class="ctrls">
       <div class="ctrl cx"><label for="s4p1">price p<sub>1</sub></label>
-        <input type="range" id="s4p1" min="1" max="12" step="0.5" value="4">
+        <input type="range" id="s4p1" min="3" max="10" step="0.5" value="4">
         <span class="val" id="v4p1">4</span></div>
       <div class="ctrl cy"><label for="s4p2">price p<sub>2</sub></label>
-        <input type="range" id="s4p2" min="1" max="12" step="0.5" value="6">
+        <input type="range" id="s4p2" min="3" max="10" step="0.5" value="6">
         <span class="val" id="v4p2">6</span></div>
     </div>
     <div class="readout">
@@ -560,9 +640,14 @@ sup{font-size:.72em}
 
 <!-- ============ STAGE 5 ============ -->
 <section class="stage" id="st4" aria-labelledby="h4">
-  <h2 id="h4">Solving it, and mixed practice</h2>
-  <p class="lede">The tangency method in three steps, then twelve problems drawn from
-  all four stages.</p>
+  <h2 id="h4">Solving Cobb&ndash;Douglas, and mixed practice</h2>
+  <p class="lede">The tangency method in three steps, worked on a Cobb&ndash;Douglas
+  utility function, then twelve problems drawn from all five stages.</p>
+
+  <p>This is <strong>Strategy 1</strong>, the tangency condition, and it is the one
+  that follows directly from everything on the previous pages. Two further methods
+  &mdash; direct substitution, and the Lagrange multiplier &mdash; do the same job by
+  different routes and come in Lecture 5. Everything below uses tangency alone.</p>
 
   <div class="card">
     <h3>The recipe</h3>
@@ -731,13 +816,14 @@ Plot.prototype.corner=function(lines){
   }
 };
 /* fit the axes to a budget line (plus anything else passed in) */
-Plot.prototype.fitBudget=function(pairs){
-  var o=this.o, mx=0, my=0, i;
-  for(i=0;i<pairs.length;i++){ if(pairs[i][0]>mx) mx=pairs[i][0]; if(pairs[i][1]>my) my=pairs[i][1]; }
-  var xs=niceStep(mx*1.15,5), ys=niceStep(my*1.15,5);
-  o.xmin=0; o.ymin=0;
-  o.xmax=Math.ceil(mx*1.15/xs)*xs; o.ymax=Math.ceil(my*1.15/ys)*ys;
-  o.xstep=xs; o.ystep=ys;
+/* One fixed frame for every budget-line panel on the page. The slider ranges below
+   are chosen so no intercept ever leaves it, so the gridlines and the tick labels
+   stay put and only the line moves. Axes that rescale as you drag hide the very
+   comparison the panel exists to show. */
+Plot.prototype.fixedFrame=function(xmax,ymax,step){
+  var o=this.o;
+  o.xmin=0; o.ymin=0; o.xmax=xmax; o.ymax=ymax;
+  o.xstep=step||10; o.ystep=step||10;
 };
 
 /* ===================== the four preference types ===================== */
@@ -824,7 +910,7 @@ function drawBudget(){
   el("r1s").textContent=minus(fmt(-(a/b),2));
 
   var o=p1plot.o;
-  p1plot.fitBudget([[m/a,m/b],[BASE.m/BASE.p1,BASE.m/BASE.p2]]);
+  p1plot.fixedFrame(42,42,10);   /* m/p at most 120/3 = 40 */
   o.xlabel="x\u2081"; o.ylabel="x\u2082"; o.xcolor=css("--gx"); o.ycolor=css("--gy");
   p1plot.clear(); p1plot.frame();
   var c=p1plot.ctx; c.save(); p1plot.clipIn();
@@ -850,8 +936,10 @@ el("b1reset").addEventListener("click",function(){
   s1m.value=BASE.m; s1p1.value=BASE.p1; s1p2.value=BASE.p2; drawBudget();
 });
 
-/* ===================== stages 2 and 3: Cobb-Douglas with m=100 ===================== */
-var M=100, PX=4, PY=6;
+/* ===================== stages 2 and 3: Cobb-Douglas =====================
+   m = 80, p1 = 4, p2 = 2 gives a budget slope of exactly -2 and an optimum at
+   the whole numbers (10, 20), so the arithmetic can be checked by hand. */
+var M=80, PX=4, PY=2;
 function U(a,b){ return Math.sqrt(a*b); }
 function MU1(a,b){ return 0.5*Math.sqrt(b/a); }
 function MU2(a,b){ return 0.5*Math.sqrt(a/b); }
@@ -859,42 +947,51 @@ function onLine(x){ return (M-PX*x)/PY; }
 var XOPT=0.5*M/PX, YOPT=0.5*M/PY;
 
 var p2plot, s2x=el("s2x");
+var XSTART=4, U0=U(XSTART,onLine(XSTART));     /* the level to beat, left on screen */
 function draw2(){
   var x=+s2x.value, y=onLine(x);
   el("v2x").textContent=fmt1(x);
-  var mrs=y/x, pr=PX/PY;
+  var mrs=y/x, pr=PX/PY, u=U(x,y);
   el("r2mrs").textContent=fmt(mrs,2);
   el("r2pr").textContent=fmt(pr,2);
-  el("r2u").textContent=fmt(U(x,y),2);
+  el("r2u").textContent=fmt(u,2);
+  var d0=u-U0, cmp=el("r2cmp");
+  if(Math.abs(d0)<0.005) cmp.innerHTML="the level you started on";
+  else cmp.innerHTML=(d0>0?"+":"\u2212")+fmt(Math.abs(d0),2)+" against the start ("+fmt(U0,2)+")";
 
   var o=p2plot.o;
-  p2plot.fitBudget([[M/PX,M/PY]]);
+  p2plot.fixedFrame(22,42,10);   /* intercepts are fixed at 20 and 40 */
   o.xlabel="x\u2081"; o.ylabel="x\u2082"; o.xcolor=css("--gx"); o.ycolor=css("--gy");
   p2plot.clear(); p2plot.frame();
   var c=p2plot.ctx; c.save(); p2plot.clipIn();
   p2plot.seg(0,M/PY,M/PX,0,css("--accent"),2.6);
+  p2plot.curve(function(xx){ return (U0*U0)/xx; },css("--muted"),1.8,[5,4]);
   p2plot.curve(function(xx){ return (x*y)/xx; },css("--gy"),2.6);
-  var sl=-mrs, sp=(o.xmax-o.xmin)*0.22;
+  var sl=-mrs, sp=(o.xmax-o.xmin)*0.13;
   p2plot.seg(x-sp,y-sl*sp,x+sp,y+sl*sp,css("--gx"),2,[6,4]);
   c.restore();
   p2plot.dot(x,y,css("--gy"));
   p2plot.tag(x,y,"("+fmt1(x)+", "+fmt1(y)+")",css("--gy"),10,-14);
+  p2plot.corner([["U = "+fmt(u,2),css("--gy")],
+                 ["start: "+fmt(U0,2),css("--muted")]]);
 
   var v=el("r2verdict"), d=mrs-pr;
   if(Math.abs(d)<0.015){
-    v.innerHTML="<strong>The two ratios match.</strong> There is no trade left that she "+
-      "both wants and can afford. This is the optimum.";
+    v.innerHTML="<strong>The two ratios match, and this is the best she can do.</strong> "+
+      "x\u2081 = 10, x\u2082 = 20, U = "+fmt(u,2)+". No trade along the line makes her "+
+      "better off, so there is nothing left to exploit.";
   } else if(d>0){
     v.innerHTML="<strong>MRS &gt; p\u2081/p\u2082.</strong> She would give up "+fmt(mrs,2)+
       " of x\u2082 for another x\u2081, and the market only asks "+fmt(pr,2)+
-      ". Buying more x\u2081 makes her better off \u2014 move right.";
+      ". That trade is worth making \u2014 move right.";
   } else {
     v.innerHTML="<strong>MRS &lt; p\u2081/p\u2082.</strong> Another x\u2081 is worth only "+
       fmt(mrs,2)+" of x\u2082 to her, and it costs "+fmt(pr,2)+
-      ". She is holding too much x\u2081 \u2014 move left.";
+      ". She is holding too much of good 1 \u2014 move left.";
   }
 }
 s2x.addEventListener("input",draw2);
+el("b2reset").addEventListener("click",function(){ s2x.value=XSTART; draw2(); });
 
 var p3plot, s3x=el("s3x");
 function draw3(){
@@ -906,7 +1003,7 @@ function draw3(){
   el("r3b").textContent=fmt(b,4);
 
   var o=p3plot.o;
-  p3plot.fitBudget([[M/PX,M/PY]]);
+  p3plot.fixedFrame(22,42,10);
   o.xlabel="x\u2081"; o.ylabel="x\u2082"; o.xcolor=css("--gx"); o.ycolor=css("--gy");
   p3plot.clear(); p3plot.frame();
   var c=p3plot.ctx; c.save(); p3plot.clipIn();
@@ -957,22 +1054,23 @@ function dragLine(canvasId, slider, redraw, plotRef){
 
 /* ===================== stage 4: four preference types ===================== */
 var p4plot, curPref="cd", s4p1=el("s4p1"), s4p2=el("s4p2");
+var M4=100;                       /* stage 4 keeps its own income */
 function draw4(){
   var P=PREFS[curPref], a=+s4p1.value, b=+s4p2.value;
   el("v4p1").textContent=nice(a); el("v4p2").textContent=nice(b);
-  var opt=P.opt(M,a,b);
+  var opt=P.opt(M4,a,b);
   el("r4fn").innerHTML=P.fn;
   el("r4opt").textContent="("+fmt1(opt.x)+", "+fmt1(opt.y)+")";
   el("r4tan").textContent=P.tangency;
   el("r4note").innerHTML=P.note;
 
   var o=p4plot.o;
-  p4plot.fitBudget([[M/a,M/b],[opt.x,opt.y]]);
+  p4plot.fixedFrame(35,35,10);   /* m/p at most 100/3 = 33.3 */
   o.xlabel="x\u2081"; o.ylabel="x\u2082"; o.xcolor=css("--gx"); o.ycolor=css("--gy");
   p4plot.clear(); p4plot.frame();
   var c=p4plot.ctx; c.save(); p4plot.clipIn();
 
-  var levels=P.levels(M,a,b);
+  var levels=P.levels(M4,a,b);
   /* highlight the curve through the optimum by its utility VALUE, not by its
      position in the list: for concave preferences the optimum is the highest
      level, for the others it is in the middle. */
@@ -992,9 +1090,9 @@ function draw4(){
       p4plot.curve(function(xx){ return P.isoAt(xx,L); },col,wd);
     });
   }
-  p4plot.seg(0,M/b,M/a,0,css("--accent"),2.6);
+  p4plot.seg(0,M4/b,M4/a,0,css("--accent"),2.6);
   if(curPref==="cc"){
-    var tp=P.tangencyPoint(M,a,b);
+    var tp=P.tangencyPoint(M4,a,b);
     p4plot.curve(function(xx){ return P.isoAt(xx,P.U(tp.x,tp.y)); },css("--no"),2,[5,4]);
     c.restore();
     p4plot.dot(tp.x,tp.y,css("--no"),5.5);
@@ -1031,11 +1129,12 @@ var QA = {
   q1:{ right:0,
     y:"Buy more x\u2081.",
     n:"She should buy <em>more</em> x\u2081.",
-    why:"She is willing to give up 2 units of x\u2082 for another x\u2081, and the market "+
-         "only asks 2/3 of a unit. The trade is available and she wants it, so she cannot "+
-         "already be at her best bundle. She keeps going until the MRS has fallen to 2/3, "+
-         "which happens because moving right raises x\u2081 and lowers x\u2082.",
-    set:function(){ s2x.value=3; draw2(); } },
+    why:"She would hand over 5 units of x\u2082 for another x\u2081 and the market asks "+
+         "only 2, so the trade is both wanted and affordable and she cannot already be at "+
+         "her best bundle. She keeps buying x\u2081 until the MRS has fallen to 2, which "+
+         "happens on its own: moving right raises x\u2081 and lowers x\u2082, and the MRS "+
+         "here is x\u2082/x\u2081. It reaches 2 at the bundle (10, 20).",
+    set:function(){ s2x.value=5.75; draw2(); } },
   q2:{ right:1,
     y:"Into good 2.",
     n:"It should go into <em>good 2</em>.",
@@ -1043,7 +1142,7 @@ var QA = {
          "moving spending toward good 2 raises total utility. That remains true until "+
          "the two are equal, which is exactly the condition MU\u2081/p\u2081 = "+
          "MU\u2082/p\u2082. Diminishing marginal utility is what brings them together.",
-    set:function(){ s3x.value=20; draw3(); } },
+    set:function(){ s3x.value=16; draw3(); } },
   q3:{ right:1,
     y:"Every bundle on the segment.",
     n:"<em>Every bundle on the segment</em> is optimal.",
@@ -1291,7 +1390,7 @@ var P_MIX=[
 ];
 
 /* ===================== navigation and boot ===================== */
-var TITLES=["The budget line","Two ratios","The optimum","When tangency fails","Solving it"];
+var TITLES=["The budget line","Finding the optimum","Reading the optimum","When tangency fails","Solving Cobb\u2013Douglas"];
 var visited={0:true}, current=0;
 function buildNav(){
   var row=el("stagerow"); row.innerHTML="";
