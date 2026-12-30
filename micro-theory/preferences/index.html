@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Preferences and Indifference Curves — Interactive Tool</title>
-<meta name="claude:search" content="An interactive teaching tool for intermediate microeconomics. The reader works through the preference relations and the assumptions on them, chains comparisons to see where transitivity does and does not apply, steps through the proof that one person's indifference curves cannot cross, compares five kinds of preferences on one set of axes, and tests convexity by mixing two bundles. Practice problems throughout. Also called a preferences explorer or an indifference curve tool.">
+<meta name="claude:search" content="An interactive teaching tool for intermediate microeconomics. The reader works through the preference relations and the assumptions on them, chains comparisons to see where transitivity does and does not apply, steps through the proof that one person's indifference curves cannot cross, compares five kinds of preferences on one set of axes, and tests convexity by mixing two bundles, comparing strictly convex, merely convex and non-convex preferences. A separate practice section of twelve problems. Also called a preferences explorer or an indifference curve tool.">
 <meta name="description" content="An interactive, self-paced tool for intermediate microeconomics: preference relations, the assumptions behind them, indifference curves and what their shape encodes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -213,7 +213,7 @@ table.rel td:first-child{font-family:var(--serif);font-size:1.05rem;white-space:
     <h1>Preferences and indifference curves</h1>
     <p class="sub">Four assumptions, and what each one does to the picture. The payoff
     is that the shape of a curve turns out to carry the whole content of a preference.
-    Five stages, with practice at the end of each.</p>
+    Six stages: five that build the picture, then a set of practice problems.</p>
   </div>
 </header>
 
@@ -475,26 +475,39 @@ table.rel td:first-child{font-family:var(--serif);font-size:1.05rem;white-space:
     <button class="btn solid" data-go="4">Next: convexity &rarr;</button></div>
 </section>
 
-<!-- ============ STAGE 5 ============ -->
+<!-- ============ STAGE 5: convexity ============ -->
 <section class="stage" id="st4" aria-labelledby="h4">
-  <h2 id="h4">Convexity, and mixed practice</h2>
+  <h2 id="h4">Convexity</h2>
   <p class="lede">Well-behaved means averages are preferred to extremes. Here is what
-  that sentence looks like.</p>
+  that sentence looks like &mdash; and where it quietly splits in two.</p>
 
-  <p>Take two bundles the consumer is indifferent between and mix them in any
-  proportion. If the mixture is at least as good as either, preferences are
-  <strong>convex</strong>. If it is strictly better, <strong>strictly convex</strong>.
-  That is the formal content of a taste for variety, and it is what makes curves bow
-  in toward the origin.</p>
+  <p>Take two bundles the consumer is indifferent between, A and B, and form a
+  mixture: a bundle a fraction <span class="math">t</span> of the way from one to the
+  other, for any <span class="math">t</span> between 0 and 1. Convexity is a claim
+  about where that mixture ranks. It comes in two strengths, and the difference is
+  not pedantry &mdash; it decides whether the consumer has one best bundle or many.</p>
+
+  <div class="key">
+    <strong>Convex</strong>
+    <p>Every mixture is <em>at least as good</em> as the extremes: mixture &#8829; A.
+    Averages never lose.</p>
+    <p><strong>Strictly convex</strong> &mdash; every mixture is <em>strictly
+    better</em>: mixture &#8827; A. Averages actively win.</p>
+  </div>
+
+  <p>Strict convexity implies convexity; the reverse does not hold. The whole gap
+  between the two is a single case, and it is easier to see than to memorise.</p>
 
   <div class="card">
     <h3>Mix two bundles</h3>
     <div class="relrow">
-      <button class="btn solid" data-cvx="yes">Convex preferences</button>
-      <button class="btn" data-cvx="no">Olives and ice cream</button>
+      <button class="btn solid" data-cvx="strict">Strictly convex</button>
+      <button class="btn" data-cvx="weak">Perfect substitutes</button>
+      <button class="btn" data-cvx="none">Olives and ice cream</button>
     </div>
-    <p class="cap">A and B sit on the same curve. The slider mixes them; the mixture
-    is marked in orange.</p>
+    <p class="cap">A and B sit on the same indifference curve in all three cases, and
+    the dashed chord holds every mixture of them. The slider picks one out in
+    orange.</p>
     <div class="figwrap"><canvas id="c4" height="360"></canvas></div>
     <div class="ctrls">
       <div class="ctrl cx"><label for="s4t">mix</label>
@@ -504,17 +517,75 @@ table.rel td:first-child{font-family:var(--serif);font-size:1.05rem;white-space:
     <div class="verdictbar" id="r4note">&nbsp;</div>
   </div>
 
-  <p><strong>Convex against strictly convex.</strong> Merely convex allows an
-  indifference curve to contain a straight segment, where a mixture is exactly as
-  good as the extremes rather than better. Harmless here; it matters in Lecture 4,
-  where a flat segment lying along the budget line makes every bundle on it optimal
-  and the answer is no longer unique.</p>
+  <div class="predict" data-q="q2">
+    <div class="q">Predict before you switch.</div>
+    <p class="hint">Set the panel to <strong>perfect substitutes</strong>, where the
+    curve through A and B is a straight line. Where does a 50/50 mixture of A and B
+    end up?</p>
+    <div class="opts">
+      <button class="opt" data-a="0">Above the line &mdash; strictly better</button>
+      <button class="opt" data-a="1">Exactly on it &mdash; just as good</button>
+      <button class="opt" data-a="2">Below the line &mdash; worse</button>
+    </div>
+    <div class="fb" id="fb-q2"></div>
+  </div>
 
-  <p><strong>The counterexample.</strong> Olives and ice cream. A bowl of half each is
-  worse than either alone, so averages are not preferred and these preferences are not
-  convex. The honest caveat is that extending the time horizon weakens the objection:
-  olives this evening and ice cream tomorrow is a perfectly good mixture. Convexity
-  gets more plausible the more broadly the goods are defined.</p>
+  <h3 class="sechead">Where the two definitions come apart</h3>
+  <p>A straight indifference curve is the entire gap. Every mixture of A and B lands
+  exactly on it: never worse, so the preferences are convex; never better, so they
+  are not <em>strictly</em> convex. Bow the curve inward even slightly and every
+  mixture rises strictly above it.</p>
+
+  <p>So the test is local and visual: <strong>flat stretches are what cost you
+  strictness.</strong> Cobb&ndash;Douglas and the usual bowed curves are strictly
+  convex. Perfect substitutes are convex and nothing more. Perfect complements, the
+  L-shaped case from the previous page, are also convex but not strictly so &mdash;
+  two bundles sitting on the same arm of an L mix to a bundle on that same arm,
+  exactly as good and no better.</p>
+
+  <h3 class="sechead">Why the distinction earns its keep</h3>
+  <p>It decides whether the consumer&rsquo;s best bundle is unique. In Lecture 4 you
+  maximise utility subject to a budget line. With <strong>strictly convex</strong>
+  preferences the budget line touches the highest reachable curve at exactly one
+  point, so the optimum is a single bundle and demand is a well-defined function of
+  prices.</p>
+
+  <p>With preferences that are <strong>merely convex</strong>, a flat segment can lie
+  flush along the budget line. Then every bundle on that segment is optimal, the
+  consumer is genuinely indifferent across a whole range, and &ldquo;the&rdquo;
+  demanded bundle is no longer well defined. Perfect substitutes show the other face
+  of the same problem: unless the budget line happens to have exactly the slope of
+  the indifference curves, the optimum jumps to a corner &mdash; spend everything on
+  whichever good delivers more per dollar. A small price change can then swing demand
+  from one extreme to the other, which is precisely the behaviour strict convexity
+  rules out.</p>
+
+  <h3 class="sechead">The same idea, said with slopes</h3>
+  <p>Convexity is diminishing MRS. Bowing inward means the curve flattens as you move
+  right: the more <span class="math">x&#8321;</span> you already hold, the less
+  <span class="math">x&#8322;</span> you will give up to get another unit of it.
+  Strict convexity is a strictly diminishing MRS; a flat segment is a constant one.
+  The <a href="../partial-derivatives/">partial derivatives module</a> takes that
+  slope and derives it from the utility function.</p>
+
+  <h3 class="sechead">The counterexample</h3>
+  <p>Olives and ice cream. A bowl of half each is worse than either alone, so averages
+  are not preferred, the curve bows the wrong way, and these preferences are not
+  convex at all. The honest caveat is that stretching the time horizon weakens the
+  objection: olives this evening and ice cream tomorrow is a perfectly good mixture.
+  Convexity gets more plausible the more broadly the goods are defined &mdash; which
+  is part of why the assumption survives as a default.</p>
+
+  <div class="pager">
+    <button class="btn" data-go="3">&larr; Back</button>
+    <button class="btn solid" data-go="5">Next: practice &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 6: practice ============ -->
+<section class="stage" id="st5" aria-labelledby="h5">
+  <h2 id="h5">Practice</h2>
+  <p class="lede">Twelve questions drawing on the whole module: the assumptions, the
+  shape of the curves, the five kinds, and convexity.</p>
 
   <div class="vid" data-pid=""
        data-kind="Practice walkthrough" data-len="~10 min"
@@ -528,7 +599,7 @@ table.rel td:first-child{font-family:var(--serif);font-size:1.05rem;white-space:
   <div id="probs"></div>
   <div class="btnrow"><button class="btn" id="resetp">Reset all answers</button></div>
   <div class="pager">
-    <button class="btn" data-go="3">&larr; Back</button><span></span></div>
+    <button class="btn" data-go="4">&larr; Back</button><span></span></div>
 </section>
 
 </main>
@@ -874,7 +945,9 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-pref]"),function(b
 });
 
 /* ===================== stage 5: convexity ===================== */
-var pD, s4t=el("s4t"), convex=true;
+/* three panels through the same pair A, B: a curve that bows in (strictly convex),
+   a straight line (convex but not strictly) and one that bows out (not convex). */
+var pD, s4t=el("s4t"), cvxMode="strict";
 var CA={x:3,y:14}, CB={x:14,y:3};
 function draw4(){
   var t=+s4t.value;
@@ -884,13 +957,12 @@ function draw4(){
   o.xlabel="x\u2081"; o.ylabel="x\u2082"; o.xcolor=css("--gx"); o.ycolor=css("--gy");
   pD.clear(); pD.frame();
   var c=pD.ctx; c.save(); pD.clipIn();
-  /* the curve through A and B: convex bows toward the origin, the other away */
-  var k=CA.x*CA.y;
-  var f = convex
-    ? function(x){ return k/x; }
-    : function(x){   /* an arc bowing AWAY from the origin, through both A and B */
-        var R=Math.sqrt(CA.x*CA.x+CA.y*CA.y);
-        return (x>CB.x+0.5)?NaN:Math.sqrt(Math.max(0,R*R-x*x)); };
+  var k=CA.x*CA.y, R2=CA.x*CA.x+CA.y*CA.y, S=CA.x+CA.y;
+  var f;
+  if(cvxMode==="strict")    f=function(x){ return k/x; };          /* xy = 42, bows in */
+  else if(cvxMode==="weak") f=function(x){ return S-x; };          /* x+y = 17, straight */
+  else                      f=function(x){                         /* arc, bows out */
+      return (x>CB.x+0.5)?NaN:Math.sqrt(Math.max(0,R2-x*x)); };
   pD.curve(f,css("--gy"),2.8);
   pD.seg(CA.x,CA.y,CB.x,CB.y,css("--muted"),1.8,[5,4]);
   c.restore();
@@ -902,21 +974,30 @@ function draw4(){
   if(t<=0.001||t>=0.999){
     v.innerHTML="At the ends the mixture <em>is</em> one of the original bundles, so "+
       "there is nothing to compare yet. Move the slider toward the middle.";
-  } else if(convex){
-    v.innerHTML="<strong>The mixture lies above the curve</strong>, in the preferred "+
-      "set, so it is strictly better than either A or B. Averages beaten extremes: "+
-      "these preferences are strictly convex.";
+  } else if(cvxMode==="strict"){
+    v.innerHTML="<strong>The mixture lies above the curve</strong>, inside the "+
+      "preferred set, so it is strictly better than either A or B. Averages beat "+
+      "extremes: these preferences are <em>strictly</em> convex.";
+  } else if(cvxMode==="weak"){
+    v.innerHTML="<strong>The mixture lies exactly on the line</strong> &mdash; the "+
+      "chord and the indifference curve are the same line here. The mixture is "+
+      "neither better nor worse than A or B. Averages never lose, so these "+
+      "preferences are convex; they never win either, so they are <em>not</em> "+
+      "strictly convex. This one case is the whole gap between the two definitions.";
   } else {
     v.innerHTML="<strong>The mixture lies below the curve.</strong> Half olives and "+
       "half ice cream is worse than either alone, so averages are <em>not</em> "+
-      "preferred and these preferences are not convex.";
+      "preferred and these preferences are not convex at all.";
   }
-  pD.corner([[convex?"convex":"not convex",convex?css("--ok"):css("--no")]]);
+  pD.corner([[ cvxMode==="strict" ? "strictly convex"
+             : cvxMode==="weak"   ? "convex, not strictly"
+             :                      "not convex",
+               cvxMode==="none" ? css("--no") : css("--ok") ]]);
 }
 s4t.addEventListener("input",draw4);
 Array.prototype.forEach.call(document.querySelectorAll("[data-cvx]"),function(btn){
   btn.addEventListener("click",function(){
-    convex = btn.getAttribute("data-cvx")==="yes";
+    cvxMode = btn.getAttribute("data-cvx");
     Array.prototype.forEach.call(document.querySelectorAll("[data-cvx]"),function(o){
       o.classList.toggle("solid",o===btn); });
     draw4();
@@ -937,7 +1018,16 @@ var QA={
    why:"Concluding C \u227B B from C having more of a good is exactly monotonicity: "+
         "more is better. The first step is the definition of an indifference curve, "+
         "and the second is transitivity chaining A ~ B with A ~ C. The contradiction "+
-        "needs both assumptions, which is why neither alone is the culprit." }
+        "needs both assumptions, which is why neither alone is the culprit." },
+ q2:{ right:1,
+   y:"Exactly on it.", n:"It sits <em>exactly on</em> the line.",
+   why:"With perfect substitutes the indifference curve is straight, so the chord "+
+        "joining A and B lies along the curve itself: every mixture is on it, and the "+
+        "consumer is indifferent between the mixture and the extremes. Averages never "+
+        "lose, which is all convexity asks; they never win, which is why these "+
+        "preferences are not strictly convex. Bow the curve in even slightly and every "+
+        "mixture rises strictly above it \u2014 that is the only difference between "+
+        "the two definitions." }
 };
 Array.prototype.forEach.call(document.querySelectorAll(".predict"),function(box){
   var key=box.getAttribute("data-q"), spec=QA[key], fb=el("fb-"+key);
@@ -1143,7 +1233,7 @@ var P_MIX=[
 ];
 
 /* ===================== navigation and boot ===================== */
-var TITLES=["Assumptions","Indifference curves","Why curves cannot cross","Five kinds","Convexity"];
+var TITLES=["Assumptions","Indifference curves","Why curves cannot cross","Five kinds","Convexity","Practice"];
 var visited={0:true}, current=0;
 function buildNav(){
   var row=el("stagerow"); row.innerHTML="";

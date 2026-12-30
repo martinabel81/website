@@ -419,57 +419,42 @@ sup{font-size:.72em}
   <span class="math">&part;U/&part;x</span> is the steepness felt walking due east, with the
   northing held fixed.</p>
 
+  <h3 class="sechead plain">Cutting the hill open</h3>
+  <p>Walking east with the northing fixed is the same as slicing the hill with a vertical plane
+  at that value of <span class="math">y</span> and looking at the cut face. The top edge of that
+  face is a curve in two dimensions, and it is a function of <span class="math">x</span> alone.
+  Its slope is an ordinary derivative of the kind on the previous page.</p>
+
   <div class="card">
-    <h3>The hill</h3>
-    <p class="cap">Drag the surface to turn it. The orange path is the one you walk when only
-    <span class="math">x</span> changes; the green path is the one you walk when only
-    <span class="math">y</span> changes. Both pass through the same point.</p>
-    <div class="figwrap"><canvas id="cHillA" height="380" class="grab"></canvas></div>
+    <h3>The hill, and the slice cut from it</h3>
+    <p class="cap">One pair of sliders drives both pictures. On the left, the orange path is the
+    route east with <span class="math">y</span> frozen, and the shaded face is the cut it makes
+    through the hill. On the right is that same cut seen flat &mdash; the top edge of the shaded
+    face <em>is</em> the orange curve. Press <strong>look along the y axis</strong> and the hill
+    turns edge-on, until the orange path takes the shape of the curve beside it.</p>
+    <div class="twoup">
+      <div class="figwrap"><canvas id="cHillA" height="380" class="grab"></canvas></div>
+      <div class="figwrap"><canvas id="c1" height="380"></canvas></div>
+    </div>
     <div class="legend">
       <span><i class="sw" style="background:var(--gx)"></i> walking east: y fixed</span>
       <span><i class="sw" style="background:var(--gy)"></i> walking north: x fixed</span>
+      <span><i class="sw" style="background:var(--accent)"></i> tangent, slope = &part;U/&part;x</span>
+    </div>
+    <div class="btnrow">
+      <button class="btn" id="bAslice">Look along the y axis</button>
+      <button class="btn" id="bAside">Back to the hill</button>
     </div>
     <div class="ctrls">
-      <div class="ctrl cx"><label for="sAx">x</label>
+      <div class="ctrl cx"><label for="sAx">x (moving)</label>
         <input type="range" id="sAx" min="0.5" max="6" step="0.25" value="4">
         <span class="val" id="vAx">4</span></div>
-      <div class="ctrl cy"><label for="sAy">y</label>
+      <div class="ctrl cy"><label for="sAy">y (frozen)</label>
         <input type="range" id="sAy" min="0.5" max="6" step="0.25" value="1">
         <span class="val" id="vAy">1</span></div>
       <div class="ctrl"><label for="sAr">turn</label>
         <input type="range" id="sAr" min="-180" max="180" step="1" value="-35">
         <span class="val" id="vAr">&minus;35&deg;</span></div>
-    </div>
-  </div>
-
-  <h3 class="sechead">Cutting the hill open</h3>
-  <p>Walking east with the northing fixed is the same as slicing the hill with a vertical plane
-  at that value of <span class="math">y</span> and looking at the edge. The edge is a curve in
-  two dimensions, and it is a function of <span class="math">x</span> alone. Its slope is an
-  ordinary derivative of the kind on the previous page.</p>
-
-  <p>That is also the practical recipe for computing one. To differentiate with respect to
-  <span class="math">x</span>, treat <span class="math">y</span> as though it were a number.
-  Pick a number if it helps: replace <span class="math">y</span> with 7, differentiate the
-  result in the usual way, then put <span class="math">y</span> back where the 7 was.</p>
-
-  <div class="card">
-    <h3>The slice at fixed y</h3>
-    <p class="cap"><span class="math">U(x, y) = x<sup>1/2</sup>y<sup>1/2</sup></span>, the
-    Cobb&ndash;Douglas workhorse. The <span class="math">y</span> slider chooses which slice you
-    stand on; the <span class="math">x</span> slider moves you along it.</p>
-    <div class="figwrap"><canvas id="c1" height="330"></canvas></div>
-    <div class="legend">
-      <span><i class="sw" style="background:var(--gx)"></i> U against x, with y held fixed</span>
-      <span><i class="sw" style="background:var(--accent)"></i> tangent, slope = &part;U/&part;x</span>
-    </div>
-    <div class="ctrls">
-      <div class="ctrl cy"><label for="s1y">y (frozen)</label>
-        <input type="range" id="s1y" min="0.25" max="4" step="0.25" value="1">
-        <span class="val" id="v1y">1</span></div>
-      <div class="ctrl cx"><label for="s1x">x (moving)</label>
-        <input type="range" id="s1x" min="0.25" max="4" step="0.25" value="4">
-        <span class="val" id="v1x">4</span></div>
     </div>
     <div class="readout">
       <div class="rbox"><span class="k">Utility</span>
@@ -479,6 +464,17 @@ sup{font-size:.72em}
         <div class="f">&part;U/&part;x = &frac12;x<sup>&minus;1/2</sup>y<sup>1/2</sup></div></div>
     </div>
   </div>
+
+  <p>The faint curves behind the orange one are the slices at other values of
+  <span class="math">y</span>. All the panels on this page share one vertical scale, so when a
+  higher frozen <span class="math">y</span> makes the slice steeper, the picture says so and not
+  only the number. The dashed step shows the same thing a third way: go one unit east and the
+  height you gain <em>is</em> <span class="math">&part;U/&part;x</span>.</p>
+
+  <p>That is also the practical recipe for computing one. To differentiate with respect to
+  <span class="math">x</span>, treat <span class="math">y</span> as though it were a number.
+  Pick a number if it helps: replace <span class="math">y</span> with 7, differentiate the
+  result in the usual way, then put <span class="math">y</span> back where the 7 was.</p>
 
   <h3 class="sechead">Two slices, two marginal utilities</h3>
   <p>There are two directions to walk, so there are two partial derivatives, and in consumer
@@ -496,10 +492,10 @@ sup{font-size:.72em}
     </div>
     <div class="ctrls">
       <div class="ctrl cx"><label for="s2x">x</label>
-        <input type="range" id="s2x" min="0.25" max="4" step="0.25" value="4">
+        <input type="range" id="s2x" min="0.5" max="6" step="0.25" value="4">
         <span class="val" id="v2x">4</span></div>
       <div class="ctrl cy"><label for="s2y">y</label>
-        <input type="range" id="s2y" min="0.25" max="4" step="0.25" value="1">
+        <input type="range" id="s2y" min="0.5" max="6" step="0.25" value="1">
         <span class="val" id="v2y">1</span></div>
     </div>
     <div class="readout">
@@ -516,7 +512,7 @@ sup{font-size:.72em}
   <div class="predict" data-q="q2">
     <div class="q">Predict first.</div>
     <p class="hint">Hold <span class="math">y</span> fixed at 1 and slide
-    <span class="math">x</span> from 1 up to 4. What happens to
+    <span class="math">x</span> from 1 up to 6. What happens to
     <span class="math">MU<sub>x</sub></span> along the way?</p>
     <div class="opts">
       <button class="opt" data-a="0">It rises</button>
@@ -892,7 +888,8 @@ function Hill(cvId, o){
   this.FIT={sc:40,cx:0,cy:0};
   this.lo=0.12; this.hi=6;
   this.sx=el(o.sx); this.sy=el(o.sy); this.sr=el(o.sr);
-  [this.sx,this.sy].forEach(function(s){ s.addEventListener("input",function(){ self.draw(); }); });
+  [this.sx,this.sy].forEach(function(s){ s.addEventListener("input",function(){
+    self.draw(); if(self.o.onchange) self.o.onchange(); }); });
   this.sr.addEventListener("input",function(){ self.yaw=(+self.sr.value)*Math.PI/180; self.draw(); });
   (function(){
     var down=false,lx=0,ly=0;
@@ -1006,14 +1003,24 @@ Hill.prototype.draw=function(){
       c.stroke(); c.restore();
     }
   }
+  var u0=U(x0,y0);
   var k, pts;
+  /* the face left behind by slicing the hill at y = y0: its top edge is the orange path */
+  if(this.o.cutface){
+    var face=[this.proj(lo,y0,0)], fk;
+    for(fk=0;fk<=70;fk++){ var fx=lo+(hi-lo)*fk/70; face.push(this.proj(fx,y0,U(fx,y0))); }
+    face.push(this.proj(hi,y0,0));
+    c.save(); c.globalAlpha=0.34; c.fillStyle=css("--gx");
+    c.beginPath(); c.moveTo(face[0].x,face[0].y);
+    for(fk=1;fk<face.length;fk++) c.lineTo(face[fk].x,face[fk].y);
+    c.closePath(); c.fill(); c.restore();
+  }
   if(this.o.slices!==false){
     pts=[]; for(k=0;k<=90;k++){ var xx=lo+(hi-lo)*k/90; pts.push(this.proj(xx,y0,U(xx,y0))); }
     poly(pts,css("--gx"),3);
     pts=[]; for(k=0;k<=90;k++){ var yy=lo+(hi-lo)*k/90; pts.push(this.proj(x0,yy,U(x0,yy))); }
     poly(pts,css("--gy"),3);
   }
-  var u0=U(x0,y0);
   if(this.o.contour){
     pts=[];
     for(k=0;k<=140;k++){
@@ -1037,7 +1044,7 @@ Hill.prototype.draw=function(){
                     Math.min(self.H-10,Math.max(10,q.y+vy/L*16)));
   }
   axisTag(hi,lo,"x",css("--gx"));
-  axisTag(lo,hi,"y",css("--gy"));
+  if(this.pitch>0.15) axisTag(lo,hi,"y",css("--gy"));   /* edge-on, y runs into the screen */
   c.fillStyle=css("--muted"); c.textAlign="left"; c.textBaseline="top";
   c.fillText("U = "+fmt(u0,2), 12, 10);
 };
@@ -1053,6 +1060,36 @@ Hill.prototype.animate=function(tp,ty){
     if(k<1) requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
+};
+
+/* a rise-over-run step on a tangent. The run is one unit of x, so the rise
+   drawn on the page IS the value of the derivative. */
+Plot.prototype.slopeTri=function(x,y,slope,color,run){
+  var c=this.ctx, r=(run===undefined)?1:run, x1,y1,x2,y2;
+  if(x+r<=this.o.xmax){ x1=x; y1=y; x2=x+r; y2=y+slope*r; }
+  else { x1=x-r; y1=y-slope*r; x2=x; y2=y; }      /* step up to the point near the edge */
+  var X1=this.px(x1), X2=this.px(x2), Y1=this.py(y1), Y2=this.py(y2);
+  c.save();
+  c.beginPath(); c.moveTo(X1,Y1); c.lineTo(X2,Y1); c.lineTo(X2,Y2); c.closePath();
+  c.globalAlpha=0.10; c.fillStyle=color; c.fill();
+  c.globalAlpha=1; c.strokeStyle=color; c.lineWidth=1.5; c.setLineDash([4,3]);
+  c.beginPath(); c.moveTo(X1,Y1); c.lineTo(X2,Y1); c.lineTo(X2,Y2); c.stroke();
+  c.restore();
+  c.save();
+  c.font="600 11px "+css("--sans");
+  c.lineWidth=3.5; c.lineJoin="round"; c.strokeStyle=css("--surface"); c.fillStyle=color;
+  /* each label gets a halo in the panel colour so it stays readable over the curve */
+  function label(t,X,Y,align,base){
+    c.textAlign=align; c.textBaseline=base;
+    c.strokeText(t,X,Y); c.fillText(t,X,Y);
+  }
+  label("1 across",(X1+X2)/2, Y1+5, "center", "top");
+  var near = X2 > this.w-70;
+  /* the rise label sits at the top of the vertical leg: on a shallow slope the leg is
+     only a few pixels and a mid-leg label lands on top of the run label. */
+  label(fmt(Math.abs(slope*r),3)+" up", X2+(near?-7:7), Math.min(Y1,Y2)-3,
+        near?"right":"left", "bottom");
+  c.restore();
 };
 
 /* keep curves inside the axes box */
@@ -1155,23 +1192,28 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-fn]"),function(b){
 [sOx,sOd].forEach(function(s){ s.addEventListener("input",drawOne); });
 
 /* ===================== stage 3 : slices ===================== */
-var p1, s1x=el("s1x"), s1y=el("s1y");
+var p1, sSx=el("sAx"), sSy=el("sAy");
+/* Fixed axes, shared with every other 2-D panel on this page and with the hill's own
+   domain. Nothing rescales when the sliders move, so a steeper slice looks steeper. */
+var SX0=0, SX1=6, SU1=6.3;
 function draw1(){
-  var x=+s1x.value, y=+s1y.value;
-  el("v1x").textContent=nice(x); el("v1y").textContent=nice(y);
+  var x=+sSx.value, y=+sSy.value;
   var u=U(x,y), d=MUx(x,y);
   el("r1u").textContent=fmt(u,2); el("r1d").textContent=fmt(d,3);
-  var o=p1.o; o.xmin=0; o.xmax=4; o.xstep=1; o.ystep=null;
-  p1.fitY([function(xx){ return U(xx,y); }],{pad:0.12,fromZero:true});
+  var o=p1.o; o.xmin=SX0; o.xmax=SX1; o.xstep=1; o.ymin=0; o.ymax=SU1; o.ystep=1;
   p1.clear(); p1.frame();
   var c=p1.ctx; c.save(); p1.clipIn();
+  [1,2,4,6].forEach(function(yy){                       /* the family this slice belongs to */
+    if(Math.abs(yy-y)<0.3) return;
+    p1.curve(function(xx){ return U(xx,yy); }, css("--line"), 1.4);
+  });
   p1.curve(function(xx){ return U(xx,y); }, css("--gx"), 2.8);
-  var span=1.4, x1=x-span, x2=x+span;
-  p1.seg(x1,u+d*(x1-x),x2,u+d*(x2-x),css("--accent"),2.2,[6,4]);
+  var span=1.9;
+  p1.seg(x-span,u-d*span,x+span,u+d*span,css("--accent"),2.2,[6,4]);
   c.restore();
+  p1.slopeTri(x,u,d,css("--accent"),1);
   p1.seg(x,o.ymin,x,u,css("--muted"),1,[3,3]);
   p1.dot(x,u,css("--gx"));
-  p1.tag(x,u,"slope = "+fmt(d,3),css("--accent"),9,-14);
   p1.corner([["slice at y = "+nice(y),css("--gy")]]);
 }
 
@@ -1181,35 +1223,24 @@ function draw2(){
   el("v2x").textContent=nice(x); el("v2y").textContent=nice(y);
   var mx=MUx(x,y), my=MUy(x,y), u=U(x,y);
   el("r2x").textContent=fmt(mx,3); el("r2y").textContent=fmt(my,3);
-
-  var oa=p2a.o; oa.xmin=0; oa.xmax=4; oa.xstep=1; oa.ystep=null;
-  p2a.fitY([function(xx){ return U(xx,y); }],{pad:0.12,fromZero:true});
-  p2a.clear(); p2a.frame();
-  var c=p2a.ctx; c.save(); p2a.clipIn();
-  p2a.curve(function(xx){ return U(xx,y); }, css("--gx"), 2.8);
-  var s=1.2;
-  p2a.seg(x-s,u-mx*s,x+s,u+mx*s,css("--accent"),2,[6,4]);
-  c.restore();
-  p2a.dot(x,u,css("--gx"));
-  c.font="600 11.5px "+css("--sans"); c.textAlign="right"; c.textBaseline="top";
-  c.fillStyle=css("--gx");
-  c.fillText("MUx = "+fmt(mx,3), p2a.w-p2a.pad.r, p2a.pad.t);
-  c.fillStyle=css("--muted");
-  c.fillText("y fixed at "+nice(y), p2a.w-p2a.pad.r, p2a.pad.t+16);
-
-  var ob=p2b.o; ob.xmin=0; ob.xmax=4; ob.xstep=1; ob.ystep=null;
-  p2b.fitY([function(yy){ return U(x,yy); }],{pad:0.12,fromZero:true});
-  p2b.clear(); p2b.frame();
-  c=p2b.ctx; c.save(); p2b.clipIn();
-  p2b.curve(function(yy){ return U(x,yy); }, css("--gy"), 2.8);
-  p2b.seg(y-s,u-my*s,y+s,u+my*s,css("--accent"),2,[6,4]);
-  c.restore();
-  p2b.dot(y,u,css("--gy"));
-  c.font="600 11.5px "+css("--sans"); c.textAlign="right"; c.textBaseline="top";
-  c.fillStyle=css("--gy");
-  c.fillText("MUy = "+fmt(my,3), p2b.w-p2b.pad.r, p2b.pad.t);
-  c.fillStyle=css("--muted");
-  c.fillText("x fixed at "+nice(x), p2b.w-p2b.pad.r, p2b.pad.t+16);
+  /* both panels on identical axes, so the four-to-one gap between the two marginal
+     utilities is something you can see rather than only read. */
+  function panel(pp,fn,at,slope,color,lab,fixed){
+    var o=pp.o; o.xmin=SX0; o.xmax=SX1; o.xstep=1; o.ymin=0; o.ymax=SU1; o.ystep=1;
+    pp.clear(); pp.frame();
+    var c=pp.ctx; c.save(); pp.clipIn();
+    pp.curve(fn,color,2.8);
+    var s2=1.5;
+    pp.seg(at-s2,u-slope*s2,at+s2,u+slope*s2,css("--accent"),2,[6,4]);
+    c.restore();
+    pp.slopeTri(at,u,slope,css("--accent"),1);
+    pp.dot(at,u,color);
+    pp.corner([[lab,color],[fixed,css("--muted")]]);
+  }
+  panel(p2a,function(xx){ return U(xx,y); },x,mx,css("--gx"),
+        "MUx = "+fmt(mx,3),"y fixed at "+nice(y));
+  panel(p2b,function(yy){ return U(x,yy); },y,my,css("--gy"),
+        "MUy = "+fmt(my,3),"x fixed at "+nice(x));
 }
 
 /* ===================== stage 4 : indifference curve ===================== */
@@ -1253,13 +1284,18 @@ function draw3(){
   cv.addEventListener("touchmove",function(e){if(down){set(e);e.preventDefault();}},{passive:false});
   cv.addEventListener("touchend",function(){down=false;});
 })();
-[s1x,s1y].forEach(function(s){ s.addEventListener("input",draw1); });
 [s2x,s2y].forEach(function(s){ s.addEventListener("input",draw2); });
 [s3x,s3y].forEach(function(s){ s.addEventListener("input",draw3); });
 
 /* ===================== the two hills ===================== */
 var hillA = new Hill("cHillA", {sx:"sAx",sy:"sAy",sr:"sAr",vx:"vAx",vy:"vAy",vr:"vAr",
-                                contour:false, slices:true, h:380});
+                                contour:false, slices:true, cutface:true, h:380,
+                                onchange:function(){ if(p1) draw1(); }});
+/* pitch 0, yaw 0 looks straight along the y axis: the hill collapses edge-on and the
+   orange path becomes the flat curve in the panel beside it. The MRS page uses the
+   same move with pitch pi/2 to produce the contour map. */
+el("bAslice").addEventListener("click",function(){ hillA.animate(0,0); });
+el("bAside").addEventListener("click",function(){ hillA.animate(58*Math.PI/180,-35*Math.PI/180); });
 var hillB = new Hill("cHillB", {sx:"sBx",sy:"sBy",sr:"sBr",vx:"vBx",vy:"vBy",vr:"vBr",
                                 contour:true, slices:true, h:400});
 el("bBtop").addEventListener("click",function(){ hillB.animate(1.5707,0); });
@@ -1281,12 +1317,12 @@ var QA = {
             "level of output is q. The number also applies at the current workforce: hire fifty "+
             "more and the rate itself will have changed." },
   q2:{ right:1,
-       y:"It falls, from 0.50 at x = 1 down to 0.25 at x = 4.",
-       n:"It <em>falls</em>, from 0.50 at x = 1 down to 0.25 at x = 4.",
+       y:"It falls, from 0.50 at x = 1 down to about 0.20 at x = 6.",
+       n:"It <em>falls</em>, from 0.50 at x = 1 down to about 0.20 at x = 6.",
        why:"This is diminishing marginal utility, readable straight off the exponent: "+
             "x<sup>&minus;1/2</sup> shrinks as x grows. On the graph the slice flattens as you "+
             "move right, so each additional unit of x adds less than the one before it.",
-       set:function(){ s2x.value=4; s2y.value=1; draw2(); } },
+       set:function(){ s2x.value=6; s2y.value=1; draw2(); } },
   q3:{ right:1,
        y:"Flatter. MRS = y/x, so moving right drives it down.",
        n:"It gets <em>flatter</em>. MRS = y/x, so moving right, with x up and y down, drives it down.",
@@ -1579,7 +1615,8 @@ function go(i){
   syncNav();
   window.scrollTo({top:0,behavior:"smooth"});
   redrawAll();
-  if(i===2) setTimeout(function(){ hillA.size(); hillA.draw(); },30);
+  if(i===2) setTimeout(function(){ hillA.size();
+    if(p1){ p1.o.h=hillA.H; p1.resize(); draw1(); } hillA.draw(); },30);
   if(i===3) setTimeout(function(){ hillB.size(); hillB.draw(); },30);
 }
 Array.prototype.forEach.call(document.querySelectorAll("[data-go]"),function(b){
@@ -1590,11 +1627,12 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-go]"),function(b){
 function redrawAll(){
   if(pThrow){ pThrow.resize(); drawThrow(); }
   if(pOne){ pOne.resize(); drawOne(); }
-  if(p1){ p1.resize(); draw1(); }
+  hillA.size(); hillB.size();
+  /* the slice panel is sized to match the hill it sits beside */
+  if(p1){ p1.o.h=hillA.H; p1.resize(); draw1(); }
   if(p2a){ p2a.resize(); p2b.resize(); draw2(); }
   if(p3){ p3.resize(); draw3(); }
-  hillA.size(); hillA.draw();
-  hillB.size(); hillB.draw();
+  hillA.draw(); hillB.draw();
 }
 var booted=false;
 /* ===================== video (Panopto, click to load) =====================
@@ -1646,11 +1684,11 @@ function boot(){
     xlabel:"distance (m)",ylabel:"height (m)",xcolor:css("--muted")});
   pOne=new Plot(el("cOne"),{xmin:0,xmax:8,ymin:0,ymax:3,h:330,
     xlabel:"x",ylabel:"f(x)",xcolor:css("--gx")});
-  p1=new Plot(el("c1"),{xmin:0,xmax:4,ymin:0,ymax:2.2,h:330,
+  p1=new Plot(el("c1"),{xmin:0,xmax:6,ymin:0,ymax:6.3,h:380,
     xlabel:"x",ylabel:"U",xcolor:css("--gx")});
-  p2a=new Plot(el("c2a"),{xmin:0,xmax:4,ymin:0,ymax:2.2,h:250,
+  p2a=new Plot(el("c2a"),{xmin:0,xmax:6,ymin:0,ymax:6.3,h:250,
     xlabel:"x",ylabel:"U",xcolor:css("--gx"),pad:{l:44,r:12,t:26,b:30}});
-  p2b=new Plot(el("c2b"),{xmin:0,xmax:4,ymin:0,ymax:2.2,h:250,
+  p2b=new Plot(el("c2b"),{xmin:0,xmax:6,ymin:0,ymax:6.3,h:250,
     xlabel:"y",ylabel:"U",xcolor:css("--gy"),pad:{l:44,r:12,t:26,b:30}});
   p3=new Plot(el("c3"),{xmin:0,xmax:6,ymin:0,ymax:6,h:360,
     xlabel:"x",ylabel:"y",xcolor:css("--gx"),ycolor:css("--gy")});
