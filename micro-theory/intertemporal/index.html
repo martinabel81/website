@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing across time &mdash; Econ 2555</title>
+<meta name="claude:search" content="An interactive teaching tool for intermediate microeconomics on intertemporal choice. The reader builds the two-period budget constraint with saving and borrowing, sees present and future value, watches the budget line pivot about the endowment as the interest rate changes, and works out when a consumer saves or borrows under three different income paths. Also called a saving and borrowing or two-period consumption explainer.">
+<meta name="description" content="An interactive, self-paced tool for intermediate microeconomics: the two-period budget constraint, present value, the tangency condition MRS = 1 + r, and what a change in the interest rate does to savers and borrowers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --text:#1d2329; --muted:#5d6670; --line:#e4e1da;
+  --accent:#23446b; --accent-soft:#e7edf4; --chip:#f1efe9;
+  --serif:"Source Serif 4",Georgia,serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --radius:10px; --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.05);
+  --gx:#b4561f; --gy:#1f6f66; --ok:#1f6f45; --no:#9c2d2d;
+  --grid:#eceae4;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14171b;--surface:#1c2026;--text:#e6e8eb;--muted:#9aa3ad;--line:#2c3239;
+    --accent:#8fb4e0;--accent-soft:#1f2a37;--chip:#232830;--shadow:none;
+    --gx:#e8955d;--gy:#63bdb0;--ok:#6cc08d;--no:#e08a8a;--grid:#262c33;}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.25;margin:0}
+a{color:var(--accent)}
+.wrap{max-width:880px;margin:0 auto;padding:0 1.1rem}
+header.top{border-bottom:1px solid var(--line);background:var(--surface)}
+header.top .wrap{padding-top:1.6rem;padding-bottom:1.4rem}
+h1{font-size:1.55rem;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:.45rem 0 0;font-size:.97rem;max-width:62ch}
+.crumb{font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);
+  font-weight:600;margin-bottom:.5rem}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--accent)}
+nav.stages{position:sticky;top:0;z-index:20;background:var(--bg);
+  border-bottom:1px solid var(--line);margin-bottom:1.6rem}
+.stagerow{display:flex;gap:.4rem;overflow-x:auto;padding:.6rem 1.1rem;
+  max-width:880px;margin:0 auto;scrollbar-width:none}
+.stagerow::-webkit-scrollbar{display:none}
+.sbtn{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);
+  color:var(--muted);border-radius:999px;padding:.34rem .78rem;font-size:.84rem;
+  font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap;
+  display:flex;align-items:center;gap:.4rem;transition:.15s}
+.sbtn:hover{border-color:var(--accent);color:var(--text)}
+.sbtn .n{display:inline-flex;align-items:center;justify-content:center;
+  width:1.15rem;height:1.15rem;border-radius:50%;background:var(--chip);
+  font-size:.7rem;font-weight:600;color:var(--muted)}
+.sbtn[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sbtn[aria-current="true"] .n{background:rgba(255,255,255,.25);color:#fff}
+.sbtn.done .n{background:var(--ok);color:#fff}
+.sbtn[aria-current="true"].done .n{background:rgba(255,255,255,.3);color:#fff}
+.stage{display:none;animation:fade .25s ease}
+.stage.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font-size:1.3rem;margin-bottom:.5rem}
+.lede{color:var(--muted);margin:.4rem 0 1.3rem;max-width:64ch}
+p{margin:.9rem 0;max-width:64ch}
+.sechead{font-family:var(--serif);font-size:1.1rem;font-weight:600;
+  margin:2.2rem 0 .2rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.sechead.plain{border-top:none;padding-top:0;margin-top:1.8rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:1.1rem;margin:1.2rem 0}
+.card h3{font-size:1.02rem;margin-bottom:.5rem}
+.card .cap{margin-top:0;font-size:.92rem;color:var(--muted)}
+.figwrap{position:relative;width:100%}
+canvas{display:block;width:100%;border-radius:8px;touch-action:pan-y}
+canvas.grab{cursor:grab;touch-action:none}
+canvas.grab:active{cursor:grabbing}
+.ctrls{display:flex;flex-direction:column;gap:.75rem;margin-top:.9rem;
+  padding-top:.9rem;border-top:1px solid var(--line)}
+.ctrl{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem}
+.ctrl label{font-size:.88rem;font-weight:500;white-space:nowrap}
+.ctrl .val{font-variant-numeric:tabular-nums;font-size:.88rem;font-weight:600;
+  min-width:3.2rem;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;
+  background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--line);border-radius:2px}
+input[type=range]::-moz-range-track{height:4px;background:var(--line);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;
+  border-radius:50%;background:var(--accent);margin-top:-6.5px;border:2px solid var(--surface);
+  box-shadow:0 1px 3px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;
+  background:var(--accent);border:2px solid var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.ctrl.cx input[type=range]::-webkit-slider-thumb{background:var(--gx)}
+.ctrl.cx input[type=range]::-moz-range-thumb{background:var(--gx)}
+.ctrl.cy input[type=range]::-webkit-slider-thumb{background:var(--gy)}
+.ctrl.cy input[type=range]::-moz-range-thumb{background:var(--gy)}
+.ctrl.cx label,.ctrl.cx .val{color:var(--gx)}
+.ctrl.cy label,.ctrl.cy .val{color:var(--gy)}
+.math{font-family:var(--serif);font-size:1.02rem;line-height:1.9}
+.readout{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 0}
+.rbox{flex:1 1 150px;border:1px solid var(--line);border-radius:8px;padding:.6rem .75rem;
+  background:var(--bg)}
+.rbox .k{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);font-weight:600;display:block;margin-bottom:.15rem}
+.rbox .v{font-family:var(--serif);font-size:1.12rem;font-weight:600;
+  font-variant-numeric:tabular-nums}
+.rbox .f{font-size:.76rem;color:var(--muted);font-family:var(--serif);margin-top:.1rem}
+.rbox.bx{border-left:3px solid var(--gx)} .rbox.bx .v{color:var(--gx)}
+.rbox.by{border-left:3px solid var(--gy)} .rbox.by .v{color:var(--gy)}
+.rbox.ba{border-left:3px solid var(--accent)} .rbox.ba .v{color:var(--accent)}
+.rbox.wide{flex:1 1 100%}
+.verdictbar{margin:.9rem 0 0;padding:.65rem .85rem;border-radius:8px;font-size:.93rem;
+  background:var(--accent-soft);border:1px solid var(--line)}
+.verdictbar strong{font-family:var(--serif)}
+.predict{background:var(--accent-soft);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1rem 1.1rem;margin:1.3rem 0}
+.predict .q{font-family:var(--serif);font-size:1.04rem;font-weight:600;margin-bottom:.2rem}
+.predict .hint{font-size:.87rem;color:var(--muted);margin:.25rem 0 .8rem}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opt{border:1px solid var(--line);background:var(--surface);color:var(--text);
+  border-radius:999px;padding:.42rem .95rem;font-size:.89rem;font-weight:500;
+  cursor:pointer;font-family:inherit;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.opt.wrong{background:var(--no);border-color:var(--no);color:#fff;opacity:1}
+.fb{margin-top:.85rem;padding-top:.8rem;border-top:1px solid var(--line);
+  font-size:.93rem;display:none}
+.fb.on{display:block}
+.fb .verdict{font-weight:600;font-family:var(--serif);font-size:1rem}
+.fb .verdict.y{color:var(--ok)} .fb .verdict.n{color:var(--no)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);
+  border-radius:8px;padding:.45rem .9rem;font-size:.88rem;font-weight:500;
+  cursor:pointer;font-family:inherit;transition:.15s}
+.btn:hover{border-color:var(--accent)}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.solid:hover{opacity:.9}
+.btnrow{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;
+  margin:2.2rem 0 1rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.key{border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1.2rem 0}
+.key strong{font-family:var(--serif)}
+.key p{margin:.3rem 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.82rem;color:var(--muted);
+  margin-top:.6rem}
+.legend span{display:flex;align-items:center;gap:.35rem}
+.sw{width:15px;height:3px;border-radius:2px;display:inline-block}
+.prob{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+  padding:1rem 1.1rem;margin:.9rem 0;box-shadow:var(--shadow)}
+.prob .tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;
+  color:var(--muted);font-weight:600}
+.prob .qt{font-family:var(--serif);font-size:1.04rem;margin:.35rem 0 .3rem}
+.prob .given{font-family:var(--serif);color:var(--muted);font-size:.95rem;margin-bottom:.75rem}
+.score{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;
+  background:var(--chip);border-radius:var(--radius);padding:.7rem 1rem;margin:1.2rem 0}
+.score .big{font-family:var(--serif);font-weight:600;font-size:1.1rem}
+.miniscore{font-size:.85rem;color:var(--muted);margin:.7rem 0 0;font-weight:500}
+footer.site{border-top:1px solid var(--line);margin-top:3rem;background:var(--surface)}
+footer.site .wrap{padding:1.4rem 1.1rem;font-size:.85rem;color:var(--muted)}
+footer.site p{margin:.3rem 0;max-width:none}
+sup{font-size:.72em}
+.nowrap{white-space:nowrap}
+.prefrow{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .9rem}
+
+/* ---- video: click to load. Nothing is requested from Panopto until the
+   viewer presses play, so the page stays fast and no third party is told
+   about a visit to a page that merely mentions a video. ---- */
+.vid{margin:1.3rem 0;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.vid .vtop{display:flex;gap:.85rem;align-items:flex-start;padding:.95rem 1.05rem}
+.vid .vkind{flex:0 0 auto;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);background:var(--chip);border-radius:999px;padding:.24rem .62rem;
+  margin-top:.18rem;white-space:nowrap}
+.vid .vmeta{flex:1 1 auto;min-width:0}
+.vid .vmeta h4{margin:0;font-family:var(--serif);font-size:1.02rem;font-weight:600;line-height:1.3}
+.vid .vmeta p{margin:.28rem 0 0;font-size:.89rem;color:var(--muted);max-width:none}
+.vid .vlen{flex:0 0 auto;font-size:.82rem;color:var(--muted);margin-top:.3rem;white-space:nowrap}
+.vplay{display:block;width:100%;border:0;border-top:1px solid var(--line);
+  background:var(--accent-soft);color:var(--accent);cursor:pointer;font:inherit;
+  font-size:.92rem;font-weight:500;padding:.78rem 1rem;text-align:center}
+.vplay:hover{filter:brightness(.97)}
+.vplay:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.vplay .tri{display:inline-block;margin-right:.45rem;transform:translateY(1px)}
+.vframe{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vsoon{border-top:1px solid var(--line);padding:.78rem 1rem;text-align:center;
+  font-size:.89rem;color:var(--muted);background:var(--chip)}
+@media (max-width:560px){
+  .vid .vtop{flex-wrap:wrap}
+  .vid .vlen{margin-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="crumb"><a href="../">Micro Theory</a> &middot; Econ 2555 &middot; Lecture 6</div>
+    <h1>Choosing across time</h1>
+    <p class="sub">Relabel the two axes as now and later and the consumer problem becomes a
+    theory of saving and borrowing. The budget line, the tangency condition and all three
+    solution methods carry over unchanged. Five stages, with practice along the way.</p>
+  </div>
+</header>
+
+<nav class="stages" aria-label="Sections">
+  <div class="stagerow" id="stagerow"></div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ STAGE 1 ============ -->
+<section class="stage on" id="st0" aria-labelledby="h0">
+  <h2 id="h0">Two periods</h2>
+  <p class="lede">Nothing new is needed. Relabel the two axes as now and later, and the
+  whole apparatus from the last three lectures starts answering a different question.</p>
+
+  <div class="vid" data-pid=""
+       data-kind="Core concept" data-len="~10 min"
+       data-title="Intertemporal choice"
+       data-note="The lecture version of this material, if you would rather watch it first."></div>
+
+  <p>Every budget constraint so far has assumed that income arrives and is spent, all of it,
+  immediately. That is a strong assumption and an easy one to drop. Allow the consumer to
+  carry money forward by saving, or to pull it backward by borrowing, and the choice between
+  two goods becomes a choice between two <em>dates</em>.</p>
+
+  <div class="card">
+    <h3>The setup</h3>
+    <p style="margin-top:.3rem">Two periods, now and next month. Income arrives in both:
+    <span class="math">m<sub>1</sub></span> today and
+    <span class="math">m<sub>2</sub></span> next month. One good, priced at 1 in both
+    periods, so there is no inflation to worry about and quantities and dollars are the same
+    thing. Write <span class="math">c<sub>1</sub></span> and
+    <span class="math">c<sub>2</sub></span> for what she consumes in each.</p>
+    <p class="cap" style="margin-bottom:0">Start with
+    <span class="math">m<sub>1</sub> = m<sub>2</sub> = 100</span> and a zero interest rate,
+    so a dollar moved between periods neither grows nor shrinks.</p>
+  </div>
+
+  <p>With no interest, saving a dollar today adds exactly a dollar next month. Whatever she
+  does not spend now she spends later, so total spending across the two periods equals total
+  income:</p>
+
+  <div class="card" style="text-align:center">
+    <div class="math" style="font-size:1.06rem">
+      c<sub>1</sub> + c<sub>2</sub> = m<sub>1</sub> + m<sub>2</sub> = 200</div>
+  </div>
+
+  <p>That is an ordinary budget line with slope <span class="math">&minus;1</span>. One
+  point on it deserves a name. She can always simply consume her income as it arrives,
+  spending <span class="math">m<sub>1</sub></span> today and
+  <span class="math">m<sub>2</sub></span> next month, saving and borrowing nothing. That
+  bundle is her <strong>endowment</strong>, and it will matter more and more as the lecture
+  goes on.</p>
+
+  <div class="card">
+    <h3>Saving and borrowing on the line</h3>
+    <p class="cap">Drag the point. To the left of the endowment she is spending less than she
+    earns today and carrying the rest forward; to the right she is spending more than she
+    earns and must have borrowed against next month.</p>
+    <div class="figwrap"><canvas id="c1" height="360" class="grab"></canvas></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--accent)"></i> budget line, r = 0</span>
+      <span><i class="sw" style="background:var(--gy)"></i> endowment (100, 100)</span>
+    </div>
+    <div class="ctrls">
+      <div class="ctrl cx"><label for="s1c">c<sub>1</sub></label>
+        <input type="range" id="s1c" min="10" max="190" step="5" value="60">
+        <span class="val" id="v1c">60</span></div>
+    </div>
+    <div class="readout">
+      <div class="rbox by"><span class="k">Consumed next month</span><span class="v" id="r1c2">&mdash;</span>
+        <div class="f">c<sub>2</sub> = 200 &minus; c<sub>1</sub></div></div>
+      <div class="rbox bx"><span class="k">Saved today</span><span class="v" id="r1s">&mdash;</span>
+        <div class="f">m<sub>1</sub> &minus; c<sub>1</sub></div></div>
+    </div>
+    <div class="verdictbar" id="r1verdict">&nbsp;</div>
+  </div>
+
+  <div class="pager"><span></span><button class="btn solid" data-go="1">Next: interest and present value &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 2 ============ -->
+<section class="stage" id="st1" aria-labelledby="h1">
+  <h2 id="h1">Interest and present value</h2>
+  <p class="lede">Once a dollar moved through time changes size, the slope of the budget line
+  stops being one &mdash; and starts being a price.</p>
+
+  <p>Now let her save or borrow at an interest rate <span class="math">r</span>. A dollar put
+  aside today returns <span class="math">1 + r</span> next month; a dollar borrowed today
+  costs <span class="math">1 + r</span> to repay. Saving today is
+  <span class="math">m<sub>1</sub> &minus; c<sub>1</sub></span>, and next month she consumes
+  her income plus whatever that saving has grown into:</p>
+
+  <div class="card" style="text-align:center">
+    <div class="math" style="font-size:1.04rem">
+      c<sub>2</sub> = m<sub>2</sub> + (1 + r)(m<sub>1</sub> &minus; c<sub>1</sub>)</div>
+  </div>
+
+  <p>If she borrows instead, <span class="math">m<sub>1</sub> &minus; c<sub>1</sub></span> is
+  negative and the same expression subtracts the repayment. One equation covers both. Tidy it
+  up and the budget constraint can be written two ways, each worth recognising:</p>
+
+  <div class="card" style="text-align:center">
+    <div class="math" style="font-size:1.02rem;line-height:2">
+      (1 + r)c<sub>1</sub> + c<sub>2</sub> = (1 + r)m<sub>1</sub> + m<sub>2</sub>
+      &nbsp;&nbsp;<span style="font-family:var(--sans);font-size:.85rem;color:var(--muted)">future value</span>
+      <div style="margin:.35rem 0;color:var(--muted);font-size:.88rem;font-family:var(--sans)">divide through by 1 + r</div>
+      c<sub>1</sub> + c<sub>2</sub>/(1 + r) = m<sub>1</sub> + m<sub>2</sub>/(1 + r)
+      &nbsp;&nbsp;<span style="font-family:var(--sans);font-size:.85rem;color:var(--muted)">present value</span>
+    </div>
+  </div>
+
+  <p>The first values everything in next month's dollars, the second in today's. They are the
+  same constraint. The right-hand side of the present-value form is her <strong>lifetime
+  wealth</strong> &mdash; what her whole income stream is worth today &mdash; and it is also
+  the <span class="math">c<sub>1</sub></span> intercept, since spending the lot immediately
+  is exactly what it buys.</p>
+
+  <div class="key">
+    <strong>The slope is a price</strong>
+    <p>Rearranged, <span class="math">c<sub>2</sub> = (1+r)m<sub>1</sub> + m<sub>2</sub>
+    &minus; (1+r)c<sub>1</sub></span>, so the slope is
+    <span class="math">&minus;(1 + r)</span>. That is the price of consuming today measured
+    in future consumption: a dollar spent now is <span class="math">1 + r</span> dollars not
+    available next month. The interest rate <em>is</em> the relative price of the present.</p>
+  </div>
+
+  <div class="card">
+    <h3>Watch the line pivot</h3>
+    <p class="cap">Income is 100 in each period. Change the rate and watch what moves &mdash;
+    and, more importantly, what does not.</p>
+    <div class="figwrap"><canvas id="c2" height="380"></canvas></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--accent)"></i> budget line at this rate</span>
+      <span><i class="sw" style="background:var(--muted);opacity:.55"></i> at r = 0</span>
+      <span><i class="sw" style="background:var(--gy)"></i> endowment</span>
+    </div>
+    <div class="ctrls">
+      <div class="ctrl cx"><label for="s2r">interest rate r</label>
+        <input type="range" id="s2r" min="0" max="100" step="5" value="25">
+        <span class="val" id="v2r">25%</span></div>
+    </div>
+    <div class="readout">
+      <div class="rbox by"><span class="k">Lifetime wealth</span><span class="v" id="r2w">&mdash;</span>
+        <div class="f">m<sub>1</sub> + m<sub>2</sub>/(1+r), the c<sub>1</sub> intercept</div></div>
+      <div class="rbox bx"><span class="k">Future value</span><span class="v" id="r2fv">&mdash;</span>
+        <div class="f">(1+r)m<sub>1</sub> + m<sub>2</sub>, the c<sub>2</sub> intercept</div></div>
+      <div class="rbox ba"><span class="k">Slope</span><span class="v" id="r2sl">&mdash;</span>
+        <div class="f">&minus;(1 + r)</div></div>
+    </div>
+    <div class="verdictbar" id="r2verdict">&nbsp;</div>
+  </div>
+
+  <p>The endowment never leaves the line. That is not a coincidence or a feature of these
+  numbers: consuming exactly your income requires no borrowing and no lending, so it is
+  affordable at any interest rate whatsoever. Every budget line she could face
+  <strong>pivots about that one point</strong>, and stage 4 is about what follows from
+  that.</p>
+
+  <div class="predict" data-q="q1">
+    <div class="q">Predict before you slide.</div>
+    <p class="hint">The rate rises from 0 to 50%. What happens to lifetime wealth &mdash;
+    the most she could consume today?</p>
+    <div class="opts">
+      <button class="opt" data-a="0">It rises, because saving now pays more</button>
+      <button class="opt" data-a="1">It falls, because future income is worth less today</button>
+      <button class="opt" data-a="2">It is unchanged at 200</button>
+    </div>
+    <div class="fb" id="fb-q1"></div>
+  </div>
+
+  <h3 class="sechead">Practice</h3>
+  <p style="margin-top:.2rem">Three problems on the intertemporal budget constraint.</p>
+  <div id="probs1"></div>
+  <p class="miniscore" id="score1"></p>
+
+  <div class="pager">
+    <button class="btn" data-go="0">&larr; Back</button>
+    <button class="btn solid" data-go="2">Next: choosing &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 3 ============ -->
+<section class="stage" id="st2" aria-labelledby="h2b">
+  <h2 id="h2b">Choosing when to consume</h2>
+  <p class="lede">Same tangency condition as always. Only the names on the axes have
+  changed.</p>
+
+  <p>Preferences over <span class="math">(c<sub>1</sub>, c<sub>2</sub>)</span> work exactly
+  as preferences over two goods did. Convexity now says something specific and plausible: a
+  smooth consumption path is preferred to feast followed by famine. Someone indifferent
+  between consuming everything now and consuming everything later would, if her preferences
+  are convex, rather have a mixture of the two than either extreme.</p>
+
+  <p>So the optimum is the familiar tangency, and with the slope of the budget line now
+  <span class="math">&minus;(1 + r)</span> the condition reads:</p>
+
+  <div class="card" style="text-align:center">
+    <div class="math" style="font-size:1.06rem">
+      MRS = MU<sub>1</sub>/MU<sub>2</sub> = 1 + r</div>
+  </div>
+
+  <p>In words: at her best plan, the rate at which she is willing to give up future
+  consumption for present consumption equals the rate at which the market lets her. If she
+  would trade more than <span class="math">1 + r</span> of next month for a dollar now, she
+  should borrow; if less, she should save.</p>
+
+  <div class="card">
+    <h3>Three income paths, one interest rate</h3>
+    <div class="relrow">
+      <button class="btn solid" data-sc="flat">Flat income</button>
+      <button class="btn" data-sc="rise">Income rising</button>
+      <button class="btn" data-sc="fall">Income falling</button>
+    </div>
+    <p class="cap">Preferences are
+    <span class="math">U = &radic;(c<sub>1</sub>c<sub>2</sub>)</span>, so MRS =
+    c<sub>2</sub>/c<sub>1</sub>. Lifetime income is 200 in all three paths &mdash; only its
+    timing differs.</p>
+    <div class="figwrap"><canvas id="c3" height="380"></canvas></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--accent)"></i> budget line</span>
+      <span><i class="sw" style="background:var(--gy)"></i> indifference curve at the optimum</span>
+      <span><i class="sw" style="background:var(--gx)"></i> endowment</span>
+    </div>
+    <div class="ctrls">
+      <div class="ctrl cx"><label for="s3r">interest rate r</label>
+        <input type="range" id="s3r" min="0" max="100" step="5" value="25">
+        <span class="val" id="v3r">25%</span></div>
+    </div>
+    <div class="readout">
+      <div class="rbox by"><span class="k">Optimal plan</span><span class="v" id="r3opt">&mdash;</span>
+        <div class="f">c<sub>1</sub>*, c<sub>2</sub>*</div></div>
+      <div class="rbox bx"><span class="k">Saving today</span><span class="v" id="r3s">&mdash;</span>
+        <div class="f">m<sub>1</sub> &minus; c<sub>1</sub>*</div></div>
+      <div class="rbox ba"><span class="k">MRS = 1 + r</span><span class="v" id="r3mrs">&mdash;</span>
+        <div class="f">c<sub>2</sub>*/c<sub>1</sub>*</div></div>
+    </div>
+    <div class="verdictbar" id="r3verdict">&nbsp;</div>
+  </div>
+
+  <h3 class="sechead">All three methods still work</h3>
+  <p>With <span class="math">U = &radic;(c<sub>1</sub>c<sub>2</sub>)</span>,
+  <span class="math">m<sub>1</sub> = m<sub>2</sub> = 100</span> and
+  <span class="math">r = 25%</span>, every route from the previous lecture arrives in the
+  same place. Lifetime wealth is
+  <span class="math">100 + 100/1.25 = 180</span>.</p>
+
+  <div class="key">
+    <strong>Tangency</strong>
+    <p><span class="math">c<sub>2</sub>/c<sub>1</sub> = 1.25</span>, so
+    <span class="math">c<sub>2</sub> = 1.25c<sub>1</sub></span>. Into the present-value
+    budget: <span class="math">c<sub>1</sub> + 1.25c<sub>1</sub>/1.25 = 2c<sub>1</sub> =
+    180</span>, giving <span class="math">c<sub>1</sub>* = 90</span> and
+    <span class="math">c<sub>2</sub>* = 112.5</span>.</p>
+  </div>
+  <div class="key">
+    <strong>Substitution</strong>
+    <p>From the constraint <span class="math">c<sub>2</sub> = 1.25(180 &minus;
+    c<sub>1</sub>)</span>, so maximise <span class="math">V = 1.25c<sub>1</sub>(180 &minus;
+    c<sub>1</sub>)</span>. Its derivative is zero at
+    <span class="math">c<sub>1</sub> = 90</span>.</p>
+  </div>
+  <div class="key">
+    <strong>Lagrange</strong>
+    <p>Dividing the first two conditions gives
+    <span class="math">c<sub>2</sub>/c<sub>1</sub> = 1 + r</span> again, and
+    <span class="math">&lambda;</span> comes out as the marginal utility of lifetime wealth
+    &mdash; what one more dollar of present-value income would be worth to her.</p>
+  </div>
+
+  <p>She earns 100 today and consumes 90, so she saves 10 and consumes 112.5 next month. The
+  extra 12.5 is the 10 she saved plus 2.5 of interest.</p>
+
+  <div class="predict" data-q="q2">
+    <div class="q">Reason it through.</div>
+    <p class="hint">With flat income and <span class="math">r = 0</span>, where does she
+    end up?</p>
+    <div class="opts">
+      <button class="opt" data-a="0">Saving, because saving is always prudent</button>
+      <button class="opt" data-a="1">Exactly at her endowment, consuming 100 in each period</button>
+      <button class="opt" data-a="2">Borrowing against next month</button>
+    </div>
+    <div class="fb" id="fb-q2"></div>
+  </div>
+
+  <h3 class="sechead">Practice</h3>
+  <p style="margin-top:.2rem">Three problems on the optimal plan.</p>
+  <div id="probs2"></div>
+  <p class="miniscore" id="score2"></p>
+
+  <div class="pager">
+    <button class="btn" data-go="1">&larr; Back</button>
+    <button class="btn solid" data-go="3">Next: when the rate moves &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 4 ============ -->
+<section class="stage" id="st3" aria-labelledby="h3">
+  <h2 id="h3">When the rate moves</h2>
+  <p class="lede">The budget line pivots about the endowment, and that single geometric fact
+  settles a question that sounds as though it needs an argument.</p>
+
+  <p>Raise the interest rate. Future consumption gets cheaper in terms of present
+  consumption, so the line gets steeper. But it cannot shift bodily, because the endowment
+  stays affordable whatever the rate. The line therefore turns about that point, and the
+  budget set gains territory on one side while losing it on the other.</p>
+
+  <div class="card">
+    <h3>Pivoting about the endowment</h3>
+    <p class="cap">The faint line is the starting rate of 25%. Move the rate and watch the
+    new line turn about the endowment: the shaded wedge is what she gains, and the region
+    she loses lies on the other side of it.</p>
+    <div class="figwrap"><canvas id="c4" height="380"></canvas></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--muted);opacity:.55"></i> at r = 25%</span>
+      <span><i class="sw" style="background:var(--accent)"></i> at the new rate</span>
+      <span><i class="sw" style="background:var(--gx)"></i> endowment</span>
+    </div>
+    <div class="ctrls">
+      <div class="ctrl cx"><label for="s4r">interest rate r</label>
+        <input type="range" id="s4r" min="0" max="100" step="5" value="60">
+        <span class="val" id="v4r">60%</span></div>
+    </div>
+    <div class="readout">
+      <div class="rbox by"><span class="k">Plan at 25%</span><span class="v" id="r4a">&mdash;</span></div>
+      <div class="rbox bx"><span class="k">Plan at the new rate</span><span class="v" id="r4b">&mdash;</span></div>
+    </div>
+    <div class="verdictbar" id="r4note">&nbsp;</div>
+  </div>
+
+  <h3 class="sechead">Can a saver be turned into a borrower?</h3>
+  <p>No &mdash; not by a rise in the rate, and the picture is the whole proof. A saver was
+  already choosing a bundle to the left of her endowment. When the rate rises, every bundle
+  on that side is still available and some are better, while bundles on the borrowing side
+  all got worse. She was doing better than borrowing before; she is doing better still now.
+  <strong>A lender facing a rate rise remains a lender.</strong></p>
+
+  <p>The reverse is not symmetric, and that asymmetry is the interesting part.
+  <strong>A borrower facing a rate rise may well become a lender.</strong> Borrowing has got
+  more expensive, her budget set has shrunk precisely where she was standing, and if the rate
+  climbs far enough she will cross to the other side. Switch to the rising-income path on the
+  previous page and raise the rate past 50% to watch exactly that happen.</p>
+
+  <div class="key">
+    <strong>Why it is not symmetric</strong>
+    <p>A rate rise makes the <em>borrowing</em> region of the budget set smaller and the
+    <em>lending</em> region larger. Shrinking the region you are standing in can push you out
+    of it; enlarging it cannot. Run the same argument with a rate cut and the conclusion
+    flips: a borrower stays a borrower, while a lender may be tipped into borrowing.</p>
+  </div>
+
+  <div class="predict" data-q="q3">
+    <div class="q">One to reason through.</div>
+    <p class="hint">A student borrows against next year's higher salary. The interest rate
+    then falls sharply. What can be said with certainty?</p>
+    <div class="opts">
+      <button class="opt" data-a="0">She may switch to saving</button>
+      <button class="opt" data-a="1">She still borrows, and is better off</button>
+      <button class="opt" data-a="2">She borrows exactly the same amount</button>
+    </div>
+    <div class="fb" id="fb-q3"></div>
+  </div>
+
+  <h3 class="sechead">Practice</h3>
+  <p style="margin-top:.2rem">Three problems on changes in the interest rate.</p>
+  <div id="probs3"></div>
+  <p class="miniscore" id="score3"></p>
+
+  <div class="pager">
+    <button class="btn" data-go="2">&larr; Back</button>
+    <button class="btn solid" data-go="4">Next: practice &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 5 ============ -->
+<section class="stage" id="st4" aria-labelledby="h4">
+  <h2 id="h4">Practice</h2>
+  <p class="lede">Twelve questions across the whole module: the constraint, present value,
+  the optimal plan, and what a change in the rate does.</p>
+
+  <div class="key">
+    <strong>What you have actually learned</strong>
+    <p>Not a theory of saving. A demonstration that the consumer problem from Lectures 4 and
+    5 did not depend on the two axes being goods. Relabel them as now and later and you get
+    saving; as leisure and income, with the wage as the price, and you get labour supply; as
+    consumption in two states of the world, with probabilities and returns setting the
+    prices, and you get portfolio choice. Budget line, tangency, three solution methods
+    &mdash; all unchanged.</p>
+  </div>
+
+  <div class="vid" data-pid=""
+       data-kind="Practice walkthrough" data-len="~10 min"
+       data-title="An intertemporal choice problem, worked"
+       data-note="A full problem talked through end to end, of the kind below."></div>
+
+  <div class="score" id="scorebar">
+    <span class="big" id="scoretxt">0 of 12 answered</span>
+    <span style="color:var(--muted);font-size:.88rem" id="scorenote">Nothing is recorded or sent anywhere.</span>
+  </div>
+  <div id="probs"></div>
+  <div class="btnrow"><button class="btn" id="resetp">Reset all answers</button></div>
+  <div class="pager">
+    <button class="btn" data-go="3">&larr; Back</button><span></span></div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><strong>Choosing across time</strong> &mdash; a teaching tool
+    for Econ 2555, Intermediate Microeconomics.</p>
+    <p>Martin Abel, Bowdoin College &middot; <a href="../">Micro Theory</a> &middot;
+    Licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>
+    &mdash; adapt it for your own course, with attribution.</p>
+    <p>The exercises run entirely in your browser: nothing you type is stored,
+    recorded or sent anywhere. The videos are hosted on Bowdoin&rsquo;s Panopto, and
+    nothing is requested from it unless you press play.</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+/* ===================== helpers ===================== */
+function el(id){ return document.getElementById(id); }
+function css(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function fmt(v,d){ d=(d===undefined)?2:d; return isFinite(v)?v.toFixed(d):"\u2014"; }
+function fmt1(v){ return (Math.round(v*10)/10).toFixed(1); }
+function nice(v){ var r=Math.round(v*100)/100; return (r===Math.round(r))?String(Math.round(r)):String(r); }
+function minus(s){ return String(s).replace("-","\u2212"); }
+function niceStep(span,target){
+  var raw=span/(target||5), mag=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)), n=raw/mag;
+  return ((n<1.5)?1:(n<3)?2:(n<7)?5:10)*mag;
+}
+function tickLabel(v,step){
+  if(Math.abs(v)<1e-9) return "0";
+  var dec=Math.max(0,-Math.floor(Math.log(step)/Math.LN10));
+  return minus(v.toFixed(dec>3?3:dec));
+}
+
+/* ===================== 2-D plot ===================== */
+function Plot(cv,opt){ this.cv=cv; this.o=opt; this.ctx=cv.getContext("2d"); this.resize(); }
+Plot.prototype.resize=function(){
+  var r=this.cv.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+  var h=this.o.h||320, w=r.width||600;
+  this.cv.width=Math.round(w*dpr); this.cv.height=Math.round(h*dpr);
+  this.cv.style.height=h+"px";
+  this.ctx.setTransform(dpr,0,0,dpr,0,0);
+  this.w=w; this.h=h; this.pad=this.o.pad||{l:54,r:18,t:28,b:38};
+};
+Plot.prototype.px=function(x){ var p=this.pad,o=this.o;
+  return p.l+(x-o.xmin)/(o.xmax-o.xmin)*(this.w-p.l-p.r); };
+Plot.prototype.py=function(y){ var p=this.pad,o=this.o;
+  return this.h-p.b-(y-o.ymin)/(o.ymax-o.ymin)*(this.h-p.t-p.b); };
+Plot.prototype.ix=function(sx){ var p=this.pad,o=this.o;
+  return o.xmin+(sx-p.l)/(this.w-p.l-p.r)*(o.xmax-o.xmin); };
+Plot.prototype.clear=function(){
+  var c=this.ctx; c.clearRect(0,0,this.w,this.h);
+  c.fillStyle=css("--surface"); c.fillRect(0,0,this.w,this.h);
+};
+Plot.prototype.clipIn=function(){
+  var c=this.ctx,p=this.pad;
+  c.beginPath(); c.rect(p.l-1,p.t-1,this.w-p.l-p.r+2,this.h-p.t-p.b+2); c.clip();
+};
+Plot.prototype.frame=function(){
+  var c=this.ctx,o=this.o,v;
+  var xs=o.xstep||niceStep(o.xmax-o.xmin,6), ys=o.ystep||niceStep(o.ymax-o.ymin,5);
+  c.strokeStyle=css("--grid"); c.lineWidth=1;
+  for(v=Math.ceil(o.xmin/xs)*xs; v<=o.xmax+1e-9; v+=xs){
+    c.beginPath(); c.moveTo(this.px(v),this.py(o.ymin)); c.lineTo(this.px(v),this.py(o.ymax)); c.stroke();
+  }
+  for(v=Math.ceil(o.ymin/ys)*ys; v<=o.ymax+1e-9; v+=ys){
+    c.beginPath(); c.moveTo(this.px(o.xmin),this.py(v)); c.lineTo(this.px(o.xmax),this.py(v)); c.stroke();
+  }
+  c.strokeStyle=css("--muted"); c.lineWidth=1.3; c.beginPath();
+  c.moveTo(this.px(o.xmin),this.py(o.ymin)); c.lineTo(this.px(o.xmax),this.py(o.ymin));
+  c.moveTo(this.px(o.xmin),this.py(o.ymin)); c.lineTo(this.px(o.xmin),this.py(o.ymax));
+  c.stroke();
+  c.fillStyle=css("--muted"); c.font="11px "+css("--sans");
+  c.textAlign="center"; c.textBaseline="top";
+  for(v=Math.ceil(o.xmin/xs)*xs; v<=o.xmax+1e-9; v+=xs) c.fillText(tickLabel(v,xs),this.px(v),this.py(o.ymin)+6);
+  c.textAlign="right"; c.textBaseline="middle";
+  for(v=Math.ceil(o.ymin/ys)*ys; v<=o.ymax+1e-9; v+=ys) c.fillText(tickLabel(v,ys),this.px(o.xmin)-7,this.py(v));
+  c.font="600 12px "+css("--sans");
+  c.fillStyle=o.xcolor||css("--muted"); c.textAlign="right"; c.textBaseline="bottom";
+  c.fillText(o.xlabel||"",this.px(o.xmax),this.py(o.ymin)+this.pad.b-2);
+  c.save(); c.translate(10,Math.max(2,this.py(o.ymax)-18));
+  c.fillStyle=o.ycolor||css("--muted"); c.textAlign="left"; c.textBaseline="top";
+  c.fillText(o.ylabel||"",0,0); c.restore();
+};
+Plot.prototype.curve=function(f,color,width,dash){
+  var c=this.ctx,o=this.o,n=300,i,x,y,started=false;
+  c.save(); c.beginPath(); c.strokeStyle=color; c.lineWidth=width||2.4;
+  c.lineJoin="round"; c.lineCap="round";
+  if(dash) c.setLineDash(dash);
+  for(i=0;i<=n;i++){
+    x=o.xmin+(o.xmax-o.xmin)*i/n; y=f(x);
+    if(!isFinite(y)||y>o.ymax+(o.ymax-o.ymin)||y<o.ymin-(o.ymax-o.ymin)){ started=false; continue; }
+    if(!started){ c.moveTo(this.px(x),this.py(y)); started=true; } else c.lineTo(this.px(x),this.py(y));
+  }
+  c.stroke(); c.restore();
+};
+Plot.prototype.seg=function(x1,y1,x2,y2,color,width,dash){
+  var c=this.ctx; c.save(); c.beginPath();
+  c.strokeStyle=color; c.lineWidth=width||1.6;
+  if(dash) c.setLineDash(dash);
+  c.moveTo(this.px(x1),this.py(y1)); c.lineTo(this.px(x2),this.py(y2));
+  c.stroke(); c.restore();
+};
+Plot.prototype.dot=function(x,y,color,r){
+  var c=this.ctx; c.beginPath(); c.fillStyle=color;
+  c.arc(this.px(x),this.py(y),r||6,0,6.2832); c.fill();
+  c.lineWidth=2.2; c.strokeStyle=css("--surface"); c.stroke();
+};
+Plot.prototype.tag=function(x,y,text,color,dx,dy){
+  var c=this.ctx; c.font="600 11.5px "+css("--sans");
+  c.fillStyle=color; c.textAlign="left"; c.textBaseline="middle";
+  var off=(dx===undefined)?9:dx, w=c.measureText(text).width, sx=this.px(x)+off;
+  if(sx+w>this.w-4) sx=this.px(x)-off-w;
+  if(sx<2) sx=2;
+  c.fillText(text,sx,this.py(y)+((dy===undefined)?-13:dy));
+};
+Plot.prototype.corner=function(lines){
+  var c=this.ctx,i; c.font="600 11.5px "+css("--sans");
+  c.textAlign="right"; c.textBaseline="top";
+  for(i=0;i<lines.length;i++){
+    c.fillStyle=lines[i][1]||css("--muted");
+    c.fillText(lines[i][0],this.w-this.pad.r,this.pad.t+i*16);
+  }
+};
+/* fit the axes to a budget line (plus anything else passed in) */
+/* One fixed frame for every budget-line panel on the page. The slider ranges below
+   are chosen so no intercept ever leaves it, so the gridlines and the tick labels
+   stay put and only the line moves. Axes that rescale as you drag hide the very
+   comparison the panel exists to show. */
+Plot.prototype.fixedFrame=function(xmax,ymax,step){
+  var o=this.o;
+  o.xmin=0; o.ymin=0; o.xmax=xmax; o.ymax=ymax;
+  o.xstep=step||10; o.ystep=step||10;
+};
+
+/* ===================== the intertemporal problem =====================
+   One good, price 1 in both periods, U = sqrt(c1 c2) so the MRS is c2/c1.
+   Lifetime wealth W = m1 + m2/(1+r); with equal Cobb-Douglas weights the
+   optimum is c1* = W/2 and c2* = (1+r)W/2, which satisfies MRS = 1+r. */
+var SCEN={
+  flat:{m1:100,m2:100,label:"Flat income",note:"100 now, 100 next month"},
+  rise:{m1:80, m2:120,label:"Income rising",note:"80 now, 120 next month"},
+  fall:{m1:140,m2:60, label:"Income falling",note:"140 now, 60 next month"}
+};
+var scen="flat";
+function wealth(m1,m2,r){ return m1+m2/(1+r); }
+function plan(m1,m2,r){ var W=wealth(m1,m2,r); return {c1:W/2,c2:(1+r)*W/2,W:W}; }
+function isoAt(x,u){ return (u*u)/x; }
+function pct(r){ return Math.round(r*100)+"%"; }
+function stance(c1,m1){
+  var d=c1-m1;
+  if(Math.abs(d)<0.05) return {word:"neither",amt:0};
+  return d>0 ? {word:"borrows",amt:d} : {word:"saves",amt:-d};
+}
+
+/* ===================== stage 1: zero interest ===================== */
+var pA, s1c=el("s1c");
+var M1=100, M2=100;
+function drawZero(){
+  var c1=+s1c.value, c2=200-c1, s=M1-c1;
+  el("v1c").textContent=nice(c1);
+  el("r1c2").textContent=nice(c2);
+  el("r1s").textContent=(s>=0?"+":"\u2212")+nice(Math.abs(s));
+
+  var o=pA.o;
+  pA.fixedFrame(210,210,50);
+  o.xlabel="c\u2081 (today)"; o.ylabel="c\u2082 (next month)";
+  o.xcolor=css("--gx"); o.ycolor=css("--gy");
+  pA.clear(); pA.frame();
+  var c=pA.ctx; c.save(); pA.clipIn();
+  pA.seg(0,200,200,0,css("--accent"),2.6);
+  c.restore();
+  pA.dot(M1,M2,css("--gy"),6);
+  pA.tag(M1,M2,"endowment",css("--gy"),11,-14);
+  pA.dot(c1,c2,css("--gx"));
+  pA.corner([["r = 0, slope \u22121",css("--muted")]]);
+
+  var v=el("r1verdict"), st=stance(c1,M1);
+  if(st.word==="neither"){
+    v.innerHTML="<strong>She is at her endowment.</strong> She consumes exactly what she "+
+      "earns in each period and neither saves nor borrows.";
+  } else if(st.word==="saves"){
+    v.innerHTML="<strong>She saves "+nice(st.amt)+" today.</strong> Spending "+nice(c1)+
+      " of her 100 leaves "+nice(st.amt)+" to carry forward, so next month she has her 100 "+
+      "plus that, which is "+nice(c2)+".";
+  } else {
+    v.innerHTML="<strong>She borrows "+nice(st.amt)+" today.</strong> Spending "+nice(c1)+
+      " against an income of 100 means repaying "+nice(st.amt)+" next month, leaving "+
+      nice(c2)+" to consume then.";
+  }
+}
+s1c.addEventListener("input",drawZero);
+
+/* ===================== stage 2: the constraint with interest ===================== */
+var pB, s2r=el("s2r");
+function drawBudget(){
+  var r=(+s2r.value)/100;
+  el("v2r").textContent=pct(r);
+  var W=wealth(M1,M2,r), FV=(1+r)*M1+M2;
+  el("r2w").textContent=fmt(W,1);
+  el("r2fv").textContent=fmt(FV,1);
+  el("r2sl").textContent=minus(fmt(-(1+r),2));
+
+  var o=pB.o;
+  pB.fixedFrame(210,350,50);
+  o.xlabel="c\u2081 (today)"; o.ylabel="c\u2082 (next month)";
+  o.xcolor=css("--gx"); o.ycolor=css("--gy");
+  pB.clear(); pB.frame();
+  var c=pB.ctx; c.save(); pB.clipIn();
+  pB.seg(0,200,200,0,css("--muted"),1.8,[5,4]);
+  pB.seg(0,FV,W,0,css("--accent"),2.8);
+  c.restore();
+  pB.dot(M1,M2,css("--gy"),6);
+  pB.tag(M1,M2,"endowment",css("--gy"),12,-13);
+  pB.corner([["slope "+minus(fmt(-(1+r),2)),css("--accent")]]);
+
+  el("r2verdict").innerHTML="At r = "+pct(r)+", her whole income stream is worth <strong>"+
+    fmt(W,1)+"</strong> in today's dollars and <strong>"+fmt(FV,1)+"</strong> in next "+
+    "month's. The line turns about the endowment, which stays affordable at every rate.";
+}
+s2r.addEventListener("input",drawBudget);
+
+/* ===================== stage 3: the optimal plan ===================== */
+var pC, s3r=el("s3r");
+function drawChoice(){
+  var r=(+s3r.value)/100, S=SCEN[scen];
+  el("v3r").textContent=pct(r);
+  var P=plan(S.m1,S.m2,r), u=Math.sqrt(P.c1*P.c2), FV=(1+r)*S.m1+S.m2;
+  el("r3opt").textContent="("+fmt(P.c1,1)+", "+fmt(P.c2,1)+")";
+  var st=stance(P.c1,S.m1);
+  el("r3s").textContent=(st.word==="neither")?"0":((st.word==="saves"?"+":"\u2212")+fmt(st.amt,1));
+  el("r3mrs").textContent=fmt(P.c2/P.c1,2);
+
+  var o=pC.o;
+  pC.fixedFrame(210,350,50);
+  o.xlabel="c\u2081 (today)"; o.ylabel="c\u2082 (next month)";
+  o.xcolor=css("--gx"); o.ycolor=css("--gy");
+  pC.clear(); pC.frame();
+  var c=pC.ctx; c.save(); pC.clipIn();
+  [0.6,0.8,1.2,1.4].forEach(function(k){
+    pC.curve(function(xx){ return isoAt(xx,u*k); },css("--line"),1.4);
+  });
+  pC.seg(0,FV,P.W,0,css("--accent"),2.6);
+  pC.curve(function(xx){ return isoAt(xx,u); },css("--gy"),2.8);
+  c.restore();
+  pC.dot(S.m1,S.m2,css("--gx"),6);
+  pC.tag(S.m1,S.m2,"endowment",css("--gx"),13,28);   /* clear of the budget line */
+  pC.dot(P.c1,P.c2,css("--gy"));
+  pC.tag(P.c1,P.c2,"("+fmt(P.c1,0)+", "+fmt(P.c2,0)+")",css("--gy"),11,-14);
+  pC.corner([[S.label,css("--muted")],[S.note,css("--muted")]]);
+
+  var v=el("r3verdict");
+  if(st.word==="neither"){
+    v.innerHTML="<strong>She lands exactly on her endowment.</strong> At this rate the "+
+      "terms the market offers match her own, so there is no borrowing or saving worth "+
+      "doing: c\u2081* = m\u2081 = "+nice(S.m1)+".";
+  } else if(st.word==="saves"){
+    v.innerHTML="<strong>She is a saver: "+fmt(st.amt,1)+" put aside today.</strong> "+
+      "She consumes "+fmt(P.c1,1)+" of an income of "+nice(S.m1)+
+      ", and next month has "+fmt(P.c2,1)+" \u2014 her "+nice(S.m2)+
+      " plus the saving and its interest.";
+  } else {
+    v.innerHTML="<strong>She is a borrower: "+fmt(st.amt,1)+" taken today.</strong> "+
+      "She consumes "+fmt(P.c1,1)+" against an income of "+nice(S.m1)+
+      ", and repays out of next month's "+nice(S.m2)+", leaving "+fmt(P.c2,1)+".";
+  }
+}
+s3r.addEventListener("input",drawChoice);
+Array.prototype.forEach.call(document.querySelectorAll("[data-sc]"),function(btn){
+  btn.addEventListener("click",function(){
+    scen=btn.getAttribute("data-sc");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-sc]"),function(o){
+      o.classList.toggle("solid",o===btn); });
+    drawChoice();
+  });
+});
+
+/* ===================== stage 4: moving the rate ===================== */
+var pD, s4r=el("s4r"), RBASE=0.25;
+function drawPivot(){
+  var r=(+s4r.value)/100, S=SCEN[scen];
+  el("v4r").textContent=pct(r);
+  var P0=plan(S.m1,S.m2,RBASE), P1=plan(S.m1,S.m2,r);
+  var FV0=(1+RBASE)*S.m1+S.m2, FV1=(1+r)*S.m1+S.m2;
+  el("r4a").textContent="("+fmt(P0.c1,1)+", "+fmt(P0.c2,1)+")";
+  el("r4b").textContent="("+fmt(P1.c1,1)+", "+fmt(P1.c2,1)+")";
+
+  var o=pD.o;
+  pD.fixedFrame(210,350,50);
+  o.xlabel="c\u2081 (today)"; o.ylabel="c\u2082 (next month)";
+  o.xcolor=css("--gx"); o.ycolor=css("--gy");
+  pD.clear(); pD.frame();
+  var c=pD.ctx; c.save(); pD.clipIn();
+  /* the wedge between the two lines on whichever side has gained */
+  c.beginPath();
+  c.moveTo(pD.px(S.m1),pD.py(S.m2));
+  if(r>RBASE){ c.lineTo(pD.px(0),pD.py(FV1)); c.lineTo(pD.px(0),pD.py(FV0)); }
+  else       { c.lineTo(pD.px(P1.W),pD.py(0)); c.lineTo(pD.px(P0.W),pD.py(0)); }
+  c.closePath();
+  c.fillStyle=css("--accent-soft"); c.globalAlpha=.85; c.fill(); c.globalAlpha=1;
+  pD.seg(0,FV0,P0.W,0,css("--muted"),1.8,[5,4]);
+  pD.seg(0,FV1,P1.W,0,css("--accent"),2.8);
+  c.restore();
+  pD.dot(P0.c1,P0.c2,css("--muted"),4.5);
+  pD.dot(S.m1,S.m2,css("--gx"),6);
+  pD.tag(S.m1,S.m2,"endowment",css("--gx"),13,-15);  /* the old plan sits below right */
+  pD.dot(P1.c1,P1.c2,css("--gy"));
+  pD.corner([["r = "+pct(r),css("--accent")],["was 25%",css("--muted")]]);
+
+  var a=stance(P0.c1,S.m1), b=stance(P1.c1,S.m1), v=el("r4note");
+  if(Math.abs(r-RBASE)<1e-9){
+    v.innerHTML="Move the rate. Both lines pass through the endowment, so the new one can "+
+      "only turn about it.";
+  } else if(a.word===b.word && a.word!=="neither"){
+    v.innerHTML="<strong>She "+a.word+" at both rates.</strong> The amount changes \u2014 "+
+      fmt(a.amt,1)+" at 25%, "+fmt(b.amt,1)+" at "+pct(r)+" \u2014 but which side of the "+
+      "endowment she stands on does not.";
+  } else if(a.word!==b.word){
+    v.innerHTML="<strong>She has crossed over: "+a.word+" at 25%, "+
+      (b.word==="neither"?"neither at ":b.word+" at ")+pct(r)+
+      ".</strong> This is the switch the text below describes, and it runs in one direction "+
+      "only.";
+  } else {
+    v.innerHTML="<strong>At 25% she sits on her endowment</strong>, and at "+pct(r)+
+      " she "+b.word+" "+fmt(b.amt,1)+".";
+  }
+}
+s4r.addEventListener("input",drawPivot);
+
+/* ===================== predict-and-reveal content ===================== */
+var QA = {
+  q1:{ right:1,
+    y:"It falls.",
+    n:"It <em>falls</em>.",
+    why:"Lifetime wealth is m\u2081 + m\u2082/(1+r). Only the second term moves, and a bigger "+
+         "r shrinks it: future income is worth less in today's dollars when money left alone "+
+         "would have grown. At r = 0 the 100 arriving next month is worth 100 today, so "+
+         "wealth is 200; at r = 50% it is worth 66.7, so wealth is 166.7. Note which "+
+         "intercept moves \u2014 the c\u2082 intercept rises at the same time.",
+    set:function(){ s2r.value=50; drawBudget(); } },
+  q2:{ right:1,
+    y:"Exactly at her endowment.",
+    n:"She lands <em>exactly at her endowment</em>.",
+    why:"At r = 0 the budget line has slope \u22121, and these preferences want "+
+         "c\u2082/c\u2081 = 1 + r = 1, so she wants equal consumption in the two periods. "+
+         "Her income already arrives that way, so there is nothing to move: c\u2081* = "+
+         "c\u2082* = 100. Saving is not a virtue in this model, only a response to a "+
+         "price \u2014 when the price is zero there is nothing to respond to.",
+    set:function(){ scen="flat"; s3r.value=0;
+      Array.prototype.forEach.call(document.querySelectorAll("[data-sc]"),function(o){
+        o.classList.toggle("solid",o.getAttribute("data-sc")==="flat"); });
+      drawChoice(); } },
+  q3:{ right:1,
+    y:"She still borrows, and is better off.",
+    n:"She <em>still borrows</em>, and is better off.",
+    why:"A rate cut is the mirror image of the case in the text. It enlarges the budget set "+
+         "on the borrowing side, where she already was, so her old plan is still affordable "+
+         "and better ones have appeared. Enlarging the region you are standing in cannot "+
+         "push you out of it. How much more she borrows is a separate question, and that "+
+         "one the theory does not settle." }
+};
+/* drag along a curve on the two draggable canvases */
+function dragX(canvasId, slider, redraw, plotRef){
+  var cv=el(canvasId), down=false;
+  function set(e){
+    var r=cv.getBoundingClientRect(), t=(e.touches&&e.touches[0])||e;
+    var gx=plotRef().ix(t.clientX-r.left);
+    gx=Math.min(+slider.max,Math.max(+slider.min,gx));
+    slider.value=Math.round(gx*4)/4; redraw();
+  }
+  cv.addEventListener("mousedown",function(e){down=true;set(e);});
+  window.addEventListener("mousemove",function(e){ if(down) set(e); });
+  window.addEventListener("mouseup",function(){down=false;});
+  cv.addEventListener("touchstart",function(e){down=true;set(e);e.preventDefault();},{passive:false});
+  cv.addEventListener("touchmove",function(e){ if(down){set(e);e.preventDefault();} },{passive:false});
+  cv.addEventListener("touchend",function(){down=false;});
+}
+
+/* ===================== predict-and-reveal ===================== */
+Array.prototype.forEach.call(document.querySelectorAll(".predict"),function(box){
+  var key=box.getAttribute("data-q"), spec=QA[key], fb=el("fb-"+key);
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(b){
+    b.addEventListener("click",function(){
+      var a=+b.getAttribute("data-a"), ok=(a===spec.right);
+      Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(o){
+        o.disabled=true;
+        if(+o.getAttribute("data-a")===spec.right) o.classList.add("right");
+      });
+      if(!ok) b.classList.add("wrong");
+      fb.innerHTML='<span class="verdict '+(ok?"y":"n")+'">'+(ok?spec.y:spec.n)+
+        '</span><p style="margin:.45rem 0 0">'+spec.why+'</p>'+
+        (spec.set?'<div class="btnrow"><button class="btn" type="button">Show me on the graph</button></div>':'');
+      fb.classList.add("on");
+      if(spec.set) fb.querySelector("button").addEventListener("click",function(){
+        spec.set(); this.textContent="Done, look at the figure above"; this.disabled=true;
+      });
+    });
+  });
+});
+
+/* ===================== practice engine ===================== */
+function Quiz(hostId,probs,opts){ this.host=el(hostId); this.probs=probs; this.o=opts||{}; this.answered={}; this.build(); }
+Quiz.prototype.build=function(){
+  var self=this; this.host.innerHTML="";
+  this.probs.forEach(function(P,idx){
+    var d=document.createElement("div"); d.className="prob";
+    d.innerHTML='<div class="tag">'+P.tag+'</div><div class="qt">'+P.q+'</div>'+
+                '<div class="given">'+P.given+'</div><div class="opts"></div><div class="fb"></div>';
+    var row=d.querySelector(".opts");
+    P.opts.forEach(function(o,k){
+      var b=document.createElement("button");
+      b.className="opt"; b.type="button"; b.innerHTML=o;
+      b.addEventListener("click",function(){
+        if(self.answered[idx]!==undefined) return;
+        self.answered[idx]=(k===P.right);
+        Array.prototype.forEach.call(row.children,function(c,ci){
+          c.disabled=true; if(ci===P.right) c.classList.add("right");
+        });
+        if(k!==P.right) b.classList.add("wrong");
+        var fb=d.querySelector(".fb");
+        fb.innerHTML='<span class="verdict '+(k===P.right?"y":"n")+'">'+
+          (k===P.right?"Correct.":"Not this one.")+'</span> '+P.why;
+        fb.classList.add("on");
+        self.score();
+      });
+      row.appendChild(b);
+    });
+    self.host.appendChild(d);
+  });
+  this.score();
+};
+Quiz.prototype.score=function(){
+  var keys=Object.keys(this.answered), n=keys.length, right=0, self=this, total=this.probs.length;
+  keys.forEach(function(k){ if(self.answered[k]) right++; });
+  if(this.o.mini){
+    el(this.o.mini).textContent = n===0 ? "" : right+" of "+n+" correct"+(n<total?", "+(total-n)+" to go.":".");
+    return;
+  }
+  var t=el("scoretxt"), note=el("scorenote");
+  if(n===0){ t.textContent="0 of "+total+" answered";
+             note.textContent="Nothing is recorded or sent anywhere."; return; }
+  t.textContent=right+" of "+n+" correct";
+  note.textContent=(n<total)?(total-n)+" left to go."
+    :(right===total?"All twelve. Go and do the problem set."
+      :"Re-read the explanations on the ones you missed, then try the problem set.");
+};
+
+var P_BUDGET=[
+ { tag:"The constraint", given:"Two periods, m\u2081 = 60, m\u2082 = 110, r = 10%.",
+   q:"What is her lifetime wealth in today's dollars?",
+   opts:["170","160","166","176"], right:1,
+   why:"Present value is m\u2081 + m\u2082/(1+r) = 60 + 110/1.1 = 60 + 100 = 160. Adding the "+
+        "two incomes without discounting gives 170, which is the common slip: a dollar "+
+        "arriving next period is not worth a dollar now." },
+ { tag:"Slope", given:"The intertemporal budget line in (c\u2081, c\u2082) space.",
+   q:"What is its slope?",
+   opts:["\u22121","\u2212r","\u2212(1 + r)","\u22121/(1 + r)"], right:2,
+   why:"Each dollar consumed today costs 1 + r of consumption next period, because that is "+
+        "what it would have grown into. So the line falls at the rate 1 + r, and the "+
+        "interest rate is the relative price of present consumption." },
+ { tag:"The endowment", given:"The consumer's income arrives as (m\u2081, m\u2082).",
+   q:"Why does that bundle lie on the budget line at every interest rate?",
+   opts:["Because preferences are convex","Because consuming your income requires no borrowing or lending",
+         "Because prices are equal in both periods","It does not; it moves with r"], right:1,
+   why:"Consuming exactly what arrives means never using the credit market, so the interest "+
+        "rate is irrelevant to whether that plan is affordable. It is always available, which "+
+        "is exactly why every budget line pivots about it rather than shifting." }
+];
+
+var P_PLAN=[
+ { tag:"Tangency", given:"An interior optimum in the two-period problem.",
+   q:"What does the tangency condition say?",
+   opts:["MRS = r","MRS = 1 + r","MRS = 1/(1+r)","MRS = m\u2082/m\u2081"], right:1,
+   why:"The budget line has slope \u2212(1 + r), so the indifference curve must have that "+
+        "slope too. In words: the rate at which she is willing to give up future consumption "+
+        "for present consumption equals the rate the market charges." },
+ { tag:"Solving", given:"U = \u221a(c\u2081c\u2082), m\u2081 = m\u2082 = 100, r = 25%.",
+   q:"What is c\u2081*?",
+   opts:["100","90","80","112.5"], right:1,
+   why:"MRS = c\u2082/c\u2081 = 1.25, so c\u2082 = 1.25c\u2081. Lifetime wealth is 100 + 80 = "+
+        "180, and the present-value budget gives 2c\u2081 = 180, so c\u2081* = 90 and "+
+        "c\u2082* = 112.5. She saves 10 and consumes 12.5 more next month \u2014 the 10 plus "+
+        "its interest." },
+ { tag:"Reading the answer", given:"Her optimal plan has c\u2081* above m\u2081.",
+   q:"What is she doing?",
+   opts:["Saving","Borrowing","Neither","It depends on c\u2082*"], right:1,
+   why:"Consuming more today than she earns today can only be financed by bringing future "+
+        "income forward, so she is a borrower. Comparing c\u2081* with m\u2081 is the whole "+
+        "test; c\u2082* carries no extra information once the budget holds." }
+];
+
+var P_RATES=[
+ { tag:"Comparative statics", given:"The interest rate rises.",
+   q:"What happens to the budget line?",
+   opts:["It shifts outward, staying parallel","It pivots about the endowment, getting steeper",
+         "It pivots about the c\u2081 intercept","It shifts inward, staying parallel"], right:1,
+   why:"The endowment stays affordable at any rate, so it is the one point the line cannot "+
+        "leave, and the slope \u2212(1+r) steepens. Present consumption has become more "+
+        "expensive relative to future consumption." },
+ { tag:"Who gains", given:"A rate rise, and a consumer who was saving.",
+   q:"What can be said with certainty?",
+   opts:["She remains a saver","She becomes a borrower","She is worse off","Her saving rises"], right:0,
+   why:"Her old plan is still affordable and the set has grown on the lending side, so she is "+
+        "at least as well off and cannot prefer to borrow. Whether she saves more or less is "+
+        "genuinely ambiguous \u2014 substitution pushes toward saving more, while the income "+
+        "gain pushes toward consuming more today." },
+ { tag:"The asymmetry", given:"A rate rise, and a consumer who was borrowing.",
+   q:"What may happen?",
+   opts:["Nothing changes","She may switch to saving","She must switch to saving","She borrows more"], right:1,
+   why:"The budget set shrinks on the borrowing side, which is where she was standing, so she "+
+        "can be pushed out of it \u2014 but not necessarily. A large enough rise will do it; a "+
+        "small one may just reduce how much she borrows. Only the lender's case is "+
+        "guaranteed, which is what makes the result worth stating carefully." }
+];
+
+var P_MIX=[
+ { tag:"Present value", given:"$220 arriving next period, with r = 10%.",
+   q:"What is it worth today?",
+   opts:["$198","$200","$242","$220"], right:1,
+   why:"220/1.1 = 200. Check it the other way: 200 invested at 10% grows to 220, so the two "+
+        "amounts are the same money seen at two dates. Dividing by 1 + r and multiplying by "+
+        "1 + r move value backward and forward in time." },
+ { tag:"Future value", given:"m\u2081 = 50, m\u2082 = 80, r = 20%.",
+   q:"What is the c\u2082 intercept of the budget line?",
+   opts:["130","140","156","110"], right:1,
+   why:"Spending nothing today means saving all 50, which grows to 60, on top of next "+
+        "period's 80: 140. In symbols (1+r)m\u2081 + m\u2082, the future value of the income "+
+        "stream." },
+ { tag:"The constraint", given:"c\u2081 + c\u2082/(1+r) = m\u2081 + m\u2082/(1+r)",
+   q:"What does this form express?",
+   opts:["Spending equals income period by period","The present value of consumption equals the present value of income",
+         "Consumption is equal in both periods","Saving is zero"], right:1,
+   why:"Both sides are measured in today's dollars. It does not require spending to match "+
+        "income within a period \u2014 that is exactly what borrowing and lending exist to "+
+        "break \u2014 only that the two streams have the same value over the two periods "+
+        "together." },
+ { tag:"Tangency", given:"U = \u221a(c\u2081c\u2082), so MRS = c\u2082/c\u2081.",
+   q:"At the optimum with r = 50%, what is c\u2082*/c\u2081*?",
+   opts:["0.5","1","1.5","2"], right:2,
+   why:"The tangency condition is MRS = 1 + r = 1.5, so she plans to consume half again as "+
+        "much next period as this one. A positive interest rate tilts the consumption path "+
+        "upward, and these preferences say by exactly the factor 1 + r." },
+ { tag:"Solving", given:"U = \u221a(c\u2081c\u2082), m\u2081 = 80, m\u2082 = 120, r = 50%.",
+   q:"Does she save or borrow?",
+   opts:["Saves 20","Borrows 20","Neither","Borrows 8"], right:2,
+   why:"Lifetime wealth is 80 + 120/1.5 = 160, so c\u2081* = 80, exactly her income today. "+
+        "At this particular rate the market's terms match her own and she sits on her "+
+        "endowment. Below 50% she borrows; above it she saves." },
+ { tag:"The endowment", given:"Two consumers with identical preferences and identical lifetime wealth, but different income timing.",
+   q:"How do their consumption plans compare?",
+   opts:["Identical plans","The one paid later consumes less overall",
+         "They differ, because timing changes the budget line","The one paid earlier saves nothing"], right:0,
+   why:"The budget line depends on income only through its present value, so identical wealth "+
+        "means an identical line and, with identical preferences, an identical plan. What "+
+        "differs is how they get there: the one paid later borrows, the one paid earlier "+
+        "saves. Timing determines the financing, not the consumption." },
+ { tag:"Rate rise", given:"A saver faces a rise in r.",
+   q:"What happens to her saving?",
+   opts:["It rises","It falls","It is unchanged","It could go either way"], right:3,
+   why:"Two forces pull against each other. Future consumption is now cheaper, which "+
+        "encourages saving; but she is also richer, since her savings earn more, which "+
+        "encourages consuming more today. Which wins depends on preferences. That she remains "+
+        "a saver is certain; how much she saves is not." },
+ { tag:"Rate fall", given:"A borrower faces a fall in r.",
+   q:"What is certain?",
+   opts:["He borrows more","He still borrows and is better off","He switches to saving","His consumption today falls"], right:1,
+   why:"The budget set grows on the borrowing side, where he already was, so his old plan "+
+        "remains affordable and better ones are now available. He cannot be pushed out of a "+
+        "region that has expanded. The amount he borrows is not pinned down." },
+ { tag:"Convexity", given:"Convex preferences over consumption today and next period.",
+   q:"What do they say?",
+   opts:["She is impatient","She prefers a smooth path to feast and famine",
+         "She always saves","Consumption is equal in both periods"], right:1,
+   why:"Convexity says averages beat extremes, which here means a balanced path is preferred "+
+        "to consuming everything at one date. It is a statement about the shape of the "+
+        "curves, not about impatience, which shows up separately in how the periods are "+
+        "weighted." },
+ { tag:"Applications", given:"The same two-period diagram with leisure and consumption on the axes.",
+   q:"What plays the role of the interest rate?",
+   opts:["The price level","The wage","The tax rate","The discount factor"], right:1,
+   why:"An hour of leisure costs the wage that hour would have earned, so the wage is the "+
+        "relative price and the budget line's slope. The tangency condition then reads MRS = "+
+        "w, and the optimum is a labour supply decision. The machinery has not changed at "+
+        "all." },
+ { tag:"Method", given:"An intertemporal problem with Cobb\u2013Douglas preferences.",
+   q:"Which of Lecture 5's methods apply?",
+   opts:["Only tangency","Only Lagrange","All three","None, because the constraint spans periods"], right:2,
+   why:"It is an ordinary constrained maximisation with a linear constraint, so tangency, "+
+        "direct substitution and Lagrange all work exactly as before. The only thing that has "+
+        "changed is what the symbols refer to." },
+ { tag:"Concept", given:"The point of relabelling the axes as now and later.",
+   q:"What does the exercise demonstrate?",
+   opts:["That saving is always optimal","That the consumer model describes any choice between two priced alternatives",
+         "That interest rates should be low","That present value replaces utility"], right:1,
+   why:"Nothing in the budget line or the tangency condition cared that the axes measured "+
+        "goods. Two alternatives, a constraint, and a relative price are all the model needs, "+
+        "which is why the same diagram handles saving, labour supply and risk-taking." }
+];
+/* ===================== navigation and boot ===================== */
+var TITLES=["Two periods","Interest and present value","Choosing","When the rate moves","Practice"];
+var visited={0:true}, current=0;
+function buildNav(){
+  var row=el("stagerow"); row.innerHTML="";
+  TITLES.forEach(function(t,i){
+    var b=document.createElement("button");
+    b.className="sbtn"; b.type="button";
+    b.innerHTML='<span class="n">'+(i+1)+'</span>'+t;
+    b.addEventListener("click",function(){ go(i); });
+    row.appendChild(b);
+  });
+  syncNav();
+}
+function syncNav(){
+  var row=el("stagerow");
+  Array.prototype.forEach.call(row.children,function(b,i){
+    b.setAttribute("aria-current", i===current?"true":"false");
+    if(visited[i]&&i!==current) b.classList.add("done"); else b.classList.remove("done");
+  });
+}
+function go(i){
+  current=i; visited[i]=true;
+  for(var k=0;k<TITLES.length;k++) el("st"+k).classList.toggle("on",k===i);
+  syncNav(); window.scrollTo({top:0,behavior:"smooth"}); redrawAll();
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-go]"),function(b){
+  b.addEventListener("click",function(){ go(+b.getAttribute("data-go")); });
+});
+
+function redrawAll(){
+  if(pA){ pA.resize(); drawZero(); }
+  if(pB){ pB.resize(); drawBudget(); }
+  if(pC){ pC.resize(); drawChoice(); }
+  if(pD){ pD.resize(); drawPivot(); }
+}
+var booted=false;
+/* ===================== video (Panopto, click to load) =====================
+   To add a recording: open the video in Panopto, set "Who can access this
+   video" to Public (unlisted), click Embed, and copy the id out of the embed
+   code's src. Paste it into that card's data-pid and nothing else changes.
+   A card with no id renders as "Recording to come" rather than a dead player. */
+var PANOPTO = "https://bowdoin.hosted.panopto.com/Panopto/Pages/Embed.aspx";
+function buildVideos(){
+  Array.prototype.forEach.call(document.querySelectorAll(".vid"),function(box){
+    if(box.getAttribute("data-built")) return;
+    box.setAttribute("data-built","1");
+    var at=function(n){ return box.getAttribute(n)||""; };
+    var pid=at("data-pid").trim();
+    var top=document.createElement("div"); top.className="vtop";
+    top.innerHTML='<span class="vkind">'+(at("data-kind")||"Video")+'</span>'+
+      '<span class="vmeta"><h4>'+at("data-title")+'</h4>'+
+      (at("data-note")?'<p>'+at("data-note")+'</p>':'')+'</span>'+
+      (at("data-len")?'<span class="vlen">'+at("data-len")+'</span>':'');
+    box.appendChild(top);
+    if(!/^[0-9a-fA-F-]{30,}$/.test(pid)){
+      var soon=document.createElement("div");
+      soon.className="vsoon"; soon.textContent="Recording to come.";
+      box.appendChild(soon); return;
+    }
+    var btn=document.createElement("button");
+    btn.type="button"; btn.className="vplay";
+    btn.innerHTML='<span class="tri" aria-hidden="true">&#9654;</span>Play the video';
+    btn.setAttribute("aria-label","Play the video: "+(at("data-title")||"lecture video"));
+    btn.addEventListener("click",function(){
+      var wrap=document.createElement("div"); wrap.className="vframe";
+      var fr=document.createElement("iframe");
+      fr.src=PANOPTO+"?id="+encodeURIComponent(pid)+
+        "&autoplay=true&offerviewer=true&showtitle=false&showbrand=false"+
+        "&captions=false&interactivity=all";
+      fr.setAttribute("title",at("data-title")||"Lecture video");
+      fr.setAttribute("allow","autoplay; fullscreen");
+      fr.setAttribute("allowfullscreen","");
+      wrap.appendChild(fr);
+      btn.parentNode.replaceChild(wrap,btn);
+    });
+    box.appendChild(btn);
+  });
+}
+
+function boot(){
+  if(booted) return; booted=true;
+  pA=new Plot(el("c1"),{xmin:0,xmax:210,ymin:0,ymax:210,h:360});
+  pB=new Plot(el("c2"),{xmin:0,xmax:210,ymin:0,ymax:350,h:380});
+  pC=new Plot(el("c3"),{xmin:0,xmax:210,ymin:0,ymax:350,h:380});
+  pD=new Plot(el("c4"),{xmin:0,xmax:210,ymin:0,ymax:350,h:380});
+  dragX("c1",s1c,drawZero,function(){ return pA; });
+  new Quiz("probs1",P_BUDGET,{mini:"score1"});
+  new Quiz("probs2",P_PLAN,{mini:"score2"});
+  new Quiz("probs3",P_RATES,{mini:"score3"});
+  var mix=new Quiz("probs",P_MIX,{});
+  el("resetp").addEventListener("click",function(){
+    mix.answered={}; mix.build();
+    el("scorebar").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  buildVideos();
+  buildNav(); redrawAll();
+}
+var rt;
+window.addEventListener("resize",function(){ clearTimeout(rt); rt=setTimeout(redrawAll,120); });
+if(window.matchMedia){
+  var mq=window.matchMedia("(prefers-color-scheme:dark)");
+  if(mq.addEventListener) mq.addEventListener("change",redrawAll);
+}
+document.addEventListener("DOMContentLoaded",boot);
+if(document.readyState!=="loading") boot();
+</script>
+</body>
+</html>

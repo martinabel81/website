@@ -510,6 +510,14 @@ sup{font-size:.72em}
     <div class="fb" id="fb-q2"></div>
   </div>
 
+  <h3 class="sechead">Where all three give out</h3>
+  <p>Every method on this page assumes the optimum is interior and the indifference curve
+  meets the budget line smoothly. Two common shapes have neither. Perfect substitutes have a
+  constant MRS, so the tangency condition holds nowhere or everywhere and the answer sits at
+  a corner; perfect complements have a kink, where there is no MRS to set equal to anything.
+  Both are quicker to solve by asking the economic question than by differentiating, and they
+  have a <a href="../substitutes-complements/">module of their own</a>.</p>
+
   <h3 class="sechead">Practice</h3>
   <p style="margin-top:.2rem">Three problems on the Lagrange method.</p>
   <div id="probs2"></div>
@@ -517,114 +525,12 @@ sup{font-size:.72em}
 
   <div class="pager">
     <button class="btn" data-go="1">&larr; Back</button>
-    <button class="btn solid" data-go="3">Next: substitutes and complements &rarr;</button></div>
+    <button class="btn solid" data-go="3">Next: from choice to demand &rarr;</button></div>
 </section>
 
 <!-- ============ STAGE 4 ============ -->
 <section class="stage" id="st3" aria-labelledby="h3">
-  <h2 id="h3">When the calculus needs help</h2>
-  <p class="lede">For straight and kinked indifference curves, think before differentiating.
-  Both cases are quicker by hand than by machinery.</p>
-
-  <p>All three methods assume an interior optimum where the curve meets the line smoothly.
-  Perfect substitutes have no such point: the MRS is the same everywhere, so it either equals
-  the price ratio nowhere or equals it everywhere. Perfect complements have no derivative at
-  the corner at all. Take a step back in both cases and the answers are easier than the
-  general method would be.</p>
-
-  <div class="card">
-    <h3>Two awkward cases, one budget line</h3>
-    <div class="relrow">
-      <button class="btn solid" data-sp="ps">Perfect substitutes</button>
-      <button class="btn" data-sp="pc">Perfect complements</button>
-    </div>
-    <p class="cap">Income 60 with <span class="math">p<sub>2</sub> = 1</span> throughout.
-    Move <span class="math">p<sub>1</sub></span> and watch where the best bundle goes.</p>
-    <div class="figwrap"><canvas id="c4" height="380"></canvas></div>
-    <div class="legend">
-      <span><i class="sw" style="background:var(--accent)"></i> budget line</span>
-      <span><i class="sw" style="background:var(--gy)"></i> curve through the optimum</span>
-      <span><i class="sw" style="background:var(--line)"></i> other utility levels</span>
-    </div>
-    <div class="ctrls">
-      <div class="ctrl cx"><label for="s4p1">price p<sub>1</sub></label>
-        <input type="range" id="s4p1" min="1" max="6" step="0.5" value="2">
-        <span class="val" id="v4p1">2</span></div>
-    </div>
-    <div class="readout">
-      <div class="rbox wide"><span class="k">Utility function</span>
-        <span class="v math" id="r4fn" style="font-size:1rem">&mdash;</span></div>
-      <div class="rbox ba"><span class="k">Best bundle</span><span class="v" id="r4opt" style="font-size:1rem">&mdash;</span></div>
-    </div>
-    <div class="verdictbar" id="r4note">&nbsp;</div>
-  </div>
-
-  <h3 class="sechead">Perfect substitutes: compare utility per dollar</h3>
-  <p>With <span class="math">U = 3x<sub>1</sub> + x<sub>2</sub></span> the marginal utilities
-  are 3 and 1, constants. There is no diminishing anything, so nothing pulls the consumer
-  toward a mixture. Ask the Lecture 4 question instead: which good delivers more utility per
-  dollar?</p>
-
-  <div class="card" style="text-align:center">
-    <div class="math" style="font-size:1.02rem;line-height:1.9">
-      good 1: &nbsp;3/p<sub>1</sub> &nbsp;&nbsp;against&nbsp;&nbsp;
-      good 2: &nbsp;1/1<br>
-      <span style="font-family:var(--sans);font-size:.9rem;color:var(--muted)">
-      whichever is larger takes the entire budget</span>
-    </div>
-  </div>
-
-  <p>So for <span class="math">p<sub>1</sub> &lt; 3</span> she spends everything on good 1;
-  for <span class="math">p<sub>1</sub> &gt; 3</span> everything on good 2; and at exactly
-  <span class="math">p<sub>1</sub> = 3</span> the two rates are equal, the budget line lies
-  flat along an indifference curve, and <em>every</em> bundle on it is optimal. That knife
-  edge is the non-uniqueness that convexity without strictness allows &mdash; the same point
-  the preferences module made about flat segments.</p>
-
-  <h3 class="sechead">Perfect complements: find the ratio first</h3>
-  <p>With <span class="math">U = min{2x<sub>1</sub>, x<sub>2</sub>}</span> buying more of one
-  good alone does nothing at all. Spending anything on the unmatched good is pure waste, so
-  the consumer always sits exactly at the corner, where</p>
-
-  <div class="card" style="text-align:center">
-    <div class="math" style="font-size:1.02rem">2x<sub>1</sub> = x<sub>2</sub></div>
-  </div>
-
-  <p>That fixes the ratio without any calculus, and from there it is the same second step as
-  always: put the ratio into the budget. With
-  <span class="math">p<sub>1</sub> = 4</span>, <span class="math">4x<sub>1</sub> +
-  1(2x<sub>1</sub>) = 6x<sub>1</sub> = 60</span>, so
-  <span class="math">x<sub>1</sub>* = 10</span> and
-  <span class="math">x<sub>2</sub>* = 20</span>. The kink does the work the tangency
-  condition usually does.</p>
-
-  <div class="predict" data-q="q3">
-    <div class="q">One to reason through.</div>
-    <p class="hint">With <span class="math">U = 3x<sub>1</sub> + x<sub>2</sub></span>,
-    <span class="math">p<sub>2</sub> = 1</span> and income 60, the price
-    <span class="math">p<sub>1</sub></span> falls from 4 to 2. What happens to her
-    purchases of good 1?</p>
-    <div class="opts">
-      <button class="opt" data-a="0">They rise smoothly from zero</button>
-      <button class="opt" data-a="1">They jump from 0 to the whole budget</button>
-      <button class="opt" data-a="2">They are unchanged</button>
-    </div>
-    <div class="fb" id="fb-q3"></div>
-  </div>
-
-  <h3 class="sechead">Practice</h3>
-  <p style="margin-top:.2rem">Three problems on the special cases.</p>
-  <div id="probs3"></div>
-  <p class="miniscore" id="score3"></p>
-
-  <div class="pager">
-    <button class="btn" data-go="2">&larr; Back</button>
-    <button class="btn solid" data-go="4">Next: from choice to demand &rarr;</button></div>
-</section>
-
-<!-- ============ STAGE 5 ============ -->
-<section class="stage" id="st4" aria-labelledby="h4">
-  <h2 id="h4">From choice to demand</h2>
+  <h2 id="h3">From choice to demand</h2>
   <p class="lede">Solve the problem once with letters instead of numbers, and a demand curve
   falls out of it.</p>
 
@@ -716,7 +622,7 @@ sup{font-size:.72em}
   <div id="probs"></div>
   <div class="btnrow"><button class="btn" id="resetp">Reset all answers</button></div>
   <div class="pager">
-    <button class="btn" data-go="3">&larr; Back</button><span></span></div>
+    <button class="btn" data-go="2">&larr; Back</button><span></span></div>
 </section>
 
 </main>
@@ -962,84 +868,7 @@ function drawLam(){
 }
 s3d.addEventListener("input",drawLam);
 
-/* ===================== stage 4: substitutes and complements ===================== */
-var p4plot, s4p1=el("s4p1"), spCase="ps";
-var M4=60, P2_4=1;
-function drawSpec(){
-  var a=+s4p1.value;
-  el("v4p1").textContent=nice(a);
-  var o=p4plot.o;
-  p4plot.fixedFrame(62,62,20);
-  o.xlabel="x\u2081"; o.ylabel="x\u2082"; o.xcolor=css("--gx"); o.ycolor=css("--gy");
-  p4plot.clear(); p4plot.frame();
-  var c=p4plot.ctx; c.save(); p4plot.clipIn();
-
-  var ox,oy,note,fn;
-  if(spCase==="ps"){
-    /* U = 3 x1 + x2: utility per dollar decides, and it is all or nothing */
-    fn="U = 3x\u2081 + x\u2082";
-    var per1=3/a, per2=1/P2_4;
-    if(per1>per2+1e-9){ ox=M4/a; oy=0; }
-    else if(per1<per2-1e-9){ ox=0; oy=M4/P2_4; }
-    else { ox=M4/a; oy=0; }
-    var uo=3*ox+oy;
-    [0.45,0.72,1.28,1.6].forEach(function(k){
-      p4plot.curve(function(xx){ return uo*k-3*xx; },css("--line"),1.4);
-    });
-    p4plot.seg(0,M4/P2_4,M4/a,0,css("--accent"),2.6);
-    p4plot.curve(function(xx){ return uo-3*xx; },css("--gy"),2.8);
-    if(Math.abs(per1-per2)<1e-9){
-      note="<strong>The rates are equal: 3/"+nice(a)+" = 1.</strong> The budget line lies "+
-        "flat along an indifference curve, so every bundle on it is optimal and demand is "+
-        "not a single point.";
-    } else if(per1>per2){
-      note="<strong>Good 1 pays better: 3/"+nice(a)+" = "+fmt(per1,2)+" utils per dollar "+
-        "against 1.</strong> She spends the lot on good 1 \u2014 a corner solution.";
-    } else {
-      note="<strong>Good 2 pays better: 3/"+nice(a)+" = "+fmt(per1,2)+" utils per dollar "+
-        "against 1.</strong> She spends the lot on good 2, and buys no x\u2081 at all.";
-    }
-  } else {
-    /* U = min{2 x1, x2}: the kink fixes the ratio, the budget fixes the scale */
-    fn="U = min{2x\u2081, x\u2082}";
-    ox=M4/(a+2*P2_4); oy=2*ox;
-    var uc=2*ox;
-    [0.45,0.72,1.28,1.6].forEach(function(k){
-      var L=uc*k, vx=L/2;
-      p4plot.seg(vx,L,vx,o.ymax,css("--line"),1.4);
-      p4plot.seg(vx,L,o.xmax,L,css("--line"),1.4);
-    });
-    p4plot.seg(0,M4/P2_4,M4/a,0,css("--accent"),2.6);
-    p4plot.seg(ox,oy,ox,o.ymax,css("--gy"),2.8);
-    p4plot.seg(ox,oy,o.xmax,oy,css("--gy"),2.8);
-    note="<strong>The corner sets the ratio: 2x\u2081 = x\u2082.</strong> Putting that into "+
-      nice(a)+"x\u2081 + 2x\u2081 = 60 gives x\u2081* = "+fmt1(ox)+
-      ", x\u2082* = "+fmt1(oy)+". No derivative was needed anywhere.";
-  }
-  c.restore();
-  var tie = (spCase==="ps") && Math.abs(3/a-1/P2_4)<1e-9;
-  if(!tie){
-    p4plot.dot(ox,oy,css("--gy"));
-    p4plot.tag(ox,oy,"("+fmt1(ox)+", "+fmt1(oy)+")",css("--gy"),11,-14);
-  } else {
-    /* at the tie the whole line is optimal, so singling out one bundle would mislead */
-    p4plot.tag(M4/a/2,M4/P2_4/2,"every bundle on the line",css("--gy"),8,-10);
-  }
-  el("r4fn").innerHTML=fn;
-  el("r4opt").textContent = tie ? "any bundle on the line" : "("+fmt1(ox)+", "+fmt1(oy)+")";
-  el("r4note").innerHTML=note;
-}
-s4p1.addEventListener("input",drawSpec);
-Array.prototype.forEach.call(document.querySelectorAll("[data-sp]"),function(btn){
-  btn.addEventListener("click",function(){
-    spCase=btn.getAttribute("data-sp");
-    Array.prototype.forEach.call(document.querySelectorAll("[data-sp]"),function(o){
-      o.classList.toggle("solid",o===btn); });
-    drawSpec();
-  });
-});
-
-/* ===================== stage 5: the demand curve ===================== */
+/* ===================== stage 4: the demand curve ===================== */
 var p5plot, s5p=el("s5p");
 function drawDem(){
   var pp=+s5p.value, q=M/(2*pp);
@@ -1100,19 +929,7 @@ var QA = {
          "more. The same reading is why \u03bb is called a shadow price \u2014 it is what the "+
          "consumer would be willing to pay for one more unit of budget. Comparing \u03bb "+
          "across people is a different matter, since utility is not comparable between them.",
-    set:function(){ s3d.value=1; drawLam(); } },
-  q3:{ right:1,
-    y:"They jump straight from zero to the whole budget.",
-    n:"They <em>jump</em>, from zero to the whole budget.",
-    why:"At p\u2081 = 4 good 1 returns 3/4 of a util per dollar against 1 for good 2, so she "+
-         "buys none of it. At p\u2081 = 2 it returns 1.5 against 1, so she buys nothing else: "+
-         "30 units. Somewhere in between, at exactly p\u2081 = 3, the two rates are equal and "+
-         "every bundle on the line is optimal. Demand for perfect substitutes is a step "+
-         "function, not a smooth curve, which is what makes the case worth seeing.",
-    set:function(){ spCase="ps"; s4p1.value=2;
-      Array.prototype.forEach.call(document.querySelectorAll("[data-sp]"),function(o){
-        o.classList.toggle("solid",o.getAttribute("data-sp")==="ps"); });
-      drawSpec(); } }
+    set:function(){ s3d.value=1; drawLam(); } }
 };
 /* ===================== predict-and-reveal ===================== */
 Array.prototype.forEach.call(document.querySelectorAll(".predict"),function(box){
@@ -1234,30 +1051,6 @@ var P_LAG=[
         "optimum it equals MU\u2081/p\u2081 and MU\u2082/p\u2082." }
 ];
 
-var P_SPECIAL=[
- { tag:"Perfect substitutes", given:"U = 4x\u2081 + 2x\u2082, p\u2081 = 3, p\u2082 = 1, m = 30",
-   q:"What does she buy?",
-   opts:["All good 1","All good 2","An equal split","Any bundle on the line"], right:1,
-   why:"Per dollar, good 1 returns 4/3 \u2248 1.33 and good 2 returns 2/1 = 2. Good 2 wins, "+
-        "so she spends everything on it: 30 units, utility 60. Comparing the marginal "+
-        "utilities alone (4 against 2) points the wrong way, which is the trap." },
- { tag:"Perfect complements", given:"U = min{x\u2081, 3x\u2082}, p\u2081 = 1, p\u2082 = 3, m = 24",
-   q:"What is the optimal bundle?",
-   opts:["(12, 4)","(8, 4)","(12, 8)","(6, 6)"], right:0,
-   why:"Nothing is gained by holding more of one good than the kink uses, so set "+
-        "x\u2081 = 3x\u2082. The budget then reads 3x\u2082 + 3x\u2082 = 24, giving x\u2082 = 4 "+
-        "and x\u2081 = 12. The ratio comes from preferences, the scale from the budget \u2014 "+
-        "the same two jobs as always." },
- { tag:"Why tangency fails", given:"Perfect substitutes with p\u2081/p\u2082 different from the MRS.",
-   q:"What goes wrong with the tangency condition?",
-   opts:["The MRS is undefined","The MRS is constant, so it never equals the price ratio",
-         "The budget line is not straight","Marginal utility is negative"], right:1,
-   why:"The MRS is the same at every bundle, so MRS = p\u2081/p\u2082 either holds nowhere or "+
-        "holds everywhere. There is no interior point where the curve just touches the line, "+
-        "and the optimum sits at a corner instead. The condition is necessary for an "+
-        "interior optimum, not a guarantee that one exists." }
-];
-
 var P_MIX=[
  { tag:"Three methods", given:"The same Cobb\u2013Douglas problem solved by tangency, substitution and Lagrange.",
    q:"How do the three answers compare?",
@@ -1342,7 +1135,7 @@ var P_MIX=[
         "unchanged." }
 ];
 /* ===================== navigation and boot ===================== */
-var TITLES=["Three routes","Substitution","Lagrange","Substitutes and complements","From choice to demand"];
+var TITLES=["Three routes","Substitution","Lagrange","From choice to demand"];
 var visited={0:true}, current=0;
 function buildNav(){
   var row=el("stagerow"); row.innerHTML="";
@@ -1375,7 +1168,6 @@ function redrawAll(){
   if(p1plot){ p1plot.resize(); drawRecap(); }
   if(p2plot){ p2plot.resize(); drawSub(); }
   if(p3plot){ p3plot.resize(); drawLam(); }
-  if(p4plot){ p4plot.resize(); drawSpec(); }
   if(p5plot){ p5plot.resize(); drawDem(); }
 }
 var booted=false;
@@ -1427,13 +1219,11 @@ function boot(){
   p1plot=new Plot(el("c1"),{xmin:0,xmax:22,ymin:0,ymax:42,h:340});
   p2plot=new Plot(el("c2"),{xmin:0,xmax:20,ymin:0,ymax:16,h:340});
   p3plot=new Plot(el("c3"),{xmin:0,xmax:27,ymin:0,ymax:52,h:360});
-  p4plot=new Plot(el("c4"),{xmin:0,xmax:62,ymin:0,ymax:62,h:380});
   p5plot=new Plot(el("c5"),{xmin:0,xmax:42,ymin:0,ymax:11,h:340});
   dragX("c2",s2x,drawSub,function(){ return p2plot; });
   dragX("c5",s5p,drawDem,function(){ return p5plot; });
   new Quiz("probs1",P_SUB,{mini:"score1"});
   new Quiz("probs2",P_LAG,{mini:"score2"});
-  new Quiz("probs3",P_SPECIAL,{mini:"score3"});
   var mix=new Quiz("probs",P_MIX,{});
   el("resetp").addEventListener("click",function(){
     mix.answered={}; mix.build();
