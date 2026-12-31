@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Models, Equilibrium and Comparative Statics — Interactive Tool</title>
+<meta name="claude:search" content="An interactive teaching tool for intermediate microeconomics. It opens with a clickable map of the whole course — consumer theory, producer theory and markets — then explains what an economic model is, the difference between exogenous and endogenous variables, and the two principles of optimization and equilibrium. A worked model of the Brunswick rental market builds a demand curve out of reservation prices, meets it with vertical short-run supply, and lets the reader move the exogenous variables to read off comparative statics. Closes with two cases where the standard model predicted the wrong sign. Also called a course overview, an introduction to economic models, or a supply and demand explorer.">
+<meta name="description" content="An interactive, self-paced tool for intermediate microeconomics: what an economic model is, exogenous versus endogenous variables, equilibrium and comparative statics in a simple rental market.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --text:#1d2329; --muted:#5d6670; --line:#e4e1da;
+  --accent:#23446b; --accent-soft:#e7edf4; --chip:#f1efe9;
+  --serif:"Source Serif 4",Georgia,serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --radius:10px; --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.05);
+  --gx:#b4561f; --gy:#1f6f66; --ok:#1f6f45; --no:#9c2d2d;
+  --grid:#eceae4;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14171b;--surface:#1c2026;--text:#e6e8eb;--muted:#9aa3ad;--line:#2c3239;
+    --accent:#8fb4e0;--accent-soft:#1f2a37;--chip:#232830;--shadow:none;
+    --gx:#e8955d;--gy:#63bdb0;--ok:#6cc08d;--no:#e08a8a;--grid:#262c33;}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.25;margin:0}
+a{color:var(--accent)}
+.wrap{max-width:880px;margin:0 auto;padding:0 1.1rem}
+header.top{border-bottom:1px solid var(--line);background:var(--surface)}
+header.top .wrap{padding-top:1.6rem;padding-bottom:1.4rem}
+h1{font-size:1.55rem;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:.45rem 0 0;font-size:.97rem;max-width:62ch}
+.crumb{font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);
+  font-weight:600;margin-bottom:.5rem}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--accent)}
+nav.stages{position:sticky;top:0;z-index:20;background:var(--bg);
+  border-bottom:1px solid var(--line);margin-bottom:1.6rem}
+.stagerow{display:flex;gap:.4rem;overflow-x:auto;padding:.6rem 1.1rem;
+  max-width:880px;margin:0 auto;scrollbar-width:none}
+.stagerow::-webkit-scrollbar{display:none}
+.sbtn{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);
+  color:var(--muted);border-radius:999px;padding:.34rem .78rem;font-size:.84rem;
+  font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap;
+  display:flex;align-items:center;gap:.4rem;transition:.15s}
+.sbtn:hover{border-color:var(--accent);color:var(--text)}
+.sbtn .n{display:inline-flex;align-items:center;justify-content:center;
+  width:1.15rem;height:1.15rem;border-radius:50%;background:var(--chip);
+  font-size:.7rem;font-weight:600;color:var(--muted)}
+.sbtn[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sbtn[aria-current="true"] .n{background:rgba(255,255,255,.25);color:#fff}
+.sbtn.done .n{background:var(--ok);color:#fff}
+.sbtn[aria-current="true"].done .n{background:rgba(255,255,255,.3);color:#fff}
+.stage{display:none;animation:fade .25s ease}
+.stage.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font-size:1.3rem;margin-bottom:.5rem}
+.lede{color:var(--muted);margin:.4rem 0 1.3rem;max-width:64ch}
+p{margin:.9rem 0;max-width:64ch}
+.sechead{font-family:var(--serif);font-size:1.1rem;font-weight:600;
+  margin:2.2rem 0 .2rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.sechead.plain{border-top:none;padding-top:0;margin-top:1.8rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:1.1rem;margin:1.2rem 0}
+.card h3{font-size:1.02rem;margin-bottom:.5rem}
+.card .cap{margin-top:0;font-size:.92rem;color:var(--muted)}
+.figwrap{position:relative;width:100%}
+canvas{display:block;width:100%;border-radius:8px;touch-action:pan-y}
+canvas.grab{cursor:grab;touch-action:none}
+canvas.grab:active{cursor:grabbing}
+.ctrls{display:flex;flex-direction:column;gap:.75rem;margin-top:.9rem;
+  padding-top:.9rem;border-top:1px solid var(--line)}
+.ctrl{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem}
+.ctrl label{font-size:.88rem;font-weight:500;white-space:nowrap}
+.ctrl .val{font-variant-numeric:tabular-nums;font-size:.88rem;font-weight:600;
+  min-width:3.2rem;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;
+  background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--line);border-radius:2px}
+input[type=range]::-moz-range-track{height:4px;background:var(--line);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;
+  border-radius:50%;background:var(--accent);margin-top:-6.5px;border:2px solid var(--surface);
+  box-shadow:0 1px 3px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;
+  background:var(--accent);border:2px solid var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.ctrl.cx input[type=range]::-webkit-slider-thumb{background:var(--gx)}
+.ctrl.cx input[type=range]::-moz-range-thumb{background:var(--gx)}
+.ctrl.cy input[type=range]::-webkit-slider-thumb{background:var(--gy)}
+.ctrl.cy input[type=range]::-moz-range-thumb{background:var(--gy)}
+.ctrl.cx label,.ctrl.cx .val{color:var(--gx)}
+.ctrl.cy label,.ctrl.cy .val{color:var(--gy)}
+.math{font-family:var(--serif);font-size:1.02rem;line-height:1.9}
+.readout{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 0}
+.rbox{flex:1 1 150px;border:1px solid var(--line);border-radius:8px;padding:.6rem .75rem;
+  background:var(--bg)}
+.rbox .k{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);font-weight:600;display:block;margin-bottom:.15rem}
+.rbox .v{font-family:var(--serif);font-size:1.12rem;font-weight:600;
+  font-variant-numeric:tabular-nums}
+.rbox .f{font-size:.76rem;color:var(--muted);font-family:var(--serif);margin-top:.1rem}
+.rbox.bx{border-left:3px solid var(--gx)} .rbox.bx .v{color:var(--gx)}
+.rbox.by{border-left:3px solid var(--gy)} .rbox.by .v{color:var(--gy)}
+.rbox.ba{border-left:3px solid var(--accent)} .rbox.ba .v{color:var(--accent)}
+.rbox.wide{flex:1 1 100%}
+.verdictbar{margin:.9rem 0 0;padding:.65rem .85rem;border-radius:8px;font-size:.93rem;
+  background:var(--accent-soft);border:1px solid var(--line)}
+.verdictbar strong{font-family:var(--serif)}
+.predict{background:var(--accent-soft);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1rem 1.1rem;margin:1.3rem 0}
+.predict .q{font-family:var(--serif);font-size:1.04rem;font-weight:600;margin-bottom:.2rem}
+.predict .hint{font-size:.87rem;color:var(--muted);margin:.25rem 0 .8rem}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opt{border:1px solid var(--line);background:var(--surface);color:var(--text);
+  border-radius:999px;padding:.42rem .95rem;font-size:.89rem;font-weight:500;
+  cursor:pointer;font-family:inherit;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.opt.wrong{background:var(--no);border-color:var(--no);color:#fff;opacity:1}
+.fb{margin-top:.85rem;padding-top:.8rem;border-top:1px solid var(--line);
+  font-size:.93rem;display:none}
+.fb.on{display:block}
+.fb .verdict{font-weight:600;font-family:var(--serif);font-size:1rem}
+.fb .verdict.y{color:var(--ok)} .fb .verdict.n{color:var(--no)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);
+  border-radius:8px;padding:.45rem .9rem;font-size:.88rem;font-weight:500;
+  cursor:pointer;font-family:inherit;transition:.15s}
+.btn:hover{border-color:var(--accent)}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.solid:hover{opacity:.9}
+.btnrow{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;
+  margin:2.2rem 0 1rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.key{border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1.2rem 0}
+.key strong{font-family:var(--serif)}
+.key p{margin:.3rem 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.82rem;color:var(--muted);
+  margin-top:.6rem}
+.legend span{display:flex;align-items:center;gap:.35rem}
+.sw{width:15px;height:3px;border-radius:2px;display:inline-block}
+.prob{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+  padding:1rem 1.1rem;margin:.9rem 0;box-shadow:var(--shadow)}
+.prob .tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;
+  color:var(--muted);font-weight:600}
+.prob .qt{font-family:var(--serif);font-size:1.04rem;margin:.35rem 0 .3rem}
+.prob .given{font-family:var(--serif);color:var(--muted);font-size:.95rem;margin-bottom:.75rem}
+.score{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;
+  background:var(--chip);border-radius:var(--radius);padding:.7rem 1rem;margin:1.2rem 0}
+.score .big{font-family:var(--serif);font-weight:600;font-size:1.1rem}
+.miniscore{font-size:.85rem;color:var(--muted);margin:.7rem 0 0;font-weight:500}
+footer.site{border-top:1px solid var(--line);margin-top:3rem;background:var(--surface)}
+footer.site .wrap{padding:1.4rem 1.1rem;font-size:.85rem;color:var(--muted)}
+footer.site p{margin:.3rem 0;max-width:none}
+sup{font-size:.72em}
+.nowrap{white-space:nowrap}
+.prefrow{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .9rem}
+</style>
+<style>
+/* extras for this module */
+.relrow{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .9rem}
+.rbox .f{display:block}   /* base sheet leaves it inline, so it runs into .v */
+.btn:disabled{opacity:.4;cursor:default;box-shadow:none}
+
+/* ---- the course map ---- */
+.map{margin:1.4rem 0 .4rem}
+.mapcols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mapcol{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:.9rem .95rem}
+.mapcol h3{margin:0 0 .65rem;font-family:var(--serif);font-size:.98rem;font-weight:600;
+  text-align:center;color:var(--accent)}
+.mapcol.mkt{max-width:420px;margin:0 auto}
+.node{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;
+  padding:.5rem .65rem;border:1px solid var(--line);border-radius:7px;margin-bottom:.4rem;
+  background:var(--bg);text-decoration:none;color:var(--text);font-size:.93rem;
+  transition:background .12s,border-color .12s}
+.node:last-of-type{margin-bottom:0}
+a.node:hover{background:var(--accent-soft);border-color:var(--accent)}
+a.node:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a.node .nt{font-weight:500}
+.node .nt{line-height:1.35}
+.node .nl{flex:0 0 auto;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);background:var(--chip);border-radius:999px;padding:.16rem .5rem}
+a.node .nl{color:var(--accent);background:var(--accent-soft)}
+.node.off{color:var(--muted);border-style:dashed;background:transparent}
+.subnodes{margin:.6rem 0 0;text-align:center;font-size:.82rem;color:var(--muted);
+  font-family:var(--serif)}
+.mapjoin{display:block;width:100%;height:46px;color:var(--line)}
+@media (max-width:560px){
+  .mapcols{grid-template-columns:1fr}
+  .mapjoin{height:30px}
+  .mapjoin path:first-of-type{display:none}
+}
+
+/* ---- the exogenous / endogenous sorter ---- */
+.srow{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.6rem 0;
+  border-top:1px dashed var(--line)}
+.srow:first-child{border-top:0}
+.srow .st{flex:1 1 230px;font-size:.94rem}
+.srow .sb{display:flex;gap:.4rem;flex:0 0 auto}
+.srow .sb .opt{font-size:.84rem;padding:.34rem .8rem}
+.srow .sw2{flex:1 1 100%;font-size:.87rem;color:var(--muted);margin:.1rem 0 0}
+
+
+/* ---- video: click to load. Nothing is requested from Panopto until the
+   viewer presses play, so the page stays fast and no third party is told
+   about a visit to a page that merely mentions a video. ---- */
+.vid{margin:1.3rem 0;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.vid .vtop{display:flex;gap:.85rem;align-items:flex-start;padding:.95rem 1.05rem}
+.vid .vkind{flex:0 0 auto;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);background:var(--chip);border-radius:999px;padding:.24rem .62rem;
+  margin-top:.18rem;white-space:nowrap}
+.vid .vmeta{flex:1 1 auto;min-width:0}
+.vid .vmeta h4{margin:0;font-family:var(--serif);font-size:1.02rem;font-weight:600;line-height:1.3}
+.vid .vmeta p{margin:.28rem 0 0;font-size:.89rem;color:var(--muted);max-width:none}
+.vid .vlen{flex:0 0 auto;font-size:.82rem;color:var(--muted);margin-top:.3rem;white-space:nowrap}
+.vplay{display:block;width:100%;border:0;border-top:1px solid var(--line);
+  background:var(--accent-soft);color:var(--accent);cursor:pointer;font:inherit;
+  font-size:.92rem;font-weight:500;padding:.78rem 1rem;text-align:center}
+.vplay:hover{filter:brightness(.97)}
+.vplay:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.vplay .tri{display:inline-block;margin-right:.45rem;transform:translateY(1px)}
+.vframe{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vsoon{border-top:1px solid var(--line);padding:.78rem 1rem;text-align:center;
+  font-size:.89rem;color:var(--muted);background:var(--chip)}
+@media (max-width:560px){
+  .vid .vtop{flex-wrap:wrap}
+  .vid .vlen{margin-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="crumb"><a href="../">Micro Theory</a> &middot; Econ 2555 &middot; Lecture 1</div>
+    <h1>Models, equilibrium and comparative statics</h1>
+    <p class="sub">What the whole course is building, and what an economic model is
+    for. The payoff is one question made askable: change something the model was
+    told, and read off what it says in response. Five stages, ending in twelve
+    practice problems.</p>
+  </div>
+</header>
+
+<nav class="stages" aria-label="Sections">
+  <div class="stagerow" id="stagerow"></div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ STAGE 1: the map ============ -->
+<section class="stage on" id="st0" aria-labelledby="h0">
+  <h2 id="h0">The shape of the course</h2>
+  <p class="lede">One diagram holds the whole semester. Two halves built separately,
+  then brought together.</p>
+
+  <div class="vid" data-pid=""
+       data-kind="Core concept"
+       data-title="Introduction and course overview"
+       data-note="The lecture version of this material, if you would rather watch it first."></div>
+
+  <p>Economics splits the market into the two sides of a transaction and studies each
+  on its own before letting them meet. On one side a consumer decides what to buy; on
+  the other a firm decides what to make. Each side is built from primitives up to a
+  curve &mdash; demand on one side, supply on the other &mdash; and only then do the
+  two curves get put on the same axes.</p>
+
+  <p>Everything below is a link once the module for it exists. Greyed topics are
+  still to come.</p>
+
+  <div class="map" id="coursemap">
+    <div class="mapcols">
+      <div class="mapcol">
+        <h3>Consumer theory</h3>
+        <a class="node" href="../preferences/"><span class="nt">Preferences</span><span class="nl">Lec 2</span></a>
+        <a class="node" href="../partial-derivatives/"><span class="nt">Utility</span><span class="nl">Lec 3</span></a>
+        <a class="node" href="../optimal-choice/"><span class="nt">Utility maximization</span><span class="nl">Lec 4</span></a>
+        <a class="node" href="../three-ways/"><span class="nt">Demand</span><span class="nl">Lec 5</span></a>
+      </div>
+      <div class="mapcol">
+        <h3>Producer theory</h3>
+        <span class="node off"><span class="nt">Technology</span><span class="nl">to come</span></span>
+        <span class="node off"><span class="nt">Costs</span><span class="nl">to come</span></span>
+        <span class="node off"><span class="nt">Profit max. / cost min.</span><span class="nl">to come</span></span>
+        <span class="node off"><span class="nt">Supply</span><span class="nl">to come</span></span>
+      </div>
+    </div>
+
+    <svg class="mapjoin" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M100 2 L100 22 L300 22 L300 2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M200 22 L200 36" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M200 44 l-5 -9 l10 0 z" fill="currentColor"/>
+    </svg>
+
+    <div class="mapcol mkt">
+      <h3>Markets</h3>
+      <span class="node off"><span class="nt">Competitive markets</span><span class="nl">to come</span></span>
+      <span class="node off"><span class="nt">Monopoly / game theory</span><span class="nl">to come</span></span>
+      <span class="node off"><span class="nt">Market failure</span><span class="nl">to come</span></span>
+      <p class="subnodes">uncertainty &middot; externalities &middot; behavioral economics</p>
+    </div>
+  </div>
+
+  <p class="cap" style="margin-top:1rem">Two further modules extend the consumer
+  side: <a href="../substitutes-complements/">perfect substitutes and complements</a>,
+  and <a href="../intertemporal/">intertemporal choice</a>.</p>
+
+  <h3 class="sechead">Why this order</h3>
+  <p>The sequence down each column is not arbitrary. On the consumer side, preferences
+  are the primitive: a ranking over bundles, with no numbers in it. A utility function
+  is a way of writing that ranking down with numbers, which makes calculus available.
+  Utility maximization applies the calculus subject to a budget. Demand falls out of
+  that: do the maximization again at every price and record the answer.</p>
+
+  <p>So each row is the previous one plus one piece of machinery. Nothing is assumed
+  that was not built earlier, which is why the course cannot be read out of order.</p>
+
+  <div class="pager">
+    <span></span><button class="btn solid" data-go="1">Next: what a model is &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 2: models ============ -->
+<section class="stage" id="st1" aria-labelledby="h1">
+  <h2 id="h1">What a model is</h2>
+  <p class="lede">A deliberate simplification, chosen so that one question becomes
+  answerable.</p>
+
+  <div class="key">
+    <strong>All models are wrong; some models are useful.</strong>
+    <p>A model that kept every feature of the world would be the world, and no easier
+    to reason about. The skill is not in avoiding assumptions but in choosing which
+    ones to make &mdash; and knowing which answers they put out of reach.</p>
+  </div>
+
+  <p>Two principles run through every model in this course, and it is worth naming
+  them now because they recur in every lecture.</p>
+
+  <div class="key">
+    <strong>Optimization</strong>
+    <p>Each agent does the best they can, given their constraints. Consumers maximize
+    utility subject to a budget; firms maximize profit subject to a technology.</p>
+    <p><strong>Equilibrium</strong> &mdash; prices adjust until no agent wants to
+    change what they are doing. If anybody still has an incentive to move, we are not
+    at the answer yet.</p>
+  </div>
+
+  <h3 class="sechead">Exogenous and endogenous</h3>
+  <p>This distinction does more work than any other in the course, and it is the one
+  students most often get backwards.</p>
+
+  <p>A variable is <strong>exogenous</strong> when the model does not explain it: we
+  hand it in from outside and the model takes it as given. A variable is
+  <strong>endogenous</strong> when the model determines it: it is what the model hands
+  back. The whole point of building a model is to turn the first into the second.</p>
+
+  <p>The split is not a property of the variable itself. The same quantity can be
+  exogenous in one model and endogenous in a bigger one &mdash; the number of
+  apartments is fixed in the short run and built in the long run. What matters is
+  where the boundary of <em>this</em> model has been drawn.</p>
+
+  <div class="card">
+    <h3>Which is which?</h3>
+    <p class="cap">We are about to build a model of the Brunswick rental market.
+    Before we do: for each quantity, decide whether the model should explain it or
+    be told it.</p>
+    <div id="sorter"></div>
+    <div class="verdictbar" id="sortnote">&nbsp;</div>
+    <div class="btnrow"><button class="btn" id="sortreset">Reset</button></div>
+  </div>
+
+  <p>Once that split is made, a question becomes askable that could not be asked
+  before: <em>if I change an exogenous variable, what happens to the endogenous
+  ones?</em> That question is called comparative statics, and the rest of this module
+  is an answer to one instance of it.</p>
+
+  <div class="pager">
+    <button class="btn" data-go="0">&larr; Back</button>
+    <button class="btn solid" data-go="2">Next: a model in action &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 3: the apartment market ============ -->
+<section class="stage" id="st2" aria-labelledby="h2">
+  <h2 id="h2">A model in action: apartments in Brunswick</h2>
+  <p class="lede">Strip the rental market down until it has two curves in it, and see
+  how much survives.</p>
+
+  <p>Here are the simplifications. Every apartment in Brunswick is identical &mdash;
+  no better and worse buildings, no corner units. Anyone who does not get one lives in
+  Bath instead, where rent is fixed at <strong>$100 a month</strong> and always
+  available. There are two kinds of agent: renters, who choose Brunswick or Bath, and
+  landlords, who choose whether to rent out and at what price.</p>
+
+  <p>All of that is false, obviously. The question is whether it is false in ways that
+  matter for the one thing we want to know, which is what rent ends up being.</p>
+
+  <h3 class="sechead">Where demand comes from</h3>
+  <p>Your <strong>reservation price</strong> is the highest monthly rent at which you
+  would still choose Brunswick over Bath. Above it you move to Bath; below it you
+  stay. It is not a budget and not a guess at the market &mdash; it is a statement
+  about how much you personally value being here rather than there.</p>
+
+  <div class="card">
+    <h3>What is yours?</h3>
+    <p class="cap">Suppose Bath costs you $100 a month. What is the most you would pay
+    to live in Brunswick instead?</p>
+    <div class="ctrls">
+      <div class="ctrl cx"><label for="sres">your reservation price</label>
+        <input type="range" id="sres" min="100" max="500" step="10" value="380">
+        <span class="val" id="vres">$380</span></div>
+    </div>
+    <div class="readout">
+      <div class="rbox bx"><span class="k">Renters who would pay more</span>
+        <span class="v" id="rrank">&mdash;</span>
+        <span class="f">out of 2,000 looking</span></div>
+      <div class="rbox ba"><span class="k">At the going rent of $300</span>
+        <span class="v" id="rin">&mdash;</span>
+        <span class="f" id="rinf">&nbsp;</span></div>
+    </div>
+  </div>
+
+  <p>Now do that for everyone. Suppose 2,000 people are looking, and their reservation
+  prices run evenly from $100 at the bottom to $500 at the top. Pick any rent and
+  count the people whose reservation price is at least that high: that count is the
+  quantity demanded, and plotting it against the rent gives the demand curve.</p>
+
+  <p>The curve slopes down for a reason that has nothing to do with anybody changing
+  their mind. Each renter either takes an apartment or does not. Raising the rent
+  simply moves more people below the line.</p>
+
+  <h3 class="sechead">Where supply comes from</h3>
+  <p>In the short run the number of apartments is whatever it is &mdash; 1,000 of
+  them, held by 1,000 independent landlords, none big enough to move the price alone.
+  Nothing can be built this month, and an empty apartment earns nothing, so a landlord
+  will take any rent above zero rather than leave it empty.</p>
+
+  <p>That makes the supply curve <strong>vertical</strong>: the same 1,000 apartments
+  are offered whatever the rent is. This is the one case in the course where supply
+  does not slope, and it makes everything that follows unusually clean.</p>
+
+  <div class="card">
+    <h3>The market</h3>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--gx)"></i>demand</span>
+      <span><i class="sw" style="background:var(--gy)"></i>supply</span>
+    </div>
+    <div class="figwrap"><canvas id="c3" height="380"></canvas></div>
+    <p class="cap">Your own reservation price is the orange marker on the demand
+    curve. Everyone above you on that curve outbids you.</p>
+    <div class="readout">
+      <div class="rbox ba"><span class="k">Equilibrium rent</span>
+        <span class="v" id="r3p">$300</span><span class="f">p*</span></div>
+      <div class="rbox by"><span class="k">Apartments</span>
+        <span class="v" id="r3q">1,000</span><span class="f">all occupied</span></div>
+    </div>
+  </div>
+
+  <div class="predict" data-q="q0">
+    <div class="q">Predict before reading on.</div>
+    <p class="hint">Suppose the rent were posted at $250 instead of $300. At that
+    rent, how many of the 2,000 renters would want an apartment?</p>
+    <div class="opts">
+      <button class="opt" data-a="0">Fewer than 1,000 &mdash; some apartments sit empty</button>
+      <button class="opt" data-a="1">Exactly 1,000 &mdash; the market still clears</button>
+      <button class="opt" data-a="2">More than 1,000 &mdash; some renters are turned away</button>
+    </div>
+    <div class="fb" id="fb-q0"></div>
+  </div>
+
+  <h3 class="sechead">What equilibrium actually means</h3>
+  <p>At $300 exactly 1,000 renters want an apartment and exactly 1,000 exist. Nobody
+  is holding an empty apartment they would rather fill, and nobody is in Bath who
+  would have paid the going rent. That is the whole content of the word: not that the
+  outcome is good, or fair, but that <strong>no agent has an incentive to do anything
+  differently</strong>.</p>
+
+  <p>Out of equilibrium there is always somebody with a reason to move, and the moving
+  is what pushes the price back. At $250 there are 1,250 people wanting 1,000
+  apartments, so 250 of them lose out &mdash; and any one of them would rather offer
+  $260 than go to Bath. At $350 only 750 apartments fill, and a landlord staring at an
+  empty one would rather drop the rent than earn nothing.</p>
+
+  <div class="pager">
+    <button class="btn" data-go="1">&larr; Back</button>
+    <button class="btn solid" data-go="3">Next: comparative statics &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 4: comparative statics ============ -->
+<section class="stage" id="st3" aria-labelledby="h3">
+  <h2 id="h3">Comparative statics</h2>
+  <p class="lede">Change one thing the model was told, and read off what the model
+  says in response.</p>
+
+  <p>The model now earns its keep. We have two exogenous variables &mdash; the number
+  of apartments and the rent in Bath &mdash; and one endogenous variable we care
+  about, the rent in Brunswick. Comparative statics means moving the first kind and
+  recording what happens to the second.</p>
+
+  <p>In symbols it is a derivative, and that is exactly how the question gets asked
+  later in the course: what is the sign of <span class="math">&part;p*/&part;Q</span>?
+  Here you can get the sign by moving a slider, which is worth doing once before the
+  algebra arrives.</p>
+
+  <div class="card">
+    <h3>Move something</h3>
+    <div class="relrow">
+      <button class="btn" data-cs="condo">Condo conversion</button>
+      <button class="btn" data-cs="subsidy">Building subsidy</button>
+      <button class="btn" data-cs="bath">Bath rent rises</button>
+      <button class="btn solid" data-cs="base">Back to the start</button>
+    </div>
+    <div class="figwrap"><canvas id="c4" height="380"></canvas></div>
+    <p class="cap">The dotted lines hold the starting position &mdash; 1,000
+    apartments, Bath at $100, rent at $300 &mdash; so you can see what moved.</p>
+    <div class="ctrls">
+      <div class="ctrl cy"><label for="sq">apartments</label>
+        <input type="range" id="sq" min="400" max="1600" step="20" value="1000">
+        <span class="val" id="vq">1,000</span></div>
+      <div class="ctrl cx"><label for="sb">rent in Bath</label>
+        <input type="range" id="sb" min="100" max="260" step="10" value="100">
+        <span class="val" id="vb">$100</span></div>
+    </div>
+    <div class="readout">
+      <div class="rbox ba"><span class="k">Rent in Brunswick</span>
+        <span class="v" id="r4p">$300</span><span class="f" id="r4d">unchanged</span></div>
+      <div class="rbox wide"><span class="k">What the model says</span>
+        <span class="v" id="r4say" style="font-size:1rem">&mdash;</span></div>
+    </div>
+  </div>
+
+  <h3 class="sechead">Reading the two derivatives</h3>
+  <p>Push the apartments slider and the rent moves the other way, every time. Each
+  extra apartment lowers the rent by exactly <strong>20 cents</strong>: a hundred new
+  units take $20 off the monthly rent. That number is
+  <span class="math">&part;p*/&part;Q = &minus;0.2</span>, and its <em>sign</em> is
+  the part that generalises &mdash; more supply, lower price, in any model of this
+  shape.</p>
+
+  <p>The Bath slider behaves differently. Raise the outside option by a dollar and the
+  Brunswick rent rises by exactly a dollar:
+  <span class="math">&part;p*/&part;b = +1</span>. Every renter's reservation price
+  shifts up by the same amount, so the whole demand curve lifts, and with supply
+  vertical the entire shift lands on the price. A better outside option does not get
+  you a cheaper apartment; it gets captured by the landlord.</p>
+
+  <div class="predict" data-q="q1">
+    <div class="q">Predict before you slide.</div>
+    <p class="hint">A developer converts 200 apartments into condos, so 800 are left
+    to rent. What happens to the number of occupied rental apartments?</p>
+    <div class="opts">
+      <button class="opt" data-a="0">It falls to 800 &mdash; all of them still fill</button>
+      <button class="opt" data-a="1">It stays at 1,000 &mdash; demand is unchanged</button>
+      <button class="opt" data-a="2">It falls below 800 &mdash; the higher rent drives renters out</button>
+    </div>
+    <div class="fb" id="fb-q1"></div>
+  </div>
+
+  <h3 class="sechead">Rent control</h3>
+  <p>So far the price has been left to settle. Suppose instead a planner caps it at
+  $200. At that rent 1,500 renters want an apartment and 1,000 exist, so
+  <strong>500 people want one and cannot get one</strong> &mdash; and unlike the
+  out-of-equilibrium case above, the price is not allowed to rise and clear it.</p>
+
+  <p>The shortage is only the part the model can see. The 1,000 apartments now go to
+  whoever gets there first, or knows someone, rather than to whoever values them most,
+  and that opens up everything the diagram leaves out: whether landlords still
+  renovate, whether they sell instead of renting, whether anything new gets built,
+  and who gets picked when a queue forms rather than a price. Those are real effects
+  and this model is silent on all of them. Knowing <em>which</em> questions your model
+  cannot answer is as much a part of using it as reading off the ones it can.</p>
+
+  <div class="pager">
+    <button class="btn" data-go="2">&larr; Back</button>
+    <button class="btn solid" data-go="4">Next: when models fail &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 5: when models fail ============ -->
+<section class="stage" id="st4" aria-labelledby="h4">
+  <h2 id="h4">When models fail</h2>
+  <p class="lede">Two cases where the prediction was clear, the test was clean, and
+  the answer came back with the wrong sign.</p>
+
+  <p>A model that cannot be wrong is not telling you anything. The two below were
+  wrong in a particular way: not off by a bit, but pointing the opposite direction
+  from what happened.</p>
+
+  <div class="card">
+    <h3>A fine for late pickups</h3>
+    <p>Day-care centres had a problem with parents arriving late to collect their
+    children, so a fine was introduced for lateness.</p>
+    <p><strong>What the model predicts.</strong> Being late now costs something it did
+    not cost before. Optimizing parents face a higher price for lateness, so there
+    should be less of it.</p>
+    <p><strong>What happened.</strong> Late pickups went <em>up</em>, substantially.
+    And when the fine was later removed, lateness stayed at the new higher level
+    rather than returning to where it had been.</p>
+    <p class="cap">Gneezy and Rustichini, &ldquo;A Fine is a Price&rdquo;,
+    <em>Journal of Legal Studies</em> 29(1), 2000.</p>
+  </div>
+
+  <div class="predict" data-q="q2">
+    <div class="q">What did the model miss?</div>
+    <p class="hint">The arithmetic of the fine was right &mdash; lateness genuinely
+    became more expensive. So why did it rise?</p>
+    <div class="opts">
+      <button class="opt" data-a="0">The fine was too small to change behaviour</button>
+      <button class="opt" data-a="1">The fine changed what being late <em>meant</em>, not just what it cost</button>
+      <button class="opt" data-a="2">Parents did not know about the fine</button>
+    </div>
+    <div class="fb" id="fb-q2"></div>
+  </div>
+
+  <div class="card">
+    <h3>A voucher for hiring</h3>
+    <p>In an experiment in Dayton, Ohio, job seekers were given vouchers identifying
+    them to employers as eligible for a generous wage subsidy.</p>
+    <p><strong>What the model predicts.</strong> A firm hires up to the point where
+    marginal cost equals marginal benefit. The subsidy cuts the cost of this worker,
+    so the firm should hire more of them.</p>
+    <p><strong>What happened.</strong> Job seekers holding a voucher were
+    significantly <em>less</em> likely to be hired than those without one.</p>
+    <p class="cap">Burtless, &ldquo;Are Targeted Wage Subsidies Harmful? Evidence from
+    a Wage Voucher Experiment&rdquo;, <em>ILR Review</em> 39(1), 1985.</p>
+  </div>
+
+  <p>The suggested explanation is that the voucher carried information as well as
+  money. Handing an employer a document certifying that the government considers you
+  disadvantaged tells them something they did not know, and they can use it to screen.
+  The subsidy lowered the cost and raised the suspicion, and the second effect won.</p>
+
+  <h3 class="sechead">What to do about it</h3>
+  <p>Notice the common structure. In both cases the model treated an intervention as
+  <em>only</em> a change in price, when it also changed what people knew or what the
+  situation meant. A fine converted a social obligation into a purchasable service. A
+  voucher converted an anonymous applicant into a labelled one.</p>
+
+  <p>The response is not to throw the model out. It is to go back and extend it so
+  that the missing channel is in there &mdash; which is exactly what behavioral
+  economics does, and why it appears on the map in the first stage rather than as a
+  rival subject. A model that failed and was repaired is more useful than one that was
+  never exposed to a test.</p>
+
+  <div class="key">
+    <strong>Three things to take away</strong>
+    <p>Models are simplifications, chosen for a question. Their value lies in letting
+    you isolate one effect, and their danger lies in the channels you left out.</p>
+    <p>The exogenous/endogenous split is where you decide what the model explains.
+    Comparative statics &mdash; the sign of a derivative &mdash; is what you get back.</p>
+    <p>A prediction that comes back wrong is information, not embarrassment. Find the
+    missing channel and put it in.</p>
+  </div>
+
+  <h3 class="sechead plain">Practice</h3>
+  <p>Twelve problems across everything above.</p>
+
+  <div class="vid" data-pid=""
+       data-kind="Practice walkthrough"
+       data-title="An equilibrium and comparative statics problem, worked"
+       data-note="A full problem talked through end to end, of the kind below."></div>
+
+  <div class="score" id="scorebar">
+    <span class="big" id="scoretxt">0 of 12 answered</span>
+    <span style="color:var(--muted);font-size:.88rem" id="scorenote">Nothing is recorded or sent anywhere.</span>
+  </div>
+  <div id="probs"></div>
+  <div class="btnrow"><button class="btn" id="resetp">Reset all answers</button></div>
+
+  <div class="pager">
+    <button class="btn" data-go="3">&larr; Back</button>
+    <span></span></div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><strong>Models, equilibrium and comparative statics</strong> &mdash; a teaching
+    tool for Econ 2555, Intermediate Microeconomics.</p>
+    <p>Martin Abel, Bowdoin College &middot; <a href="../">Micro Theory</a> &middot;
+    Licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>
+    &mdash; adapt it for your own course, with attribution.</p>
+    <p>The exercises run entirely in your browser: nothing you type is stored,
+    recorded or sent anywhere. The videos are hosted on Bowdoin&rsquo;s Panopto, and
+    nothing is requested from it unless you press play.</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+/* ===================== helpers ===================== */
+function el(id){ return document.getElementById(id); }
+function css(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function fmt(v,d){ d=(d===undefined)?2:d; return isFinite(v)?v.toFixed(d):"\u2014"; }
+function fmt1(v){ return (Math.round(v*10)/10).toFixed(1); }
+function nice(v){ var r=Math.round(v*100)/100; return (r===Math.round(r))?String(Math.round(r)):String(r); }
+function minus(s){ return String(s).replace("-","\u2212"); }
+function niceStep(span,target){
+  var raw=span/(target||5), mag=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)), n=raw/mag;
+  return ((n<1.5)?1:(n<3)?2:(n<7)?5:10)*mag;
+}
+function tickLabel(v,step){
+  if(Math.abs(v)<1e-9) return "0";
+  var dec=Math.max(0,-Math.floor(Math.log(step)/Math.LN10));
+  return minus(v.toFixed(dec>3?3:dec));
+}
+/* ===================== 2-D plot ===================== */
+function Plot(cv,opt){ this.cv=cv; this.o=opt; this.ctx=cv.getContext("2d"); this.resize(); }
+Plot.prototype.resize=function(){
+  var r=this.cv.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+  var h=this.o.h||320, w=r.width||600;
+  this.cv.width=Math.round(w*dpr); this.cv.height=Math.round(h*dpr);
+  this.cv.style.height=h+"px";
+  this.ctx.setTransform(dpr,0,0,dpr,0,0);
+  this.w=w; this.h=h; this.pad=this.o.pad||{l:54,r:18,t:28,b:38};
+};
+Plot.prototype.px=function(x){ var p=this.pad,o=this.o;
+  return p.l+(x-o.xmin)/(o.xmax-o.xmin)*(this.w-p.l-p.r); };
+Plot.prototype.py=function(y){ var p=this.pad,o=this.o;
+  return this.h-p.b-(y-o.ymin)/(o.ymax-o.ymin)*(this.h-p.t-p.b); };
+Plot.prototype.ix=function(sx){ var p=this.pad,o=this.o;
+  return o.xmin+(sx-p.l)/(this.w-p.l-p.r)*(o.xmax-o.xmin); };
+Plot.prototype.clear=function(){
+  var c=this.ctx; c.clearRect(0,0,this.w,this.h);
+  c.fillStyle=css("--surface"); c.fillRect(0,0,this.w,this.h);
+};
+Plot.prototype.clipIn=function(){
+  var c=this.ctx,p=this.pad;
+  c.beginPath(); c.rect(p.l-1,p.t-1,this.w-p.l-p.r+2,this.h-p.t-p.b+2); c.clip();
+};
+Plot.prototype.frame=function(){
+  var c=this.ctx,o=this.o,v;
+  var xs=o.xstep||niceStep(o.xmax-o.xmin,6), ys=o.ystep||niceStep(o.ymax-o.ymin,5);
+  c.strokeStyle=css("--grid"); c.lineWidth=1;
+  for(v=Math.ceil(o.xmin/xs)*xs; v<=o.xmax+1e-9; v+=xs){
+    c.beginPath(); c.moveTo(this.px(v),this.py(o.ymin)); c.lineTo(this.px(v),this.py(o.ymax)); c.stroke();
+  }
+  for(v=Math.ceil(o.ymin/ys)*ys; v<=o.ymax+1e-9; v+=ys){
+    c.beginPath(); c.moveTo(this.px(o.xmin),this.py(v)); c.lineTo(this.px(o.xmax),this.py(v)); c.stroke();
+  }
+  c.strokeStyle=css("--muted"); c.lineWidth=1.3; c.beginPath();
+  c.moveTo(this.px(o.xmin),this.py(o.ymin)); c.lineTo(this.px(o.xmax),this.py(o.ymin));
+  c.moveTo(this.px(o.xmin),this.py(o.ymin)); c.lineTo(this.px(o.xmin),this.py(o.ymax));
+  c.stroke();
+  c.fillStyle=css("--muted"); c.font="11px "+css("--sans");
+  c.textAlign="center"; c.textBaseline="top";
+  for(v=Math.ceil(o.xmin/xs)*xs; v<=o.xmax+1e-9; v+=xs) c.fillText(tickLabel(v,xs),this.px(v),this.py(o.ymin)+6);
+  c.textAlign="right"; c.textBaseline="middle";
+  for(v=Math.ceil(o.ymin/ys)*ys; v<=o.ymax+1e-9; v+=ys) c.fillText(tickLabel(v,ys),this.px(o.xmin)-7,this.py(v));
+  c.font="600 12px "+css("--sans");
+  c.fillStyle=o.xcolor||css("--muted"); c.textAlign="right"; c.textBaseline="bottom";
+  c.fillText(o.xlabel||"",this.px(o.xmax),this.py(o.ymin)+this.pad.b-2);
+  c.save(); c.translate(10,Math.max(2,this.py(o.ymax)-18));
+  c.fillStyle=o.ycolor||css("--muted"); c.textAlign="left"; c.textBaseline="top";
+  c.fillText(o.ylabel||"",0,0); c.restore();
+};
+Plot.prototype.curve=function(f,color,width,dash){
+  var c=this.ctx,o=this.o,n=300,i,x,y,started=false;
+  c.save(); c.beginPath(); c.strokeStyle=color; c.lineWidth=width||2.4;
+  c.lineJoin="round"; c.lineCap="round";
+  if(dash) c.setLineDash(dash);
+  for(i=0;i<=n;i++){
+    x=o.xmin+(o.xmax-o.xmin)*i/n; y=f(x);
+    if(!isFinite(y)||y>o.ymax+(o.ymax-o.ymin)||y<o.ymin-(o.ymax-o.ymin)){ started=false; continue; }
+    if(!started){ c.moveTo(this.px(x),this.py(y)); started=true; } else c.lineTo(this.px(x),this.py(y));
+  }
+  c.stroke(); c.restore();
+};
+Plot.prototype.seg=function(x1,y1,x2,y2,color,width,dash){
+  var c=this.ctx; c.save(); c.beginPath();
+  c.strokeStyle=color; c.lineWidth=width||1.6;
+  if(dash) c.setLineDash(dash);
+  c.moveTo(this.px(x1),this.py(y1)); c.lineTo(this.px(x2),this.py(y2));
+  c.stroke(); c.restore();
+};
+Plot.prototype.dot=function(x,y,color,r){
+  var c=this.ctx; c.beginPath(); c.fillStyle=color;
+  c.arc(this.px(x),this.py(y),r||6,0,6.2832); c.fill();
+  c.lineWidth=2.2; c.strokeStyle=css("--surface"); c.stroke();
+};
+Plot.prototype.tag=function(x,y,text,color,dx,dy){
+  var c=this.ctx; c.font="600 11.5px "+css("--sans");
+  c.fillStyle=color; c.textAlign="left"; c.textBaseline="middle";
+  var off=(dx===undefined)?9:dx, w=c.measureText(text).width, sx=this.px(x)+off;
+  if(sx+w>this.w-4) sx=this.px(x)-off-w;
+  if(sx<2) sx=2;
+  c.fillText(text,sx,this.py(y)+((dy===undefined)?-13:dy));
+};
+Plot.prototype.corner=function(lines){
+  var c=this.ctx,i; c.font="600 11.5px "+css("--sans");
+  c.textAlign="right"; c.textBaseline="top";
+  for(i=0;i<lines.length;i++){
+    c.fillStyle=lines[i][1]||css("--muted");
+    c.fillText(lines[i][0],this.w-this.pad.r,this.pad.t+i*16);
+  }
+};
+/* fit the axes to a budget line (plus anything else passed in) */
+Plot.prototype.fitBudget=function(pairs){
+  var o=this.o, mx=0, my=0, i;
+  for(i=0;i<pairs.length;i++){ if(pairs[i][0]>mx) mx=pairs[i][0]; if(pairs[i][1]>my) my=pairs[i][1]; }
+  var xs=niceStep(mx*1.15,5), ys=niceStep(my*1.15,5);
+  o.xmin=0; o.ymin=0;
+  o.xmax=Math.ceil(mx*1.15/xs)*xs; o.ymax=Math.ceil(my*1.15/ys)*ys;
+  o.xstep=xs; o.ystep=ys;
+};
+
+/* --muted at low opacity: pale enough to recede, dark enough to read, and it
+   follows the light/dark theme the way a fixed rgba() would not */
+function fade(name,a){
+  var h=css(name).trim();
+  if(h.charAt(0)==="#"&&h.length===7){
+    return "rgba("+parseInt(h.substr(1,2),16)+","+parseInt(h.substr(3,2),16)+","+
+           parseInt(h.substr(5,2),16)+","+a+")";
+  }
+  return h;
+}
+/* ===================== the model =====================
+   2,000 renters, reservation prices spread evenly from the Bath rent b up to
+   b+400. Supply is vertical at Q apartments. Quantity demanded at rent p is the
+   number of renters whose reservation price is at least p, so
+
+        Qd(p) = 2000 * (b + 400 - p) / 400          for b <= p <= b+400
+        p*    = b + 400 - Q/5                        (set Qd = Q and invert)
+
+   Baseline: Q = 1000, b = 100, so p* = 300. Every number quoted in the prose is
+   this formula: 800 apartments -> 340, 1200 -> 260, Bath at 150 -> 350. */
+var NR=2000, SPREAD=400, QBASE=1000, BBASE=100;
+function pstar(Q,b){ return b+SPREAD-Q/(NR/SPREAD); }        /* Q/5 */
+function qdem(p,b){
+  if(p<=b) return NR;
+  if(p>=b+SPREAD) return 0;
+  return NR*(b+SPREAD-p)/SPREAD;
+}
+function money(v){ return "$"+Math.round(v); }
+function thou(v){ return Math.round(v).toLocaleString("en-US"); }
+
+var AX={xmin:0,xmax:2000,ymin:0,ymax:600,xstep:500,ystep:100,
+        xlabel:"apartments",ylabel:"rent per month ($)",
+        pad:{l:58,r:18,t:28,b:40}};
+var p3,p4;
+
+/* ===================== stage 3: the market ===================== */
+function drawMarket(P,Q,b,mine,ghost){
+  var ox=css("--gx"), oy=css("--gy"), ac=css("--accent"), mu=css("--muted");
+  P.clear(); P.frame();
+  P.ctx.save(); P.clipIn();
+
+  if(ghost){                                            /* the starting position */
+    P.seg(0,BBASE+SPREAD,NR,BBASE,mu,1.4,[4,4]);
+    P.seg(QBASE,0,QBASE,P.o.ymax,mu,1.4,[4,4]);
+    P.dot(QBASE,pstar(QBASE,BBASE),mu,4);
+  }
+
+  P.seg(0,b+SPREAD,NR,b,ox,2.6);                        /* demand, sloping part */
+  P.seg(NR,b,NR,0,ox,2.6);                              /* below b everyone wants one */
+  P.seg(Q,0,Q,P.o.ymax,oy,2.6);                         /* supply, vertical */
+
+  var p=pstar(Q,b);
+  P.seg(0,p,Q,p,ac,1.3,[3,3]);
+  P.dot(Q,p,ac,6.5);
+  P.tag(Q,p,"p* = "+money(p),ac,10,-14);
+
+  if(mine!==undefined && mine!==null){                  /* where the reader sits */
+    var qm=qdem(mine,b);
+    P.dot(qm,mine,ox,5);
+    P.tag(qm,mine,"you",ox,9,-12);
+  }
+  P.ctx.restore();
+  P.corner([[thou(Q)+" apartments",oy]]);
+}
+
+function draw3(){
+  if(!p3) return;
+  var mine=+el("sres").value;
+  drawMarket(p3,QBASE,BBASE,mine,false);
+  el("vres").textContent=money(mine);
+  var above=qdem(mine,BBASE);
+  el("rrank").textContent=thou(above);
+  var inn=(mine>=pstar(QBASE,BBASE));
+  el("rin").textContent=inn?"you get one":"you live in Bath";
+  el("rin").style.color=inn?css("--ok"):css("--no");
+  el("rinf").textContent=inn
+    ? "your reservation price clears the rent"
+    : "you are outbid by the first 1,000";
+}
+
+/* ===================== stage 4: comparative statics ===================== */
+var SAY={
+  base:"Back to the starting position: 1,000 apartments, Bath at $100, rent at $300.",
+  q:"Supply moved. Rent went the other way \u2014 and every apartment still fills.",
+  b:"The outside option moved. Every reservation price rose with it, and so did the rent.",
+  both:"Both exogenous variables have moved at once."
+};
+function draw4(){
+  if(!p4) return;
+  var Q=+el("sq").value, b=+el("sb").value;
+  drawMarket(p4,Q,b,null,true);
+  el("vq").textContent=thou(Q);
+  el("vb").textContent=money(b);
+
+  var p=pstar(Q,b), d=p-pstar(QBASE,BBASE);
+  el("r4p").textContent=money(p);
+  el("r4d").textContent = (Math.abs(d)<0.5) ? "unchanged"
+      : (d>0?"up ":"down ")+money(Math.abs(d))+" from the start";
+  var mq=(Q!==QBASE), mb=(b!==BBASE);
+  el("r4say").textContent = (mq&&mb)?SAY.both : mq?SAY.q : mb?SAY.b : SAY.base;
+}
+var CS={ condo:[800,100], subsidy:[1200,100], bath:[1000,150], base:[QBASE,BBASE] };
+
+/* ===================== stage 2: exogenous or endogenous ===================== */
+var SORT=[
+ { t:"The number of apartments in Brunswick", a:0,
+   why:"Nothing can be built this month, so the model takes the count as given. "+
+       "Over a longer horizon it would be endogenous \u2014 that is a different model." },
+ { t:"The monthly rent in Bath", a:0,
+   why:"Bath is outside the boundary we drew. We are not modelling what sets its rent, "+
+       "only what Brunswick renters do when faced with it." },
+ { t:"How much you personally value living in Brunswick", a:0,
+   why:"Preferences are the primitive: the model starts from them rather than "+
+       "explaining them. That is the first row of the map in stage one." },
+ { t:"The monthly rent in Brunswick", a:1,
+   why:"This is the thing we built the model to find. Supply and demand together "+
+       "determine it; nobody hands it to us." },
+ { t:"Which renters end up in Brunswick and which in Bath", a:1,
+   why:"It falls out of the rent. Once p* is known, everyone with a reservation "+
+       "price above it stays and everyone below it goes." }
+];
+function buildSorter(){
+  var host=el("sorter"); host.innerHTML=""; var done=0;
+  SORT.forEach(function(S,i){
+    var row=document.createElement("div"); row.className="srow";
+    row.innerHTML='<span class="st">'+S.t+'</span>'+
+      '<span class="sb"><button class="opt" type="button" data-a="0">exogenous</button>'+
+      '<button class="opt" type="button" data-a="1">endogenous</button></span>'+
+      '<p class="sw2"></p>';
+    var btns=row.querySelectorAll(".opt"), note=row.querySelector(".sw2");
+    Array.prototype.forEach.call(btns,function(btn){
+      btn.addEventListener("click",function(){
+        var a=+btn.getAttribute("data-a");
+        Array.prototype.forEach.call(btns,function(o){
+          o.disabled=true;
+          if(+o.getAttribute("data-a")===S.a) o.classList.add("right");
+        });
+        if(a!==S.a) btn.classList.add("wrong");
+        note.textContent=S.why;
+        done++;
+        if(done===SORT.length) el("sortnote").innerHTML=
+          "<strong>That is the split.</strong> The first three are handed to the "+
+          "model; the last two are what it hands back.";
+      });
+    });
+    host.appendChild(row);
+  });
+  el("sortnote").innerHTML="&nbsp;";
+}
+
+/* ===================== predict-and-reveal ===================== */
+var QA={
+ q0:{ right:2,
+   y:"Correct.", n:"More than 1,000.",
+   why:"At $250 the renters who want an apartment are all those whose reservation "+
+       "price is at least $250 \u2014 that is 1,250 of the 2,000. Only 1,000 exist, "+
+       "so 250 people want one and cannot have it. Each of them would rather bid the "+
+       "rent up than move to Bath, and that bidding is what carries the price back "+
+       "to $300. Below p* there is always somebody with a reason to move." },
+ q1:{ right:0,
+   y:"Correct.", n:"It falls to 800.",
+   why:"Supply is vertical, so the quantity is simply whatever exists: 800 apartments "+
+       "means 800 occupied. The adjustment lands entirely on the price, which rises "+
+       "from $300 to $340 \u2014 just enough to push the bottom 200 renters out to "+
+       "Bath. This is what makes the vertical case so clean: quantity is fixed by "+
+       "assumption, so the price does all the work." },
+ q2:{ right:1,
+   y:"That is the usual reading.", n:"The size of the fine was not the problem.",
+   why:"The fine replaced a social obligation with a market transaction. Before it, "+
+       "being late meant imposing on a teacher and feeling bad about it; afterwards "+
+       "it meant buying extra minutes at a posted price, which is a service you are "+
+       "entitled to use. The giveaway is what happened when the fine was removed: "+
+       "lateness stayed high. A fine that was merely too small would have left "+
+       "behaviour where it found it." }
+};
+Array.prototype.forEach.call(document.querySelectorAll(".predict"),function(box){
+  var key=box.getAttribute("data-q"), spec=QA[key], fb=el("fb-"+key);
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(b){
+    b.addEventListener("click",function(){
+      var a=+b.getAttribute("data-a"), ok=(a===spec.right);
+      Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(o){
+        o.disabled=true;
+        if(+o.getAttribute("data-a")===spec.right) o.classList.add("right"); });
+      if(!ok) b.classList.add("wrong");
+      fb.innerHTML='<span class="verdict '+(ok?"y":"n")+'">'+(ok?spec.y:spec.n)+
+        '</span><p style="margin:.45rem 0 0">'+spec.why+'</p>';
+      fb.classList.add("on");
+    });
+  });
+});
+function Quiz(hostId,probs,opts){ this.host=el(hostId); this.probs=probs; this.o=opts||{}; this.answered={}; this.build(); }
+Quiz.prototype.build=function(){
+  var self=this; this.host.innerHTML="";
+  this.probs.forEach(function(P,idx){
+    var d=document.createElement("div"); d.className="prob";
+    d.innerHTML='<div class="tag">'+P.tag+'</div><div class="qt">'+P.q+'</div>'+
+                '<div class="given">'+P.given+'</div><div class="opts"></div><div class="fb"></div>';
+    var row=d.querySelector(".opts");
+    P.opts.forEach(function(o,k){
+      var b=document.createElement("button");
+      b.className="opt"; b.type="button"; b.innerHTML=o;
+      b.addEventListener("click",function(){
+        if(self.answered[idx]!==undefined) return;
+        self.answered[idx]=(k===P.right);
+        Array.prototype.forEach.call(row.children,function(c,ci){
+          c.disabled=true; if(ci===P.right) c.classList.add("right"); });
+        if(k!==P.right) b.classList.add("wrong");
+        var fb=d.querySelector(".fb");
+        fb.innerHTML='<span class="verdict '+(k===P.right?"y":"n")+'">'+
+          (k===P.right?"Correct.":"Not this one.")+'</span> '+P.why;
+        fb.classList.add("on"); self.score();
+      });
+      row.appendChild(b);
+    });
+    self.host.appendChild(d);
+  });
+  this.score();
+};
+Quiz.prototype.score=function(){
+  var keys=Object.keys(this.answered), n=keys.length, right=0, self=this, total=this.probs.length;
+  keys.forEach(function(k){ if(self.answered[k]) right++; });
+  if(this.o.mini){
+    el(this.o.mini).textContent = n===0 ? "" : right+" of "+n+" correct"+(n<total?", "+(total-n)+" to go.":".");
+    return;
+  }
+  var t=el("scoretxt"), note=el("scorenote");
+  if(n===0){ t.textContent="0 of "+total+" answered";
+             note.textContent="Nothing is recorded or sent anywhere."; return; }
+  t.textContent=right+" of "+n+" correct";
+  note.textContent=(n<total)?(total-n)+" left to go."
+    :(right===total?"All twelve. Go and do the problem set."
+      :"Re-read the explanations on the ones you missed, then try the problem set.");
+};
+var P_MAIN=[
+ { tag:"Model parameters", given:"The Brunswick rental model as built here.",
+   q:"Which of these is endogenous?",
+   opts:["The rent in Brunswick","The rent in Bath","The number of apartments",
+         "How much a renter values Brunswick"], right:0,
+   why:"Endogenous means the model determines it. Supply and demand together pin down "+
+       "the Brunswick rent; the other three are handed to the model from outside. The "+
+       "boundary is a choice, not a fact about the variables: over a longer horizon "+
+       "the number of apartments would become endogenous too." },
+ { tag:"Comparative statics", given:"200 new apartments are built.",
+   q:"What is the sign of &part;p*/&part;Q?",
+   opts:["Negative &mdash; rent falls","Positive &mdash; rent rises",
+         "Zero &mdash; rent is unchanged","It depends on the Bath rent"], right:0,
+   why:"More apartments means the vertical supply line sits further right, meeting the "+
+       "downward-sloping demand curve at a lower rent. The sign is what generalises; "+
+       "the exact size depends on how steep demand is." },
+ { tag:"Comparative statics", given:"100 apartments are added. Demand is as described: "+
+       "2,000 renters spread evenly over a $400 range.",
+   q:"By how much does the rent fall?",
+   opts:["$20","$2","$100","$0.20"], right:0,
+   why:"Each extra apartment takes 20 cents off the rent, so 100 of them take off $20. "+
+       "The 20 cents comes from the spread: $400 of reservation prices spread over "+
+       "2,000 renters is 20 cents per renter." },
+ { tag:"Comparative statics", given:"Rent in Bath rises from $100 to $140.",
+   q:"What happens in Brunswick?",
+   opts:["Rent rises by $40","Rent rises by less than $40","Rent falls by $40",
+         "Rent is unchanged &mdash; Bath is outside the model"], right:0,
+   why:"Every renter's reservation price rises by $40, because every one of them is "+
+       "measured against Bath. The whole demand curve lifts by $40, and with supply "+
+       "vertical the entire shift lands on the price. A better outside option is "+
+       "captured by the landlord, not the renter." },
+ { tag:"Rent control", given:"Rent is capped at $200. There are 1,000 apartments.",
+   q:"How many renters want an apartment and cannot get one?",
+   opts:["500","250","1,000","None &mdash; the cap clears the market"], right:0,
+   why:"At $200 the renters willing to pay that much number 1,500, and 1,000 "+
+       "apartments exist. The gap is 500. The difference from being out of "+
+       "equilibrium is that the price is not allowed to rise, so the shortage does "+
+       "not resolve itself." },
+ { tag:"Reservation price", given:"Your reservation price is $280. The rent settles at $300.",
+   q:"Where do you live?",
+   opts:["Bath","Brunswick","Brunswick, but you make a loss",
+         "It cannot be determined"], right:0,
+   why:"Your reservation price is the most you would pay. At $300 the rent is above "+
+       "it, so by your own ranking Bath is the better of the two. Nothing has gone "+
+       "wrong: 1,000 renters valued Brunswick more highly than you did, and there "+
+       "were exactly 1,000 apartments." },
+ { tag:"Supply", given:"1,000 landlords, nothing can be built this month, and an empty "+
+       "apartment earns nothing.",
+   q:"Why is the supply curve vertical?",
+   opts:["The quantity offered is the same at every rent",
+         "Landlords have agreed on a price",
+         "Every apartment is identical",
+         "Renters have no alternative"], right:0,
+   why:"Vertical means quantity does not respond to price. With nothing buildable and "+
+       "no alternative use, a landlord prefers any rent to an empty unit \u2014 so all "+
+       "1,000 are offered whatever the price. Identical apartments is a separate "+
+       "assumption: it is what lets a single price exist at all." },
+ { tag:"Equilibrium", given:"The rent sits at $300 and stays there.",
+   q:"What does calling this an equilibrium claim?",
+   opts:["No agent has an incentive to do anything differently",
+         "Everybody is better off than they would be otherwise",
+         "The outcome is the fairest one available",
+         "Supply and demand are equally steep"], right:0,
+   why:"Equilibrium is a statement about incentives, not about welfare. Nobody holds "+
+       "an empty apartment they would rather fill, and nobody is in Bath who would "+
+       "have paid the going rent. The 500 renters priced out are not better off for "+
+       "it; the model simply says nothing is pushing the price anywhere." },
+ { tag:"When models fail", given:"A fine for late pickups raised the number of late "+
+       "pickups, and removing it did not bring them back down.",
+   q:"Which detail most rules out &lsquo;the fine was too small&rsquo;?",
+   opts:["That lateness stayed high after the fine was removed",
+         "That the fine was introduced at several centres",
+         "That parents were told about the fine in advance",
+         "That the fine was charged monthly"], right:0,
+   why:"A fine that was merely too weak would leave behaviour roughly where it found "+
+       "it, and removing it would change nothing either. Lateness rising and then "+
+       "staying up says the fine altered what being late meant \u2014 a social "+
+       "obligation became a purchasable service, and the new understanding outlived "+
+       "the charge." },
+ { tag:"When models fail", given:"Job seekers given a wage-subsidy voucher were less "+
+       "likely to be hired than those without one.",
+   q:"What did the standard model leave out?",
+   opts:["That the voucher told the employer something as well as paying them",
+         "That firms do not respond to costs",
+         "That the subsidy was too small",
+         "That the workers did not want the jobs"], right:0,
+   why:"The model treated the voucher as a pure cut in the cost of one worker. It was "+
+       "also a signal: it identified its holder as someone the government classed as "+
+       "disadvantaged, which employers could screen on. The cost effect pushed one "+
+       "way, the information effect the other, and the second was larger." },
+ { tag:"Principles", given:"The two principles named in stage two.",
+   q:"Which statement is an equilibrium claim rather than an optimization claim?",
+   opts:["Rent adjusts until no apartment sits empty",
+         "A renter picks whichever of Brunswick and Bath she prefers",
+         "A landlord rents out rather than leave the unit empty",
+         "A consumer maximizes utility subject to a budget"], right:0,
+   why:"Optimization is about a single agent doing the best they can. Equilibrium is "+
+       "about the price that makes all those separate best responses consistent with "+
+       "one another. The other three are each one agent solving their own problem." },
+ { tag:"Big picture", given:"&lsquo;All models are wrong; some models are useful.&rsquo;",
+   q:"What is the working implication?",
+   opts:["Judge a model by whether its assumptions distort the question you are asking",
+         "Prefer whichever model has fewest assumptions",
+         "Treat any model with false assumptions as unusable",
+         "Add assumptions until the model matches the data"], right:0,
+   why:"Every assumption here is false \u2014 apartments are not identical and Bath is "+
+       "not a fixed outside option. That does not matter for the question the model "+
+       "was built to answer. It matters a great deal for others, such as who gets an "+
+       "apartment under rent control, which this model cannot see. The question comes "+
+       "first; the assumptions are judged against it." }
+];
+
+/* ===================== navigation and boot ===================== */
+var TITLES=["The map","What a model is","The market","Comparative statics","When models fail"];
+var visited={0:true}, current=0;
+function buildNav(){
+  var row=el("stagerow"); row.innerHTML="";
+  TITLES.forEach(function(t,i){
+    var b=document.createElement("button");
+    b.className="sbtn"; b.type="button";
+    b.innerHTML='<span class="n">'+(i+1)+'</span>'+t;
+    b.addEventListener("click",function(){ go(i); });
+    row.appendChild(b);
+  });
+  syncNav();
+}
+function syncNav(){
+  var row=el("stagerow");
+  Array.prototype.forEach.call(row.children,function(b,i){
+    b.setAttribute("aria-current", i===current?"true":"false");
+    if(visited[i]&&i!==current) b.classList.add("done"); else b.classList.remove("done");
+  });
+}
+function go(i){
+  current=i; visited[i]=true;
+  for(var k=0;k<TITLES.length;k++) el("st"+k).classList.toggle("on",k===i);
+  syncNav(); window.scrollTo({top:0,behavior:"smooth"}); redrawAll();
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-go]"),function(b){
+  b.addEventListener("click",function(){ go(+b.getAttribute("data-go")); });
+});
+function redrawAll(){
+  if(p3){ p3.resize(); draw3(); }
+  if(p4){ p4.resize(); draw4(); }
+}
+var booted=false;
+/* ===================== video (Panopto, click to load) =====================
+   To add a recording: open the video in Panopto, set "Who can access this
+   video" to Public (unlisted), click Embed, and copy the id out of the embed
+   code's src. Paste it into that card's data-pid and nothing else changes.
+   A card with no id renders as "Recording to come" rather than a dead player. */
+var PANOPTO = "https://bowdoin.hosted.panopto.com/Panopto/Pages/Embed.aspx";
+function buildVideos(){
+  Array.prototype.forEach.call(document.querySelectorAll(".vid"),function(box){
+    if(box.getAttribute("data-built")) return;
+    box.setAttribute("data-built","1");
+    var at=function(n){ return box.getAttribute(n)||""; };
+    var pid=at("data-pid").trim();
+    var top=document.createElement("div"); top.className="vtop";
+    top.innerHTML='<span class="vkind">'+(at("data-kind")||"Video")+'</span>'+
+      '<span class="vmeta"><h4>'+at("data-title")+'</h4>'+
+      (at("data-note")?'<p>'+at("data-note")+'</p>':'')+'</span>'+
+      (at("data-len")?'<span class="vlen">'+at("data-len")+'</span>':'');
+    box.appendChild(top);
+    if(!/^[0-9a-fA-F-]{30,}$/.test(pid)){
+      var soon=document.createElement("div");
+      soon.className="vsoon"; soon.textContent="Recording to come.";
+      box.appendChild(soon); return;
+    }
+    var btn=document.createElement("button");
+    btn.type="button"; btn.className="vplay";
+    btn.innerHTML='<span class="tri" aria-hidden="true">&#9654;</span>Play the video';
+    btn.setAttribute("aria-label","Play the video: "+(at("data-title")||"lecture video"));
+    btn.addEventListener("click",function(){
+      var wrap=document.createElement("div"); wrap.className="vframe";
+      var fr=document.createElement("iframe");
+      fr.src=PANOPTO+"?id="+encodeURIComponent(pid)+
+        "&autoplay=true&offerviewer=true&showtitle=false&showbrand=false"+
+        "&captions=true&interactivity=all";
+      fr.setAttribute("title",at("data-title")||"Lecture video");
+      fr.setAttribute("allow","autoplay; fullscreen");
+      fr.setAttribute("allowfullscreen","");
+      wrap.appendChild(fr);
+      btn.parentNode.replaceChild(wrap,btn);
+    });
+    box.appendChild(btn);
+  });
+}
+function boot(){
+  if(booted) return; booted=true;
+  p3=new Plot(el("c3"),Object.assign({},AX,{h:380}));
+  p4=new Plot(el("c4"),Object.assign({},AX,{h:380}));
+
+  el("sres").addEventListener("input",draw3);
+  el("sq").addEventListener("input",draw4);
+  el("sb").addEventListener("input",draw4);
+
+  var presets=document.querySelectorAll("[data-cs]");
+  Array.prototype.forEach.call(presets,function(b){
+    b.addEventListener("click",function(){
+      var v=CS[b.getAttribute("data-cs")];
+      el("sq").value=v[0]; el("sb").value=v[1];
+      Array.prototype.forEach.call(presets,function(o){
+        o.classList.toggle("solid",o===b); });
+      draw4();
+    });
+  });
+
+  buildSorter();
+  el("sortreset").addEventListener("click",buildSorter);
+
+  var quiz=new Quiz("probs",P_MAIN,{});
+  el("resetp").addEventListener("click",function(){
+    quiz.answered={}; quiz.build();
+    el("scorebar").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+
+  buildVideos();
+  buildNav(); redrawAll();
+}
+var rt;
+window.addEventListener("resize",function(){ clearTimeout(rt); rt=setTimeout(redrawAll,120); });
+if(window.matchMedia){
+  var mq=window.matchMedia("(prefers-color-scheme:dark)");
+  if(mq.addEventListener) mq.addEventListener("change",redrawAll);
+}
+document.addEventListener("DOMContentLoaded",boot);
+if(document.readyState!=="loading") boot();
+</script>
+</body>
+</html>
