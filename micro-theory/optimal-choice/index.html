@@ -1458,7 +1458,7 @@ function buildVideos(){
       var fr=document.createElement("iframe");
       fr.src=PANOPTO+"?id="+encodeURIComponent(pid)+
         "&autoplay=true&offerviewer=true&showtitle=false&showbrand=false"+
-        "&captions=false&interactivity=all";
+        "&captions=true&interactivity=all";
       fr.setAttribute("title",at("data-title")||"Lecture video");
       fr.setAttribute("allow","autoplay; fullscreen");
       fr.setAttribute("allowfullscreen","");

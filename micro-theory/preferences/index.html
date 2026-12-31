@@ -229,9 +229,9 @@ table.rel td:first-child{font-family:var(--serif);font-size:1.05rem;white-space:
   <p class="lede">Three symbols, four assumptions. Nothing is measured; everything
   is ranked.</p>
 
-  <div class="vid" data-pid=""
-       data-kind="Core concept" data-len="~10 min"
-       data-title="Preferences and indifference curves"
+  <div class="vid" data-pid="a8bc4827-3e37-495d-badd-b07400014d4c"
+       data-kind="Core concept"
+       data-title="Indifference curves"
        data-note="The lecture version of this material, if you would rather watch it first."></div>
 
   <p>A preference relation does one job: given any two bundles, it says which the
@@ -1300,7 +1300,7 @@ function buildVideos(){
       var fr=document.createElement("iframe");
       fr.src=PANOPTO+"?id="+encodeURIComponent(pid)+
         "&autoplay=true&offerviewer=true&showtitle=false&showbrand=false"+
-        "&captions=false&interactivity=all";
+        "&captions=true&interactivity=all";
       fr.setAttribute("title",at("data-title")||"Lecture video");
       fr.setAttribute("allow","autoplay; fullscreen");
       fr.setAttribute("allowfullscreen","");
