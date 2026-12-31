@@ -54,6 +54,29 @@
   color:var(--accent);flex:0 0 auto;margin-top:3px}
 
 .mt-note{max-width:72ch;color:var(--muted);font-size:.95rem}
+
+/* course map: the same diagram as the Lec 1 module, three across */
+.map3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:900px;margin:30px 0 8px}
+.mapcol{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:.85rem .8rem}
+.mapcol h3{margin:0 0 .6rem;font-family:var(--serif);font-size:.95rem;font-weight:600;
+  text-align:center;color:var(--accent)}
+.node{display:flex;align-items:baseline;justify-content:space-between;gap:.45rem;
+  padding:.42rem .55rem;border:1px solid var(--line);border-radius:7px;margin-bottom:.35rem;
+  background:var(--bg);text-decoration:none;color:var(--text);font-size:.88rem;
+  transition:background .12s,border-color .12s}
+.node:last-of-type{margin-bottom:0}
+a.node:hover{background:var(--accent-soft);border-color:var(--accent)}
+a.node .nt{font-weight:500}
+.node .nt{line-height:1.3}
+.node .nl{flex:0 0 auto;font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--muted);background:var(--chip);border-radius:999px;padding:.14rem .45rem}
+a.node .nl{color:var(--accent);background:var(--accent-soft)}
+.node.off{color:var(--muted);border-style:dashed;background:transparent}
+.map3 .subnodes{margin:.55rem 0 0;text-align:center;font-size:.76rem;color:var(--muted);
+  font-family:var(--serif);line-height:1.5}
+.mapcap{color:var(--muted);font-size:.9rem;max-width:72ch;margin:.2rem 0 0}
+@media(max-width:760px){ .map3{grid-template-columns:1fr;max-width:none} }
 @media(max-width:640px){
   .topic>summary{padding:15px 16px;flex-wrap:wrap}
   .topic .t-meta{flex-basis:100%;order:3}
@@ -111,8 +134,35 @@
     reliably get stuck rather than around a full retelling of the textbook.</p>
   </div>
 
-  <section style="margin-top:44px">
-    <h2>Modules</h2>
+  <div class="map3">
+    <div class="mapcol">
+      <h3>Consumer theory</h3>
+      <a class="node" href="preferences/"><span class="nt">Preferences</span><span class="nl">Lec 2</span></a>
+      <a class="node" href="partial-derivatives/"><span class="nt">Utility</span><span class="nl">Lec 3</span></a>
+      <a class="node" href="optimal-choice/"><span class="nt">Utility maximization</span><span class="nl">Lec 4</span></a>
+      <a class="node" href="three-ways/"><span class="nt">Demand</span><span class="nl">Lec 5</span></a>
+    </div>
+    <div class="mapcol">
+      <h3>Producer theory</h3>
+      <span class="node off"><span class="nt">Technology</span><span class="nl">to come</span></span>
+      <span class="node off"><span class="nt">Costs</span><span class="nl">to come</span></span>
+      <span class="node off"><span class="nt">Profit max. / cost min.</span><span class="nl">to come</span></span>
+      <span class="node off"><span class="nt">Supply</span><span class="nl">to come</span></span>
+    </div>
+    <div class="mapcol">
+      <h3>Markets</h3>
+      <span class="node off"><span class="nt">Competitive markets</span><span class="nl">to come</span></span>
+      <span class="node off"><span class="nt">Monopoly / game theory</span><span class="nl">to come</span></span>
+      <span class="node off"><span class="nt">Market failure</span><span class="nl">to come</span></span>
+      <p class="subnodes">uncertainty &middot; externalities &middot; behavioral economics</p>
+    </div>
+  </div>
+  <p class="mapcap">Consumer theory and producer theory are built separately, then meet
+  in markets. Each topic becomes a link as its module appears; the
+  <a href="models/">Lecture 1 module</a> walks through the same map.</p>
+
+  <section style="margin-top:40px">
+    <h2>Introduction</h2>
 
     <details class="topic" id="models" open>
       <summary>
@@ -149,6 +199,11 @@
       </div>
     </details>
 
+
+  </section>
+
+  <section style="margin-top:40px">
+    <h2>Consumer theory</h2>
 
     <details class="topic" id="preferences">
       <summary>
@@ -340,6 +395,12 @@
              data-title="An intertemporal choice problem, worked"></div>
       </div>
     </details>
+  </section>
+
+  <section style="margin-top:40px">
+    <h2>Producer theory</h2>
+    <p class="mt-note">Technology, costs, profit maximization and cost minimization,
+    and the supply curve. Modules to come as the course reaches them.</p>
   </section>
 
   <section style="margin-top:44px">
