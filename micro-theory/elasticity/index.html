@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demand, Engel Curves and Elasticity — Interactive Tool</title>
+<meta name="claude:search" content="An interactive teaching tool for intermediate microeconomics, on elasticity. It starts from intuition — two goods with the same starting point responding very differently to the same price rise — and what makes a good responsive: close substitutes, budget share and time to adjust. Shows why the slope of a demand curve is the wrong measure, since it carries units and stays constant along a straight line while responsiveness does not. Covers price elasticity, elastic, inelastic and unit elastic demand, the link between elasticity and revenue, and income elasticity with luxury, necessity, normal and inferior goods. Also called an elasticity explainer or a price elasticity of demand tool.">
+<meta name="description" content="An interactive, self-paced tool for intermediate microeconomics: price elasticity of demand, why the slope is the wrong measure, elasticity and revenue, and income elasticity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --text:#1d2329; --muted:#5d6670; --line:#e4e1da;
+  --accent:#23446b; --accent-soft:#e7edf4; --chip:#f1efe9;
+  --serif:"Source Serif 4",Georgia,serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --radius:10px; --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.05);
+  --gx:#b4561f; --gy:#1f6f66; --ok:#1f6f45; --no:#9c2d2d;
+  --grid:#eceae4;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14171b;--surface:#1c2026;--text:#e6e8eb;--muted:#9aa3ad;--line:#2c3239;
+    --accent:#8fb4e0;--accent-soft:#1f2a37;--chip:#232830;--shadow:none;
+    --gx:#e8955d;--gy:#63bdb0;--ok:#6cc08d;--no:#e08a8a;--grid:#262c33;}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.25;margin:0}
+a{color:var(--accent)}
+.wrap{max-width:880px;margin:0 auto;padding:0 1.1rem}
+header.top{border-bottom:1px solid var(--line);background:var(--surface)}
+header.top .wrap{padding-top:1.6rem;padding-bottom:1.4rem}
+h1{font-size:1.55rem;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:.45rem 0 0;font-size:.97rem;max-width:62ch}
+.crumb{font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);
+  font-weight:600;margin-bottom:.5rem}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--accent)}
+nav.stages{position:sticky;top:0;z-index:20;background:var(--bg);
+  border-bottom:1px solid var(--line);margin-bottom:1.6rem}
+.stagerow{display:flex;gap:.4rem;overflow-x:auto;padding:.6rem 1.1rem;
+  max-width:880px;margin:0 auto;scrollbar-width:none}
+.stagerow::-webkit-scrollbar{display:none}
+.sbtn{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);
+  color:var(--muted);border-radius:999px;padding:.34rem .78rem;font-size:.84rem;
+  font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap;
+  display:flex;align-items:center;gap:.4rem;transition:.15s}
+.sbtn:hover{border-color:var(--accent);color:var(--text)}
+.sbtn .n{display:inline-flex;align-items:center;justify-content:center;
+  width:1.15rem;height:1.15rem;border-radius:50%;background:var(--chip);
+  font-size:.7rem;font-weight:600;color:var(--muted)}
+.sbtn[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sbtn[aria-current="true"] .n{background:rgba(255,255,255,.25);color:#fff}
+.sbtn.done .n{background:var(--ok);color:#fff}
+.sbtn[aria-current="true"].done .n{background:rgba(255,255,255,.3);color:#fff}
+.stage{display:none;animation:fade .25s ease}
+.stage.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font-size:1.3rem;margin-bottom:.5rem}
+.lede{color:var(--muted);margin:.4rem 0 1.3rem;max-width:64ch}
+p{margin:.9rem 0;max-width:64ch}
+.sechead{font-family:var(--serif);font-size:1.1rem;font-weight:600;
+  margin:2.2rem 0 .2rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.sechead.plain{border-top:none;padding-top:0;margin-top:1.8rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:1.1rem;margin:1.2rem 0}
+.card h3{font-size:1.02rem;margin-bottom:.5rem}
+.card .cap{margin-top:0;font-size:.92rem;color:var(--muted)}
+.figwrap{position:relative;width:100%}
+canvas{display:block;width:100%;border-radius:8px;touch-action:pan-y}
+canvas.grab{cursor:grab;touch-action:none}
+canvas.grab:active{cursor:grabbing}
+.ctrls{display:flex;flex-direction:column;gap:.75rem;margin-top:.9rem;
+  padding-top:.9rem;border-top:1px solid var(--line)}
+.ctrl{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem}
+.ctrl label{font-size:.88rem;font-weight:500;white-space:nowrap}
+.ctrl .val{font-variant-numeric:tabular-nums;font-size:.88rem;font-weight:600;
+  min-width:3.2rem;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;
+  background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--line);border-radius:2px}
+input[type=range]::-moz-range-track{height:4px;background:var(--line);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;
+  border-radius:50%;background:var(--accent);margin-top:-6.5px;border:2px solid var(--surface);
+  box-shadow:0 1px 3px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;
+  background:var(--accent);border:2px solid var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.ctrl.cx input[type=range]::-webkit-slider-thumb{background:var(--gx)}
+.ctrl.cx input[type=range]::-moz-range-thumb{background:var(--gx)}
+.ctrl.cy input[type=range]::-webkit-slider-thumb{background:var(--gy)}
+.ctrl.cy input[type=range]::-moz-range-thumb{background:var(--gy)}
+.ctrl.cx label,.ctrl.cx .val{color:var(--gx)}
+.ctrl.cy label,.ctrl.cy .val{color:var(--gy)}
+.math{font-family:var(--serif);font-size:1.02rem;line-height:1.9}
+.readout{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 0}
+.rbox{flex:1 1 150px;border:1px solid var(--line);border-radius:8px;padding:.6rem .75rem;
+  background:var(--bg)}
+.rbox .k{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);font-weight:600;display:block;margin-bottom:.15rem}
+.rbox .v{font-family:var(--serif);font-size:1.12rem;font-weight:600;
+  font-variant-numeric:tabular-nums}
+.rbox .f{font-size:.76rem;color:var(--muted);font-family:var(--serif);margin-top:.1rem}
+.rbox.bx{border-left:3px solid var(--gx)} .rbox.bx .v{color:var(--gx)}
+.rbox.by{border-left:3px solid var(--gy)} .rbox.by .v{color:var(--gy)}
+.rbox.ba{border-left:3px solid var(--accent)} .rbox.ba .v{color:var(--accent)}
+.rbox.wide{flex:1 1 100%}
+.verdictbar{margin:.9rem 0 0;padding:.65rem .85rem;border-radius:8px;font-size:.93rem;
+  background:var(--accent-soft);border:1px solid var(--line)}
+.verdictbar strong{font-family:var(--serif)}
+.predict{background:var(--accent-soft);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1rem 1.1rem;margin:1.3rem 0}
+.predict .q{font-family:var(--serif);font-size:1.04rem;font-weight:600;margin-bottom:.2rem}
+.predict .hint{font-size:.87rem;color:var(--muted);margin:.25rem 0 .8rem}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opt{border:1px solid var(--line);background:var(--surface);color:var(--text);
+  border-radius:999px;padding:.42rem .95rem;font-size:.89rem;font-weight:500;
+  cursor:pointer;font-family:inherit;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.opt.wrong{background:var(--no);border-color:var(--no);color:#fff;opacity:1}
+.fb{margin-top:.85rem;padding-top:.8rem;border-top:1px solid var(--line);
+  font-size:.93rem;display:none}
+.fb.on{display:block}
+.fb .verdict{font-weight:600;font-family:var(--serif);font-size:1rem}
+.fb .verdict.y{color:var(--ok)} .fb .verdict.n{color:var(--no)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);
+  border-radius:8px;padding:.45rem .9rem;font-size:.88rem;font-weight:500;
+  cursor:pointer;font-family:inherit;transition:.15s}
+.btn:hover{border-color:var(--accent)}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.solid:hover{opacity:.9}
+.btnrow{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;
+  margin:2.2rem 0 1rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.key{border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1.2rem 0}
+.key strong{font-family:var(--serif)}
+.key p{margin:.3rem 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.82rem;color:var(--muted);
+  margin-top:.6rem}
+.legend span{display:flex;align-items:center;gap:.35rem}
+.sw{width:15px;height:3px;border-radius:2px;display:inline-block}
+.prob{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+  padding:1rem 1.1rem;margin:.9rem 0;box-shadow:var(--shadow)}
+.prob .tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;
+  color:var(--muted);font-weight:600}
+.prob .qt{font-family:var(--serif);font-size:1.04rem;margin:.35rem 0 .3rem}
+.prob .given{font-family:var(--serif);color:var(--muted);font-size:.95rem;margin-bottom:.75rem}
+.score{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;
+  background:var(--chip);border-radius:var(--radius);padding:.7rem 1rem;margin:1.2rem 0}
+.score .big{font-family:var(--serif);font-weight:600;font-size:1.1rem}
+.miniscore{font-size:.85rem;color:var(--muted);margin:.7rem 0 0;font-weight:500}
+footer.site{border-top:1px solid var(--line);margin-top:3rem;background:var(--surface)}
+footer.site .wrap{padding:1.4rem 1.1rem;font-size:.85rem;color:var(--muted)}
+footer.site p{margin:.3rem 0;max-width:none}
+sup{font-size:.72em}
+.nowrap{white-space:nowrap}
+.prefrow{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .9rem}
+</style>
+<style>
+/* extras for this module */
+.relrow{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .9rem}
+.rbox .f{display:block}   /* base sheet leaves it inline, so it runs into .v */
+.twoup{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.twoup .cap{margin-top:.45rem}
+
+/* a displayed line of algebra */
+.mathline{font-family:var(--serif);font-size:1.12rem;text-align:center;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:.85rem 1rem;margin:1.1rem 0}
+.key .mathline{background:var(--bg);margin:.7rem 0 .55rem;font-size:1.05rem}
+
+/* the three-row road map */
+.roadmap{display:grid;gap:.5rem}
+.rm{display:grid;grid-template-columns:auto 1fr auto;gap:.4rem .9rem;align-items:baseline;
+  padding:.65rem .8rem;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.rm .rmd{font-family:var(--serif);font-size:1.02rem;font-weight:600;color:var(--accent);
+  white-space:nowrap}
+.rm .rmq{font-size:.93rem}
+.rm .rmc{font-size:.84rem;font-weight:500;color:var(--accent);background:var(--accent-soft);
+  border-radius:999px;padding:.18rem .6rem;white-space:nowrap}
+.rm .rmw{grid-column:2 / -1;font-size:.84rem;color:var(--muted);font-family:var(--serif)}
+.rm.off{border-style:dashed;opacity:.72}
+.rm.off .rmd,.rm.off .rmc{color:var(--muted)}
+.rm.off .rmc{background:var(--chip)}
+@media (max-width:620px){
+  .twoup{grid-template-columns:1fr}
+  .rm{grid-template-columns:1fr;gap:.25rem}
+  .rm .rmc{justify-self:start}
+  .rm .rmw{grid-column:1}
+}
+
+
+/* ---- video: click to load. Nothing is requested from Panopto until the
+   viewer presses play, so the page stays fast and no third party is told
+   about a visit to a page that merely mentions a video. ---- */
+.vid{margin:1.3rem 0;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.vid .vtop{display:flex;gap:.85rem;align-items:flex-start;padding:.95rem 1.05rem}
+.vid .vkind{flex:0 0 auto;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);background:var(--chip);border-radius:999px;padding:.24rem .62rem;
+  margin-top:.18rem;white-space:nowrap}
+.vid .vmeta{flex:1 1 auto;min-width:0}
+.vid .vmeta h4{margin:0;font-family:var(--serif);font-size:1.02rem;font-weight:600;line-height:1.3}
+.vid .vmeta p{margin:.28rem 0 0;font-size:.89rem;color:var(--muted);max-width:none}
+.vid .vlen{flex:0 0 auto;font-size:.82rem;color:var(--muted);margin-top:.3rem;white-space:nowrap}
+.vplay{display:block;width:100%;border:0;border-top:1px solid var(--line);
+  background:var(--accent-soft);color:var(--accent);cursor:pointer;font:inherit;
+  font-size:.92rem;font-weight:500;padding:.78rem 1rem;text-align:center}
+.vplay:hover{filter:brightness(.97)}
+.vplay:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.vplay .tri{display:inline-block;margin-right:.45rem;transform:translateY(1px)}
+.vframe{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vsoon{border-top:1px solid var(--line);padding:.78rem 1rem;text-align:center;
+  font-size:.89rem;color:var(--muted);background:var(--chip)}
+@media (max-width:560px){
+  .vid .vtop{flex-wrap:wrap}
+  .vid .vlen{margin-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="crumb"><a href="../">Micro Theory</a> &middot; Econ 2555 &middot; Lecture 8</div>
+    <h1>Elasticity</h1>
+    <p class="sub">How much does quantity actually move when a price moves, or an
+    income does? A single number that survives a change of units, answers a
+    seller's question, and sorts goods into kinds. Five stages, ending in twelve
+    practice problems.</p>
+  </div>
+</header>
+
+<nav class="stages" aria-label="Sections">
+  <div class="stagerow" id="stagerow"></div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ STAGE 1: intuition ============ -->
+<section class="stage on" id="st0" aria-labelledby="h0">
+  <h2 id="h0">Some goods you give up easily</h2>
+  <p class="lede">No formula on this page. The aim is to see that responsiveness is a
+  real and visible difference between goods, before trying to put a number on it.</p>
+
+  <div class="vid" data-pid=""
+       data-kind="Core concept"
+       data-title="Elasticity"
+       data-note="The lecture version of this material, if you would rather watch it first."></div>
+
+  <p>The price of insulin goes up a dollar. The price of one particular brand of
+  breakfast cereal goes up a dollar. In both cases something costs more than it did
+  yesterday, and in both cases the demand curve slopes down, so less is bought. But
+  nobody would expect the two to behave the same way.</p>
+
+  <p>The cereal has close substitutes sitting on the same shelf, so a shopper can
+  switch and barely notice. Insulin does not, so most of the quantity survives the
+  price rise. That difference has a name and a number, and the number turns out to
+  matter for anyone setting a price or a tax.</p>
+
+  <div class="card">
+    <h3>Two goods, the same starting point</h3>
+    <p class="cap">Both curves pass through 30 units at $3. Raise the price and watch
+    how differently they respond.</p>
+    <div class="ctrls">
+      <div class="ctrl cx"><label for="sp0">price</label>
+        <input type="range" id="sp0" min="3" max="4.5" step="0.1" value="3">
+        <span class="val" id="vp0">$3.00</span></div>
+    </div>
+    <div class="figwrap"><canvas id="cI" height="360"></canvas></div>
+    <div class="readout">
+      <div class="rbox bx"><span class="k">Responsive good</span>
+        <span class="v" id="rir">30.0</span><span class="f" id="rirf">no change yet</span></div>
+      <div class="rbox by"><span class="k">Unresponsive good</span>
+        <span class="v" id="riu">30.0</span><span class="f" id="riuf">no change yet</span></div>
+    </div>
+  </div>
+
+  <p>At $4 one of them has lost two-thirds of its sales and the other has lost almost
+  nothing. Same starting point, same price rise, and the curves were never hiding
+  anything: the steep one simply does not move much, and the flat one does.</p>
+
+  <h3 class="sechead">What makes a good responsive</h3>
+  <p>The question worth sitting with before the algebra arrives is what puts a good on
+  one curve rather than the other.</p>
+
+  <p><strong>Close substitutes</strong> are the main thing. The narrower the
+  definition of the good, the more responsive it is: demand for one café's coffee is
+  far more responsive than demand for coffee, which is in turn more responsive than
+  demand for hot drinks. Each widening removes somewhere to switch to.</p>
+
+  <p><strong>How big a share of the budget it is</strong> matters too &mdash; a price
+  rise in something you barely spend on is easy to absorb &mdash; and so does
+  <strong>how long you have to adjust</strong>. Heating oil is unresponsive this week
+  and much more responsive over five years, once people can change their boiler.</p>
+
+  <div class="predict" data-q="q0">
+    <div class="q">Predict before going on.</div>
+    <p class="hint">Which of these should be the <em>most</em> responsive to its own
+    price?</p>
+    <div class="opts">
+      <button class="opt" data-a="0">Petrol, next week</button>
+      <button class="opt" data-a="1">One supermarket's own-brand pasta</button>
+      <button class="opt" data-a="2">Electricity for a household</button>
+    </div>
+    <div class="fb" id="fb-q0"></div>
+  </div>
+
+  <div class="pager">
+    <span></span><button class="btn solid" data-go="1">Next: putting a number on it &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 2: measuring it ============ -->
+<section class="stage" id="st1" aria-labelledby="h1">
+  <h2 id="h1">Why the slope will not do</h2>
+  <p class="lede">The obvious measure fails twice, and the second failure is the one
+  that matters.</p>
+
+  <p>The steep curve and the flat curve differ in slope, so the slope looks like the
+  measure we want. It is not, for two reasons.</p>
+
+  <h3 class="sechead">It depends on the units</h3>
+  <p>Measure coffee in cups and the slope is one number; measure exactly the same
+  behaviour in litres and it is another. Nothing about the consumer changed, only the
+  bookkeeping. Worse, you cannot compare across goods at all &mdash; a slope in
+  cups-per-dollar and a slope in cars-per-dollar are not on the same scale and never
+  will be. Any measure that changes when you switch from ounces to grams is telling
+  you about your ruler rather than about the world.</p>
+
+  <h3 class="sechead">And a constant slope can hide a changing response</h3>
+  <p>This is the serious objection. Take a demand curve that is a straight line, so
+  its slope is literally the same number at every point, and walk along it.</p>
+
+  <div class="card">
+    <h3>One slope, every elasticity</h3>
+    <p class="cap">Demand is x<sub>1</sub> = 60 &minus; 10p<sub>1</sub>. The slope is
+    &minus;10 at every point on it. The shaded wedge shows what a $1 price rise costs
+    you in quantity, from wherever you are standing.</p>
+    <div class="ctrls">
+      <div class="ctrl cx"><label for="sp1">p<sub>1</sub></label>
+        <input type="range" id="sp1" min="0.5" max="5" step="0.1" value="1">
+        <span class="val" id="vp1">1.0</span></div>
+    </div>
+    <div class="figwrap"><canvas id="cS" height="360"></canvas></div>
+    <div class="readout">
+      <div class="rbox"><span class="k">Slope</span>
+        <span class="v">&minus;10</span><span class="f">the same everywhere</span></div>
+      <div class="rbox bx"><span class="k">A $1 rise costs</span>
+        <span class="v">10 units</span><span class="f">also the same everywhere</span></div>
+      <div class="rbox by"><span class="k">as a share of sales</span>
+        <span class="v" id="rsh">&mdash;</span><span class="f" id="rshf">&nbsp;</span></div>
+    </div>
+  </div>
+
+  <p>The slope and the units lost never change. What changes is what those ten units
+  <em>are</em>: near the bottom of the curve you are selling 50 and losing ten of them
+  hardly registers; near the top you are selling 10 and losing ten of them wipes you
+  out. Responsiveness depends on where you are standing, and the slope cannot see
+  that.</p>
+
+  <div class="key">
+    <strong>Price elasticity of demand</strong>
+    <p>The percentage change in quantity divided by the percentage change in price.
+    Percentages carry no units, so the ratio carries none either &mdash; which is
+    exactly what fixes both problems at once.</p>
+    <div class="mathline">&epsilon; = (&part;x<sub>1</sub>/&part;p<sub>1</sub>)
+      &middot; (p<sub>1</sub> / x<sub>1</sub>)</div>
+    <p>It is the slope, rescaled by where you are on the curve. The second factor is
+    what the slope was missing.</p>
+  </div>
+
+  <p>Demand slopes down, so &epsilon; is normally negative, and it is the absolute
+  value that gets the name: above 1 is <strong>elastic</strong>, below 1 is
+  <strong>inelastic</strong>, and exactly 1 is <strong>unit elastic</strong>.</p>
+
+  <div class="pager">
+    <button class="btn" data-go="0">&larr; Back</button>
+    <button class="btn solid" data-go="2">Next: reading it off a curve &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 3: elasticity and revenue ============ -->
+<section class="stage" id="st2" aria-labelledby="h2b">
+  <h2 id="h2b">Elasticity and revenue</h2>
+  <p class="lede">Where the number earns its keep: it answers whether to raise the
+  price or cut it.</p>
+
+  <p>Revenue is price times quantity, which is the area of the rectangle under the
+  point on the demand curve. Raising the price makes the rectangle taller and
+  narrower. Whether the area grows or shrinks is exactly the question elasticity
+  answers.</p>
+
+  <div class="card">
+    <h3>Drag the price and watch the area</h3>
+    <div class="relrow">
+      <button class="btn solid" data-dem="lin">Straight-line demand</button>
+      <button class="btn" data-dem="cd">Cobb&ndash;Douglas demand</button>
+    </div>
+    <div class="ctrls">
+      <div class="ctrl cx"><label for="sp2">p<sub>1</sub></label>
+        <input type="range" id="sp2" min="0.5" max="5" step="0.1" value="1.5">
+        <span class="val" id="vp2">1.5</span></div>
+    </div>
+    <div class="figwrap"><canvas id="cE" height="360"></canvas></div>
+    <p class="cap">The shaded rectangle is revenue.</p>
+    <div class="readout">
+      <div class="rbox bx"><span class="k">Elasticity</span>
+        <span class="v" id="reelas">&mdash;</span><span class="f" id="reelasf">&nbsp;</span></div>
+      <div class="rbox by"><span class="k">Revenue</span>
+        <span class="v" id="rerev">&mdash;</span><span class="f">p<sub>1</sub> &times; x<sub>1</sub></span></div>
+      <div class="rbox wide"><span class="k">So a price rise would</span>
+        <span class="v" id="readv" style="font-size:1rem">&mdash;</span></div>
+    </div>
+  </div>
+
+  <p>On the straight line the area climbs, peaks, and falls again &mdash; and it peaks
+  at exactly the point where elasticity passes through &minus;1. That is not a
+  coincidence, and the reason is in the definition.</p>
+
+  <p>Where demand is <strong>elastic</strong>, a 1% price cut brings more than 1% extra
+  quantity, so the two together raise revenue: cutting is worth it. Where demand is
+  <strong>inelastic</strong> the reverse holds and raising is worth it. At unit
+  elasticity the two effects exactly cancel, which is the top of the hill. A seller
+  asking &ldquo;should I change my price?&rdquo; is really asking which side of
+  &minus;1 they are on.</p>
+
+  <p>Now switch to the Cobb&ndash;Douglas curve from the demand module. Its elasticity
+  is &minus;1 <em>everywhere</em> &mdash; not at one point but along the whole curve
+  &mdash; so revenue never moves off $60 whatever is charged. The rectangle changes
+  shape and keeps its area.</p>
+
+  <p>That is the same fact you met as an accounting identity in the last module:
+  p<sub>1</sub>x<sub>1</sub>* = p<sub>1</sub> &middot; m/(2p<sub>1</sub>) = m/2,
+  with the price cancelling out. Constant spending and unit elasticity are two
+  descriptions of one thing.</p>
+
+  <div class="predict" data-q="q1">
+    <div class="q">A seller's question.</div>
+    <p class="hint">On the straight line you are charging p<sub>1</sub> = 4.5, where
+    demand is elastic. You want more revenue.</p>
+    <div class="opts">
+      <button class="opt" data-a="0">Raise the price &mdash; each unit earns more</button>
+      <button class="opt" data-a="1">Cut the price &mdash; quantity rises proportionally more</button>
+      <button class="opt" data-a="2">Neither &mdash; revenue does not depend on price</button>
+    </div>
+    <div class="fb" id="fb-q1"></div>
+  </div>
+
+  <div class="pager">
+    <button class="btn" data-go="1">&larr; Back</button>
+    <button class="btn solid" data-go="3">Next: income elasticity &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 4: income elasticity ============ -->
+<section class="stage" id="st3" aria-labelledby="h3">
+  <h2 id="h3">Income elasticity</h2>
+  <p class="lede">The same rescaling, applied to the other derivative.</p>
+
+  <p>Nothing about the construction was specific to price. The Engel curve in the
+  demand module had a slope too, and that slope had the same two problems: it carried
+  units, and it said nothing about where on the curve you were standing. The fix is
+  the same fix.</p>
+
+  <div class="key">
+    <strong>Income elasticity of demand</strong>
+    <p>The percentage change in quantity divided by the percentage change in income.</p>
+    <div class="mathline">&eta; = (&part;x<sub>1</sub>/&part;m) &middot; (m / x<sub>1</sub>)</div>
+    <p>Unlike &epsilon;, this one is not normally negative, and its sign is itself a
+    classification.</p>
+  </div>
+
+  <div class="card">
+    <h3>Three goods, three shapes</h3>
+    <p class="cap">Each Engel curve passes through 10 units at an income of $80.
+    Drag income and watch which way each quantity goes.</p>
+    <div class="ctrls">
+      <div class="ctrl cy"><label for="sm">income</label>
+        <input type="range" id="sm" min="40" max="160" step="4" value="80">
+        <span class="val" id="vm">$80</span></div>
+    </div>
+    <div class="figwrap"><canvas id="cN" height="360"></canvas></div>
+    <div class="readout">
+      <div class="rbox bx"><span class="k">Luxury</span>
+        <span class="v" id="rnl">10.0</span><span class="f">&eta; = 2</span></div>
+      <div class="rbox ba"><span class="k">Necessity</span>
+        <span class="v" id="rnn">10.0</span><span class="f">&eta; = 0.5</span></div>
+      <div class="rbox by"><span class="k">Inferior</span>
+        <span class="v" id="rni">10.0</span><span class="f">&eta; = &minus;0.5</span></div>
+    </div>
+  </div>
+
+  <p>The three curves divide at two places rather than one. <strong>Zero</strong>
+  separates goods you buy more of as you get richer from goods you buy less of:
+  positive is <strong>normal</strong>, negative is <strong>inferior</strong>. Bus
+  travel, instant noodles and second-hand clothes are the usual examples of the
+  second &mdash; not bad goods, just ones people substitute away from as soon as they
+  can afford to.</p>
+
+  <p><strong>One</strong> separates the normal goods into two kinds. Above 1 the
+  quantity grows faster than income, so the good takes a growing share of a growing
+  budget: a <strong>luxury</strong>. Between 0 and 1 it takes a shrinking share: a
+  <strong>necessity</strong>. Food in aggregate is the classic necessity, which is
+  why the share of income spent on it falls as countries get richer.</p>
+
+  <p>None of these are permanent labels. A good can be normal at low incomes and
+  inferior at higher ones, which is what an Engel curve that bends back on itself is
+  showing you.</p>
+
+  <h3 class="sechead">Where our consumer sits</h3>
+  <p>For the Cobb&ndash;Douglas consumer of the last two modules, &eta; = 1 exactly,
+  for both goods. That is the 50% budget share that never moved however rich she got
+  &mdash; sitting precisely on the line between luxury and necessity, just as her
+  price elasticity sat precisely on &minus;1.</p>
+
+  <p>Every classification in the road map lands on its boundary for that one utility
+  function. It is a clean place to learn the machinery and a useless place to see the
+  distinctions, which is why the next lecture brings in forms that fall off the
+  boundary on each side.</p>
+
+  <div class="predict" data-q="q2">
+    <div class="q">One more.</div>
+    <p class="hint">A good's Engel curve slopes up but gets flatter as income rises.
+    What is it?</p>
+    <div class="opts">
+      <button class="opt" data-a="0">Inferior &mdash; the quantity is falling</button>
+      <button class="opt" data-a="1">Normal, and a necessity &mdash; &eta; between 0 and 1</button>
+      <button class="opt" data-a="2">Normal, and a luxury &mdash; &eta; above 1</button>
+    </div>
+    <div class="fb" id="fb-q2"></div>
+  </div>
+
+  <div class="pager">
+    <button class="btn" data-go="2">&larr; Back</button>
+    <button class="btn solid" data-go="4">Next: practice &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 5: practice ============ -->
+<section class="stage" id="st4" aria-labelledby="h4">
+  <h2 id="h4">Mixed practice</h2>
+  <p class="lede">Twelve problems across both elasticities and what they are for.</p>
+
+  <div class="vid" data-pid=""
+       data-kind="Practice walkthrough"
+       data-title="An elasticity problem, worked"
+       data-note="A full problem talked through end to end, of the kind below."></div>
+
+  <div class="score" id="scorebar">
+    <span class="big" id="scoretxt">0 of 12 answered</span>
+    <span style="color:var(--muted);font-size:.88rem" id="scorenote">Nothing is recorded or sent anywhere.</span>
+  </div>
+  <div id="probs"></div>
+  <div class="btnrow"><button class="btn" id="resetp">Reset all answers</button></div>
+
+  <div class="pager">
+    <button class="btn" data-go="3">&larr; Back</button>
+    <span></span></div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><strong>Elasticity</strong> &mdash; a teaching
+    tool for Econ 2555, Intermediate Microeconomics.</p>
+    <p>Martin Abel, Bowdoin College &middot; <a href="../">Micro Theory</a> &middot;
+    Licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>
+    &mdash; adapt it for your own course, with attribution.</p>
+    <p>The exercises run entirely in your browser: nothing you type is stored,
+    recorded or sent anywhere. The videos are hosted on Bowdoin&rsquo;s Panopto, and
+    nothing is requested from it unless you press play.</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+/* ===================== helpers ===================== */
+function el(id){ return document.getElementById(id); }
+function css(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function fmt(v,d){ d=(d===undefined)?2:d; return isFinite(v)?v.toFixed(d):"\u2014"; }
+function fmt1(v){ return (Math.round(v*10)/10).toFixed(1); }
+function nice(v){ var r=Math.round(v*100)/100; return (r===Math.round(r))?String(Math.round(r)):String(r); }
+function minus(s){ return String(s).replace("-","\u2212"); }
+function niceStep(span,target){
+  var raw=span/(target||5), mag=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)), n=raw/mag;
+  return ((n<1.5)?1:(n<3)?2:(n<7)?5:10)*mag;
+}
+function tickLabel(v,step){
+  if(Math.abs(v)<1e-9) return "0";
+  var dec=Math.max(0,-Math.floor(Math.log(step)/Math.LN10));
+  return minus(v.toFixed(dec>3?3:dec));
+}
+/* ===================== 2-D plot ===================== */
+function Plot(cv,opt){ this.cv=cv; this.o=opt; this.ctx=cv.getContext("2d"); this.resize(); }
+Plot.prototype.resize=function(){
+  var r=this.cv.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+  var h=this.o.h||320, w=r.width||600;
+  this.cv.width=Math.round(w*dpr); this.cv.height=Math.round(h*dpr);
+  this.cv.style.height=h+"px";
+  this.ctx.setTransform(dpr,0,0,dpr,0,0);
+  this.w=w; this.h=h; this.pad=this.o.pad||{l:54,r:18,t:28,b:38};
+};
+Plot.prototype.px=function(x){ var p=this.pad,o=this.o;
+  return p.l+(x-o.xmin)/(o.xmax-o.xmin)*(this.w-p.l-p.r); };
+Plot.prototype.py=function(y){ var p=this.pad,o=this.o;
+  return this.h-p.b-(y-o.ymin)/(o.ymax-o.ymin)*(this.h-p.t-p.b); };
+Plot.prototype.ix=function(sx){ var p=this.pad,o=this.o;
+  return o.xmin+(sx-p.l)/(this.w-p.l-p.r)*(o.xmax-o.xmin); };
+Plot.prototype.clear=function(){
+  var c=this.ctx; c.clearRect(0,0,this.w,this.h);
+  c.fillStyle=css("--surface"); c.fillRect(0,0,this.w,this.h);
+};
+Plot.prototype.clipIn=function(){
+  var c=this.ctx,p=this.pad;
+  c.beginPath(); c.rect(p.l-1,p.t-1,this.w-p.l-p.r+2,this.h-p.t-p.b+2); c.clip();
+};
+Plot.prototype.frame=function(){
+  var c=this.ctx,o=this.o,v;
+  var xs=o.xstep||niceStep(o.xmax-o.xmin,6), ys=o.ystep||niceStep(o.ymax-o.ymin,5);
+  c.strokeStyle=css("--grid"); c.lineWidth=1;
+  for(v=Math.ceil(o.xmin/xs)*xs; v<=o.xmax+1e-9; v+=xs){
+    c.beginPath(); c.moveTo(this.px(v),this.py(o.ymin)); c.lineTo(this.px(v),this.py(o.ymax)); c.stroke();
+  }
+  for(v=Math.ceil(o.ymin/ys)*ys; v<=o.ymax+1e-9; v+=ys){
+    c.beginPath(); c.moveTo(this.px(o.xmin),this.py(v)); c.lineTo(this.px(o.xmax),this.py(v)); c.stroke();
+  }
+  c.strokeStyle=css("--muted"); c.lineWidth=1.3; c.beginPath();
+  c.moveTo(this.px(o.xmin),this.py(o.ymin)); c.lineTo(this.px(o.xmax),this.py(o.ymin));
+  c.moveTo(this.px(o.xmin),this.py(o.ymin)); c.lineTo(this.px(o.xmin),this.py(o.ymax));
+  c.stroke();
+  c.fillStyle=css("--muted"); c.font="11px "+css("--sans");
+  c.textAlign="center"; c.textBaseline="top";
+  for(v=Math.ceil(o.xmin/xs)*xs; v<=o.xmax+1e-9; v+=xs) c.fillText(tickLabel(v,xs),this.px(v),this.py(o.ymin)+6);
+  c.textAlign="right"; c.textBaseline="middle";
+  for(v=Math.ceil(o.ymin/ys)*ys; v<=o.ymax+1e-9; v+=ys) c.fillText(tickLabel(v,ys),this.px(o.xmin)-7,this.py(v));
+  c.font="600 12px "+css("--sans");
+  c.fillStyle=o.xcolor||css("--muted"); c.textAlign="right"; c.textBaseline="bottom";
+  c.fillText(o.xlabel||"",this.px(o.xmax),this.py(o.ymin)+this.pad.b-2);
+  c.save(); c.translate(10,Math.max(2,this.py(o.ymax)-18));
+  c.fillStyle=o.ycolor||css("--muted"); c.textAlign="left"; c.textBaseline="top";
+  c.fillText(o.ylabel||"",0,0); c.restore();
+};
+Plot.prototype.curve=function(f,color,width,dash){
+  var c=this.ctx,o=this.o,n=300,i,x,y,started=false;
+  c.save(); c.beginPath(); c.strokeStyle=color; c.lineWidth=width||2.4;
+  c.lineJoin="round"; c.lineCap="round";
+  if(dash) c.setLineDash(dash);
+  for(i=0;i<=n;i++){
+    x=o.xmin+(o.xmax-o.xmin)*i/n; y=f(x);
+    if(!isFinite(y)||y>o.ymax+(o.ymax-o.ymin)||y<o.ymin-(o.ymax-o.ymin)){ started=false; continue; }
+    if(!started){ c.moveTo(this.px(x),this.py(y)); started=true; } else c.lineTo(this.px(x),this.py(y));
+  }
+  c.stroke(); c.restore();
+};
+Plot.prototype.seg=function(x1,y1,x2,y2,color,width,dash){
+  var c=this.ctx; c.save(); c.beginPath();
+  c.strokeStyle=color; c.lineWidth=width||1.6;
+  if(dash) c.setLineDash(dash);
+  c.moveTo(this.px(x1),this.py(y1)); c.lineTo(this.px(x2),this.py(y2));
+  c.stroke(); c.restore();
+};
+Plot.prototype.dot=function(x,y,color,r){
+  var c=this.ctx; c.beginPath(); c.fillStyle=color;
+  c.arc(this.px(x),this.py(y),r||6,0,6.2832); c.fill();
+  c.lineWidth=2.2; c.strokeStyle=css("--surface"); c.stroke();
+};
+Plot.prototype.tag=function(x,y,text,color,dx,dy){
+  var c=this.ctx; c.font="600 11.5px "+css("--sans");
+  c.fillStyle=color; c.textAlign="left"; c.textBaseline="middle";
+  var off=(dx===undefined)?9:dx, w=c.measureText(text).width, sx=this.px(x)+off;
+  if(sx+w>this.w-4) sx=this.px(x)-off-w;
+  if(sx<2) sx=2;
+  c.fillText(text,sx,this.py(y)+((dy===undefined)?-13:dy));
+};
+Plot.prototype.corner=function(lines){
+  var c=this.ctx,i; c.font="600 11.5px "+css("--sans");
+  c.textAlign="right"; c.textBaseline="top";
+  for(i=0;i<lines.length;i++){
+    c.fillStyle=lines[i][1]||css("--muted");
+    c.fillText(lines[i][0],this.w-this.pad.r,this.pad.t+i*16);
+  }
+};
+/* fit the axes to a budget line (plus anything else passed in) */
+Plot.prototype.fitBudget=function(pairs){
+  var o=this.o, mx=0, my=0, i;
+  for(i=0;i<pairs.length;i++){ if(pairs[i][0]>mx) mx=pairs[i][0]; if(pairs[i][1]>my) my=pairs[i][1]; }
+  var xs=niceStep(mx*1.15,5), ys=niceStep(my*1.15,5);
+  o.xmin=0; o.ymin=0;
+  o.xmax=Math.ceil(mx*1.15/xs)*xs; o.ymax=Math.ceil(my*1.15/ys)*ys;
+  o.xstep=xs; o.ystep=ys;
+};
+
+/* --muted at low opacity: pale enough to recede, dark enough to read, and it
+   follows the light/dark theme the way a fixed rgba() would not */
+function fade(name,a){
+  var h=css(name).trim();
+  if(h.charAt(0)==="#"&&h.length===7){
+    return "rgba("+parseInt(h.substr(1,2),16)+","+parseInt(h.substr(3,2),16)+","+
+           parseInt(h.substr(5,2),16)+","+a+")";
+  }
+  return h;
+}
+/* ===================== helpers for this module ===================== */
+function poly(P,pts,color,w){          /* a curve given as sampled points */
+  for(var i=1;i<pts.length;i++)
+    P.seg(pts[i-1][0],pts[i-1][1],pts[i][0],pts[i][1],color,w||2.4);
+}
+function f1(v){ return (Math.round(v*10)/10).toFixed(1); }
+function f2(v){ return (Math.round(v*100)/100).toFixed(2); }
+function money(v){ return "$"+Math.round(v); }
+
+/* ===================== stage 1: two goods =====================
+   Both pass through 30 units at $3:
+     responsive    x = 90 - 20p   (at p=3 -> 30, at p=4 -> 10)
+     unresponsive  x = 36 -  2p   (at p=3 -> 30, at p=4 -> 28)
+   Same starting point, same $1 rise, ten times the loss. */
+var RESP=function(p){ return 90-20*p; }, UNRESP=function(p){ return 36-2*p; };
+var AXI={xmin:0,xmax:90,ymin:0,ymax:6,xstep:15,ystep:1,
+         xlabel:"quantity",ylabel:"price ($)",pad:{l:48,r:14,t:26,b:38}};
+var pI;
+function drawIntuit(){
+  if(!pI) return;
+  var p=+el("sp0").value, ox=css("--gx"), oy=css("--gy"), mu=css("--muted");
+  var qr=RESP(p), qu=UNRESP(p);
+  pI.clear(); pI.frame(); pI.ctx.save(); pI.clipIn();
+  poly(pI,[[RESP(0),0],[RESP(4.5),4.5]],ox,2.6);
+  poly(pI,[[UNRESP(0),0],[UNRESP(6),6]],oy,2.6);
+  pI.seg(0,3,30,3,mu,1.2,[3,3]);
+  pI.dot(30,3,mu,4.5);
+  if(p>3.001){
+    pI.seg(0,p,Math.max(qr,qu),p,mu,1.2,[3,3]);
+    if(qr>0) pI.dot(qr,p,ox,6);
+    pI.dot(qu,p,oy,6);
+  }
+  pI.ctx.restore();
+  pI.corner([["responsive",ox],["unresponsive",oy]]);
+
+  el("vp0").textContent="$"+f2(p);
+  el("rir").textContent=f1(Math.max(qr,0));
+  el("riu").textContent=f1(qu);
+  var lr=30-qr, lu=30-qu;
+  el("rirf").textContent = p<=3.001 ? "no change yet"
+      : "down "+f1(lr)+" units \u2014 "+Math.round(100*lr/30)+"% of sales";
+  el("riuf").textContent = p<=3.001 ? "no change yet"
+      : "down "+f1(lu)+" units \u2014 "+Math.round(100*lu/30)+"% of sales";
+}
+
+/* ===================== stage 2: one slope, every response =====================
+   x = 60 - 10p. The slope is -10 everywhere, so a $1 rise always costs ten units;
+   what changes is what ten units are as a share of what you were selling. */
+var LINq=function(p){ return 60-10*p; };
+var AXS={xmin:0,xmax:70,ymin:0,ymax:7,xstep:10,ystep:1,
+         xlabel:"x\u2081",ylabel:"p\u2081",pad:{l:46,r:14,t:26,b:38}};
+var pS;
+function drawSlope(){
+  if(!pS) return;
+  var p=+el("sp1").value, q=LINq(p), q2=LINq(p+1);
+  var ox=css("--gx"), mu=css("--muted"), ac=css("--accent");
+  pS.clear(); pS.frame(); pS.ctx.save(); pS.clipIn();
+  if(q>0){                                  /* the wedge a $1 rise costs */
+    pS.ctx.fillStyle=css("--accent-soft");
+    var xa=pS.px(Math.max(q2,0)), xb=pS.px(q), ya=pS.py(p+1), yb=pS.py(p);
+    pS.ctx.fillRect(Math.min(xa,xb),Math.min(ya,yb),Math.abs(xb-xa),Math.abs(yb-ya));
+  }
+  pS.curve(function(x){ return (60-x)/10; },ox,2.6);
+  if(q>0){
+    pS.seg(0,p,q,p,mu,1.2,[3,3]); pS.dot(q,p,ox,6);
+    if(q2>0){ pS.seg(0,p+1,q2,p+1,mu,1.2,[3,3]); pS.dot(q2,p+1,ac,5); }
+  }
+  pS.ctx.restore();
+  pS.corner([["x\u2081 = 60 \u2212 10p\u2081",ox],["what a $1 rise costs",ac]]);
+
+  el("vp1").textContent=f1(p);
+  var share=(q>0)?100*Math.min(10,q)/q:0;
+  el("rsh").textContent=Math.round(share)+"%";
+  el("rshf").textContent = share>55 ? "most of what you were selling"
+      : (share>25 ? "a serious bite" : "barely noticeable");
+  el("rsh").style.color = share>55?css("--gx"):(share>25?css("--accent"):css("--gy"));
+}
+
+/* ===================== stage 3: revenue ===================== */
+var DEM="lin";
+var CDq=function(p){ return p>0 ? 60/p : NaN; };
+var AXE={xmin:0,xmax:70,ymin:0,ymax:7,xstep:10,ystep:1,
+         xlabel:"x\u2081",ylabel:"p\u2081",pad:{l:46,r:14,t:26,b:38}};
+var pE;
+function drawRev(){
+  if(!pE) return;
+  var p=+el("sp2").value, lin=(DEM==="lin");
+  var q = lin ? LINq(p) : CDq(p);
+  var dq= lin ? -10      : -60/(p*p);
+  var ox=css("--gx"), ac=css("--accent"), mu=css("--muted");
+
+  pE.clear(); pE.frame(); pE.ctx.save(); pE.clipIn();
+  if(q>0){
+    pE.ctx.fillStyle=css("--accent-soft");
+    var x0=pE.px(0), x1=pE.px(q), y0=pE.py(0), y1=pE.py(p);
+    pE.ctx.fillRect(Math.min(x0,x1),Math.min(y0,y1),Math.abs(x1-x0),Math.abs(y1-y0));
+  }
+  pE.curve(lin ? function(x){ return (60-x)/10; }
+               : function(x){ return x>0 ? 60/x : NaN; }, ox,2.6);
+  if(q>0){
+    pE.seg(q,0,q,p,mu,1.2,[3,3]); pE.seg(0,p,q,p,mu,1.2,[3,3]); pE.dot(q,p,ox,6);
+  }
+  pE.ctx.restore();
+  pE.corner([[lin?"x\u2081 = 60 \u2212 10p\u2081":"x\u2081 = 60 / p\u2081",ox],
+             ["revenue = p\u2081 \u00d7 x\u2081",ac]]);
+
+  el("vp2").textContent=f1(p);
+  if(q>0){
+    var e=dq*p/q, a=Math.abs(e);
+    el("reelas").textContent="\u2212"+f1(a);
+    el("reelasf").textContent = a>1.02?"elastic":(a<0.98?"inelastic":"unit elastic");
+    el("reelas").style.color = a>1.02?css("--gx"):(a<0.98?css("--gy"):css("--ok"));
+    el("rerev").textContent=money(p*q);
+    el("readv").textContent = a>1.02 ? "lose revenue \u2014 cut instead"
+                  : (a<0.98 ? "gain revenue" : "change nothing: this is the peak");
+  } else {
+    el("reelas").textContent="\u2014"; el("reelasf").textContent="\u00a0";
+    el("rerev").textContent="$0"; el("readv").textContent="\u2014";
+  }
+}
+
+/* ===================== stage 4: income elasticity =====================
+   Constant-elasticity Engel curves x = A m^k all through (x=10, m=80):
+     luxury     k = +2.0   x = m^2 / 640
+     necessity  k = +0.5   x = 10 sqrt(m/80)
+     inferior   k = -0.5   x = 10 sqrt(80/m)
+   For x = A m^k the elasticity is k exactly, at every income. */
+var MLO=40, MHI=160, MREF=80, XREF=10;
+function eng(k){ return function(m){ return XREF*Math.pow(m/MREF,k); }; }
+var LUX=eng(2), NEC=eng(0.5), INF=eng(-0.5);
+var AXN={xmin:0,xmax:45,ymin:0,ymax:180,xstep:10,ystep:30,
+         xlabel:"quantity",ylabel:"income ($)",pad:{l:54,r:14,t:26,b:38}};
+var pN;
+function drawInc(){
+  if(!pN) return;
+  var m=+el("sm").value, ox=css("--gx"), oy=css("--gy"), ac=css("--accent"), mu=css("--muted");
+  var pts=function(f){ var a=[],i; for(i=0;i<=40;i++){ var mm=MLO+(MHI-MLO)*i/40; a.push([f(mm),mm]); } return a; };
+  pN.clear(); pN.frame(); pN.ctx.save(); pN.clipIn();
+  poly(pN,pts(LUX),ox,2.6); poly(pN,pts(NEC),ac,2.6); poly(pN,pts(INF),oy,2.6);
+  pN.seg(0,m,45,m,mu,1.2,[3,3]);
+  pN.dot(LUX(m),m,ox,5.5); pN.dot(NEC(m),m,ac,5.5); pN.dot(INF(m),m,oy,5.5);
+  pN.ctx.restore();
+  pN.corner([["luxury",ox],["necessity",ac],["inferior",oy]]);
+  el("vm").textContent=money(m);
+  el("rnl").textContent=f1(LUX(m));
+  el("rnn").textContent=f1(NEC(m));
+  el("rni").textContent=f1(INF(m));
+}
+
+/* ===================== predict-and-reveal ===================== */
+var QA={
+ q0:{ right:1,
+   y:"Correct.", n:"The own-brand pasta.",
+   why:"Every other pasta on the same shelf is a near-perfect substitute, and "+
+       "switching costs the shopper nothing, so even a small price rise moves a lot "+
+       "of quantity. Petrol next week has no close substitute and almost no time to "+
+       "adjust; household electricity has neither a substitute nor, in the short run, "+
+       "much discretion. The narrower the good, the more responsive it is." },
+ q1:{ right:1,
+   y:"Correct.", n:"Cut the price.",
+   why:"Elastic means quantity responds more than proportionally: a 1% cut brings in "+
+       "more than 1% extra quantity, so the two together raise revenue. Raising does "+
+       "the reverse. Revenue keeps rising as you cut until elasticity reaches "+
+       "\u22121, which on this line happens at p\u2081 = 3, the midpoint \u2014 and "+
+       "that is the top of the hill." },
+ q2:{ right:1,
+   y:"Correct.", n:"Normal, and a necessity.",
+   why:"Sloping up means \u2202x\u2081*/\u2202m > 0, so the good is normal rather "+
+       "than inferior. Flattening means each extra dollar buys less additional "+
+       "quantity than the last, so quantity grows more slowly than income and \u03b7 "+
+       "sits between 0 and 1 \u2014 a necessity, taking a shrinking share of a rising "+
+       "budget. A luxury's Engel curve steepens instead." }
+};
+Array.prototype.forEach.call(document.querySelectorAll(".predict"),function(box){
+  var key=box.getAttribute("data-q"), spec=QA[key], fb=el("fb-"+key);
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(b){
+    b.addEventListener("click",function(){
+      var a=+b.getAttribute("data-a"), ok=(a===spec.right);
+      Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(o){
+        o.disabled=true;
+        if(+o.getAttribute("data-a")===spec.right) o.classList.add("right"); });
+      if(!ok) b.classList.add("wrong");
+      fb.innerHTML='<span class="verdict '+(ok?"y":"n")+'">'+(ok?spec.y:spec.n)+
+        '</span><p style="margin:.45rem 0 0">'+spec.why+'</p>';
+      fb.classList.add("on");
+    });
+  });
+});
+function Quiz(hostId,probs,opts){ this.host=el(hostId); this.probs=probs; this.o=opts||{}; this.answered={}; this.build(); }
+Quiz.prototype.build=function(){
+  var self=this; this.host.innerHTML="";
+  this.probs.forEach(function(P,idx){
+    var d=document.createElement("div"); d.className="prob";
+    d.innerHTML='<div class="tag">'+P.tag+'</div><div class="qt">'+P.q+'</div>'+
+                '<div class="given">'+P.given+'</div><div class="opts"></div><div class="fb"></div>';
+    var row=d.querySelector(".opts");
+    P.opts.forEach(function(o,k){
+      var b=document.createElement("button");
+      b.className="opt"; b.type="button"; b.innerHTML=o;
+      b.addEventListener("click",function(){
+        if(self.answered[idx]!==undefined) return;
+        self.answered[idx]=(k===P.right);
+        Array.prototype.forEach.call(row.children,function(c,ci){
+          c.disabled=true; if(ci===P.right) c.classList.add("right"); });
+        if(k!==P.right) b.classList.add("wrong");
+        var fb=d.querySelector(".fb");
+        fb.innerHTML='<span class="verdict '+(k===P.right?"y":"n")+'">'+
+          (k===P.right?"Correct.":"Not this one.")+'</span> '+P.why;
+        fb.classList.add("on"); self.score();
+      });
+      row.appendChild(b);
+    });
+    self.host.appendChild(d);
+  });
+  this.score();
+};
+Quiz.prototype.score=function(){
+  var keys=Object.keys(this.answered), n=keys.length, right=0, self=this, total=this.probs.length;
+  keys.forEach(function(k){ if(self.answered[k]) right++; });
+  if(this.o.mini){
+    el(this.o.mini).textContent = n===0 ? "" : right+" of "+n+" correct"+(n<total?", "+(total-n)+" to go.":".");
+    return;
+  }
+  var t=el("scoretxt"), note=el("scorenote");
+  if(n===0){ t.textContent="0 of "+total+" answered";
+             note.textContent="Nothing is recorded or sent anywhere."; return; }
+  t.textContent=right+" of "+n+" correct";
+  note.textContent=(n<total)?(total-n)+" left to go."
+    :(right===total?"All twelve. Go and do the problem set."
+      :"Re-read the explanations on the ones you missed, then try the problem set.");
+};
+var P_MAIN=[
+ { tag:"Intuition", given:"Two goods, both selling 30 units at $3.",
+   q:"What most makes a good responsive to its own price?",
+   opts:["Having close substitutes to switch to","Being expensive",
+         "Being bought frequently","Sloping downwards more steeply in dollars"], right:0,
+   why:"Responsiveness is about where else the buyer can go. The narrower the good, "+
+       "the more substitutes exist just outside its definition: one caf\u00e9's coffee "+
+       "is more responsive than coffee, which is more responsive than hot drinks. "+
+       "Budget share and time to adjust matter too, but substitutes do most of the "+
+       "work." },
+ { tag:"Units", given:"The same demand, measured in litres and then in cups.",
+   q:"Why is the slope a poor measure of responsiveness?",
+   opts:["It changes with the units, so it cannot be compared across goods",
+         "It is always negative","It cannot be computed for curved demand",
+         "It ignores the quantity"], right:0,
+   why:"A slope carries units \u2014 litres per dollar, cups per dollar \u2014 so the "+
+       "same behaviour gives different numbers depending on how you measured, and "+
+       "slopes for different goods are not on a common scale. A ratio of two "+
+       "percentages carries no units at all." },
+ { tag:"Units", given:"Straight-line demand x\u2081 = 60 \u2212 10p\u2081.",
+   q:"A $1 price rise costs ten units wherever you start. Why is the good still more responsive at high prices?",
+   opts:["Ten units is a larger share of a smaller quantity",
+         "The slope is steeper up there","Demand curves bend near the axis",
+         "Because the price is higher"], right:0,
+   why:"At p\u2081 = 1 you were selling 50 and lose ten of them: 20%. At p\u2081 = 4 "+
+       "you were selling 20 and lose ten: 50%. The absolute loss never changes and "+
+       "neither does the slope; what changes is the base you are measuring against, "+
+       "which is precisely the factor p\u2081/x\u2081 that elasticity adds." },
+ { tag:"Price elasticity", given:"x\u2081 = 60 \u2212 10p\u2081, at p\u2081 = 4.",
+   q:"What is the price elasticity there?",
+   opts:["&minus;2","&minus;10","&minus;0.5","&minus;1"], right:0,
+   why:"At p\u2081 = 4 the quantity is 60 \u2212 40 = 20, so \u03b5 = (\u221210)(4/20) "+
+       "= \u22122. The absolute value is above 1, so demand is elastic there." },
+ { tag:"Price elasticity", given:"The same straight line.",
+   q:"Where on it is demand unit elastic?",
+   opts:["At p<sub>1</sub> = 3, the midpoint","Nowhere \u2014 the slope is constant",
+         "Everywhere \u2014 the slope is constant",
+         "At p<sub>1</sub> = 6, where quantity reaches zero"], right:0,
+   why:"Setting (\u221210)(p/(60\u221210p)) = \u22121 gives 10p = 60 \u2212 10p, so "+
+       "p = 3 and x = 30, the midpoint. A constant slope does not give constant "+
+       "elasticity: this one line runs from nearly 0 at the bottom to unboundedly "+
+       "large at the top." },
+ { tag:"Price elasticity", given:"A demand curve with \u03b5 = \u22120.4.",
+   q:"What does that say?",
+   opts:["Demand is inelastic: quantity moves proportionally less than price",
+         "Demand is elastic: quantity moves proportionally more than price",
+         "The demand curve slopes upward",
+         "A 1% price rise cuts quantity by 40 units"], right:0,
+   why:"The absolute value is below 1, so a 1% price rise costs less than 1% of the "+
+       "quantity. Note the units: \u03b5 is a ratio of percentages, so \u22120.4 means "+
+       "0.4% of quantity per 1% of price, never a number of units." },
+ { tag:"Revenue", given:"A seller charging p\u2081 = 2 on the straight line, where "+
+       "\u03b5 = \u22120.5.",
+   q:"What raises revenue?",
+   opts:["Raising the price","Cutting the price","Neither \u2014 revenue is at its peak",
+         "It cannot be determined from \u03b5"], right:0,
+   why:"Demand is inelastic here, so a 1% rise loses less than 1% of quantity and "+
+       "revenue goes up. It keeps going up until \u03b5 reaches \u22121 at p\u2081 = 3, "+
+       "the top of the hill; past that, further rises cost more in quantity than they "+
+       "gain in price." },
+ { tag:"Revenue", given:"The Cobb\u2013Douglas demand curve x\u2081 = 60/p\u2081.",
+   q:"What does revenue do as the price changes?",
+   opts:["It stays at $60 whatever the price","It peaks at the midpoint",
+         "It rises with the price","It falls with the price"], right:0,
+   why:"This curve is unit elastic at every point, not just one, so quantity always "+
+       "falls in exactly the proportion price rises. The rectangle changes shape and "+
+       "keeps its area. It is the same fact as the constant $60 of spending in the "+
+       "demand module: p\u2081 \u00d7 m/(2p\u2081) = m/2." },
+ { tag:"Income elasticity", given:"A good with \u03b7 = 1.8.",
+   q:"What is it?",
+   opts:["A luxury: its share of the budget rises with income",
+         "A necessity: its share falls with income","An inferior good","A Giffen good"],
+   right:0,
+   why:"\u03b7 above 1 means quantity grows faster than income, so spending on it takes "+
+       "a growing share of a growing budget \u2014 the definition of a luxury. Between "+
+       "0 and 1 it is a necessity; below 0 the quantity itself falls and the good is "+
+       "inferior. Giffen is about price, not income." },
+ { tag:"Income elasticity", given:"Income rises and a household buys fewer bus tickets.",
+   q:"What is the sign of \u03b7, and what is the good called?",
+   opts:["Negative; inferior","Negative; a necessity","Positive; a necessity",
+         "Positive but small; still normal"], right:0,
+   why:"Quantity falls as income rises, so \u2202x/\u2202m < 0 and \u03b7 is negative: "+
+       "the good is inferior. Necessity is a different cut \u2014 it means \u03b7 is "+
+       "positive but below 1, so the quantity still rises, just more slowly than "+
+       "income. Inferior is about direction; necessity is about speed." },
+ { tag:"Engel curve", given:"A good whose Engel curve slopes up to a point and then "+
+       "bends back to the left.",
+   q:"What is happening?",
+   opts:["Normal at low incomes, inferior above that point",
+         "Inferior at all incomes","A luxury throughout",
+         "The household has run out of income"], right:0,
+   why:"Sloping up means more income buys more of it \u2014 normal. Bending back means "+
+       "more income now buys less \u2014 inferior. These are statements about a good at "+
+       "an income, not permanent labels, and plenty of goods cross over as the "+
+       "household gets richer." },
+ { tag:"Big picture", given:"For the Cobb\u2013Douglas consumer, \u03b5 = \u22121 and "+
+       "\u03b7 = +1, both exactly and everywhere.",
+   q:"What does that imply about using her to learn these categories?",
+   opts:["She sits on both boundaries, so neither distinction is visible in her",
+         "She proves the categories do not matter in practice",
+         "She shows that all goods are unit elastic",
+         "The categories only apply to other utility functions"], right:0,
+   why:"Elastic versus inelastic, luxury versus necessity \u2014 this one consumer "+
+       "lands precisely on the dividing line of both, and on zero for the cross-price "+
+       "derivative as well. That makes her a clean place to practise the algebra and a "+
+       "useless place to see what the categories mean." }
+];
+
+/* ===================== navigation and boot ===================== */
+var TITLES=["Intuition","Why not the slope","Revenue","Income elasticity","Practice"];
+var visited={0:true}, current=0;
+function buildNav(){
+  var row=el("stagerow"); row.innerHTML="";
+  TITLES.forEach(function(t,i){
+    var b=document.createElement("button");
+    b.className="sbtn"; b.type="button";
+    b.innerHTML='<span class="n">'+(i+1)+'</span>'+t;
+    b.addEventListener("click",function(){ go(i); });
+    row.appendChild(b);
+  });
+  syncNav();
+}
+function syncNav(){
+  var row=el("stagerow");
+  Array.prototype.forEach.call(row.children,function(b,i){
+    b.setAttribute("aria-current", i===current?"true":"false");
+    if(visited[i]&&i!==current) b.classList.add("done"); else b.classList.remove("done");
+  });
+}
+function go(i){
+  current=i; visited[i]=true;
+  for(var k=0;k<TITLES.length;k++) el("st"+k).classList.toggle("on",k===i);
+  syncNav(); window.scrollTo({top:0,behavior:"smooth"}); redrawAll();
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-go]"),function(b){
+  b.addEventListener("click",function(){ go(+b.getAttribute("data-go")); });
+});
+function redrawAll(){
+  if(pI){ pI.resize(); drawIntuit(); }
+  if(pS){ pS.resize(); drawSlope(); }
+  if(pE){ pE.resize(); drawRev(); }
+  if(pN){ pN.resize(); drawInc(); }
+}
+var booted=false;
+/* ===================== video (Panopto, click to load) =====================
+   To add a recording: open the video in Panopto, set "Who can access this
+   video" to Public (unlisted), click Embed, and copy the id out of the embed
+   code's src. Paste it into that card's data-pid and nothing else changes.
+   A card with no id renders as "Recording to come" rather than a dead player. */
+var PANOPTO = "https://bowdoin.hosted.panopto.com/Panopto/Pages/Embed.aspx";
+function buildVideos(){
+  Array.prototype.forEach.call(document.querySelectorAll(".vid"),function(box){
+    if(box.getAttribute("data-built")) return;
+    box.setAttribute("data-built","1");
+    var at=function(n){ return box.getAttribute(n)||""; };
+    var pid=at("data-pid").trim();
+    var top=document.createElement("div"); top.className="vtop";
+    top.innerHTML='<span class="vkind">'+(at("data-kind")||"Video")+'</span>'+
+      '<span class="vmeta"><h4>'+at("data-title")+'</h4>'+
+      (at("data-note")?'<p>'+at("data-note")+'</p>':'')+'</span>'+
+      (at("data-len")?'<span class="vlen">'+at("data-len")+'</span>':'');
+    box.appendChild(top);
+    if(!/^[0-9a-fA-F-]{30,}$/.test(pid)){
+      var soon=document.createElement("div");
+      soon.className="vsoon"; soon.textContent="Recording to come.";
+      box.appendChild(soon); return;
+    }
+    var btn=document.createElement("button");
+    btn.type="button"; btn.className="vplay";
+    btn.innerHTML='<span class="tri" aria-hidden="true">&#9654;</span>Play the video';
+    btn.setAttribute("aria-label","Play the video: "+(at("data-title")||"lecture video"));
+    btn.addEventListener("click",function(){
+      var wrap=document.createElement("div"); wrap.className="vframe";
+      var fr=document.createElement("iframe");
+      fr.src=PANOPTO+"?id="+encodeURIComponent(pid)+
+        "&autoplay=true&offerviewer=true&showtitle=false&showbrand=false"+
+        "&captions=true&interactivity=all";
+      fr.setAttribute("title",at("data-title")||"Lecture video");
+      fr.setAttribute("allow","autoplay; fullscreen");
+      fr.setAttribute("allowfullscreen","");
+      wrap.appendChild(fr);
+      btn.parentNode.replaceChild(wrap,btn);
+    });
+    box.appendChild(btn);
+  });
+}
+function boot(){
+  if(booted) return; booted=true;
+  pI=new Plot(el("cI"),Object.assign({},AXI,{h:360}));
+  pS=new Plot(el("cS"),Object.assign({},AXS,{h:360}));
+  pE=new Plot(el("cE"),Object.assign({},AXE,{h:360}));
+  pN=new Plot(el("cN"),Object.assign({},AXN,{h:360}));
+
+  el("sp0").addEventListener("input",drawIntuit);
+  el("sp1").addEventListener("input",drawSlope);
+  el("sp2").addEventListener("input",drawRev);
+  el("sm").addEventListener("input",drawInc);
+
+  var toggles=document.querySelectorAll("[data-dem]");
+  Array.prototype.forEach.call(toggles,function(b){
+    b.addEventListener("click",function(){
+      DEM=b.getAttribute("data-dem");
+      Array.prototype.forEach.call(toggles,function(o){ o.classList.toggle("solid",o===b); });
+      var s=el("sp2");
+      s.min = (DEM==="lin") ? 0.5 : 0.95;
+      if(+s.value<+s.min) s.value=s.min;
+      drawRev();
+    });
+  });
+
+  var quiz=new Quiz("probs",P_MAIN,{});
+  el("resetp").addEventListener("click",function(){
+    quiz.answered={}; quiz.build();
+    el("scorebar").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+
+  buildVideos(); buildNav(); redrawAll();
+}
+var rt;
+window.addEventListener("resize",function(){ clearTimeout(rt); rt=setTimeout(redrawAll,120); });
+if(window.matchMedia){
+  var mq=window.matchMedia("(prefers-color-scheme:dark)");
+  if(mq.addEventListener) mq.addEventListener("change",redrawAll);
+}
+document.addEventListener("DOMContentLoaded",boot);
+if(document.readyState!=="loading") boot();
+</script>
+</body>
+</html>

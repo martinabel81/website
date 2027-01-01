@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demand, Engel Curves and Elasticity — Interactive Tool</title>
-<meta name="claude:search" content="An interactive teaching tool for intermediate microeconomics, on demand. It treats the optimal bundle as a function of prices and income and works through the three partial derivatives that follow: own price, income and cross price. Linked side-by-side panels show the price offer curve and the demand curve as the same points in two coordinate systems, and the income offer curve and the Engel curve likewise. Covers price elasticity and why the slope of a demand curve is a poor measure of responsiveness, the link between elasticity and revenue, income elasticity, and normal, inferior, luxury and necessity goods. Also called a demand curve explorer, an Engel curve tool, or an elasticity explainer.">
-<meta name="description" content="An interactive, self-paced tool for intermediate microeconomics: demand as a function of prices and income, price offer and Engel curves, and price and income elasticity.">
+<meta name="claude:search" content="An interactive teaching tool for intermediate microeconomics, on demand. It treats the optimal bundle as a function of prices and income and works through the partial derivatives that follow: own price, income and cross price, and the classifications each one carries. Linked side-by-side panels show the price offer curve and the demand curve as the same points in two coordinate systems, and the income offer curve and the Engel curve likewise. Covers normal and inferior goods and why the demand curve is a projection that discards information. Also called a demand curve explorer, a price offer curve tool, or an Engel curve explainer.">
+<meta name="description" content="An interactive, self-paced tool for intermediate microeconomics: demand as a function of prices and income, the price offer curve, the demand curve, the income offer curve and the Engel curve.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
@@ -230,10 +230,10 @@ sup{font-size:.72em}
 <header class="top">
   <div class="wrap">
     <div class="crumb"><a href="../">Micro Theory</a> &middot; Econ 2555 &middot; Lectures 7–8</div>
-    <h1>Demand, Engel curves and elasticity</h1>
+    <h1>Demand and comparative statics</h1>
     <p class="sub">What happens to the optimal bundle when a price moves, or income
-    does. The answer is three partial derivatives, and two of them have a picture
-    apiece. Five stages, ending in fourteen practice problems.</p>
+    does. The answer is a set of partial derivatives, and each one has a picture.
+    Four stages, ending in ten practice problems.</p>
   </div>
 </header>
 
@@ -397,106 +397,12 @@ sup{font-size:.72em}
 
   <div class="pager">
     <button class="btn" data-go="0">&larr; Back</button>
-    <button class="btn solid" data-go="2">Next: measuring the response &rarr;</button></div>
+    <button class="btn solid" data-go="2">Next: when income moves &rarr;</button></div>
 </section>
 
-<!-- ============ STAGE 3: elasticity ============ -->
+<!-- ============ STAGE 3: income ============ -->
 <section class="stage" id="st2" aria-labelledby="h2b">
-  <h2 id="h2b">Elasticity: why the slope will not do</h2>
-  <p class="lede">A number for how responsive demand is, that survives a change of
-  units and can be compared across goods.</p>
-
-  <p>The obvious measure of responsiveness is the slope of the demand curve. It fails
-  for two reasons, and the second is worse than the first.</p>
-
-  <p><strong>It depends on the units.</strong> Measure coffee in cups and the slope is
-  one number; measure the same demand in litres and it is another. Nothing about the
-  consumer changed. Worse, you cannot compare across goods at all: a slope in
-  cups-per-dollar and a slope in cars-per-dollar are not on the same scale and never
-  will be.</p>
-
-  <p><strong>And the slope can be constant while the responsiveness is not.</strong>
-  This is the serious objection, and the panel below makes it visible.</p>
-
-  <div class="key">
-    <strong>Price elasticity of demand</strong>
-    <p>The percentage change in quantity divided by the percentage change in price.
-    Percentages have no units, so the ratio has none either &mdash; which is exactly
-    what makes it comparable.</p>
-    <div class="mathline">&epsilon; = (&part;x<sub>1</sub>/&part;p<sub>1</sub>)
-      &middot; (p<sub>1</sub> / x<sub>1</sub>)</div>
-    <p>It is the slope, rescaled by where you are standing on the curve. Demand slopes
-    down, so &epsilon; is normally negative and it is the absolute value that gets
-    named: above 1 is <strong>elastic</strong>, below 1 is
-    <strong>inelastic</strong>, exactly 1 is <strong>unit elastic</strong>.</p>
-  </div>
-
-  <div class="card">
-    <h3>One slope, every elasticity</h3>
-    <div class="relrow">
-      <button class="btn solid" data-dem="lin">Straight-line demand</button>
-      <button class="btn" data-dem="cd">Our Cobb&ndash;Douglas demand</button>
-    </div>
-    <div class="ctrls">
-      <div class="ctrl cx"><label for="sp2">p<sub>1</sub></label>
-        <input type="range" id="sp2" min="0.5" max="5.5" step="0.1" value="1.5">
-        <span class="val" id="vp2">1.5</span></div>
-    </div>
-    <div class="figwrap"><canvas id="cE" height="360"></canvas></div>
-    <p class="cap">The shaded rectangle is revenue: price times quantity.</p>
-    <div class="readout">
-      <div class="rbox"><span class="k">Slope &part;x/&part;p</span>
-        <span class="v" id="reslope">&minus;10</span><span class="f" id="reslopef">the same everywhere</span></div>
-      <div class="rbox bx"><span class="k">Elasticity</span>
-        <span class="v" id="reelas">&mdash;</span><span class="f" id="reelasf">&nbsp;</span></div>
-      <div class="rbox by"><span class="k">Revenue</span>
-        <span class="v" id="rerev">&mdash;</span><span class="f">p<sub>1</sub> &times; x<sub>1</sub></span></div>
-    </div>
-  </div>
-
-  <p>On the straight line the slope is &minus;10 at every point, and yet near the top
-  the elasticity is large and near the bottom it is small. The reason is in the
-  formula: the same absolute change in quantity is a big <em>percentage</em> when you
-  are only buying a little, and a small one when you are buying a lot. Responsiveness
-  depends on where you are standing, and the slope cannot see that.</p>
-
-  <h3 class="sechead">What this is good for</h3>
-  <p>Watch the revenue box as you drag along the straight line. It climbs, peaks, and
-  falls again &mdash; and it peaks at exactly the point where the elasticity passes
-  through &minus;1. That is not a coincidence.</p>
-
-  <p>Where demand is elastic, a 1% price cut brings in more than 1% extra quantity, so
-  revenue rises. Where it is inelastic the reverse holds. At unit elasticity the two
-  exactly cancel, which is the top of the hill. So a seller asking &ldquo;should I
-  change my price?&rdquo; is really asking which side of &minus;1 they are on.</p>
-
-  <p>Now switch to the Cobb&ndash;Douglas curve. Its elasticity is &minus;1
-  <em>everywhere</em> &mdash; not at one point but along the whole curve &mdash; so
-  revenue never moves off $60 no matter what is charged. The rectangle changes shape
-  and keeps its area. That is the same fact you read off the readout in the last
-  stage, arriving from a different direction.</p>
-
-  <div class="predict" data-q="q2">
-    <div class="q">A seller's question.</div>
-    <p class="hint">On the straight-line demand curve you are currently charging
-    p<sub>1</sub> = 4.5, where demand is elastic. You want more revenue. What should
-    you do?</p>
-    <div class="opts">
-      <button class="opt" data-a="0">Raise the price &mdash; each unit earns more</button>
-      <button class="opt" data-a="1">Cut the price &mdash; quantity rises by proportionally more</button>
-      <button class="opt" data-a="2">Neither &mdash; revenue does not depend on price</button>
-    </div>
-    <div class="fb" id="fb-q2"></div>
-  </div>
-
-  <div class="pager">
-    <button class="btn" data-go="1">&larr; Back</button>
-    <button class="btn solid" data-go="3">Next: when income moves &rarr;</button></div>
-</section>
-
-<!-- ============ STAGE 4: income ============ -->
-<section class="stage" id="st3" aria-labelledby="h3">
-  <h2 id="h3">Income: the other derivative</h2>
+  <h2 id="h2b">Income: the other derivative</h2>
   <p class="lede">Same move, different argument &mdash; and the same trick of
   plotting one set of points two ways.</p>
 
@@ -555,71 +461,61 @@ sup{font-size:.72em}
   same good can be normal at low incomes and inferior at higher ones, which is why the
   Engel curve can change direction partway up.</p>
 
-  <div class="key">
-    <strong>Income elasticity</strong>
-    <p>The same rescaling as before, with income in place of price: the percentage
-    change in quantity over the percentage change in income.</p>
-    <div class="mathline">&eta; = (&part;x<sub>1</sub>/&part;m) &middot; (m / x<sub>1</sub>)</div>
-    <p>Above 1 the good takes a growing share of a rising budget and is called a
-    <strong>luxury</strong>; between 0 and 1 it takes a shrinking share and is called
-    a <strong>necessity</strong>; below 0 it is inferior.</p>
-  </div>
+  <p>How fast it rises is a separate question from whether it rises, and answering
+  it needs a measure that survives a change of units. That is elasticity, and it is
+  the whole of the <a href="../elasticity/">next module</a> &mdash; for income and for
+  price alike.</p>
 
-  <p>For this consumer &eta; = 1 exactly, for both goods &mdash; which is the share
-  readout holding at 50% however rich they get. Cobb&ndash;Douglas sits precisely on
-  the line between luxury and necessity, just as it sat precisely on unit elasticity
-  for price and will sit precisely on zero for the cross-price derivative.</p>
+  <p>One last row of the road map is still untouched: what happens to
+  x<sub>1</sub>* when <em>the other</em> price moves. For this consumer the answer is
+  nothing at all, since p<sub>2</sub> appears nowhere in x<sub>1</sub>* =
+  m/(2p<sub>1</sub>). That is the third boundary Cobb&ndash;Douglas sits exactly on,
+  and prising the two goods apart into substitutes and complements needs a different
+  utility function — which is where the next lecture starts.</p>
 
-  <p>That is worth noticing rather than passing over. Every classification in the road
-  map lands on its boundary for this one utility function. It makes Cobb&ndash;Douglas
-  a clean place to learn the machinery and a useless place to see the distinctions
-  &mdash; which is why the next lecture brings in functional forms that fall off the
-  boundary on each side.</p>
-
-  <div class="predict" data-q="q3">
+  <div class="predict" data-q="q2">
     <div class="q">One more.</div>
-    <p class="hint">A good's Engel curve is upward-sloping but gets flatter as income
-    rises. What is it?</p>
+    <p class="hint">When income rises the budget line slides outwards without
+    tilting. Why does its slope stay put?</p>
     <div class="opts">
-      <button class="opt" data-a="0">Inferior &mdash; the quantity is falling</button>
-      <button class="opt" data-a="1">Normal, and a necessity &mdash; &eta; is positive but below 1</button>
-      <button class="opt" data-a="2">Normal, and a luxury &mdash; &eta; is above 1</button>
+      <button class="opt" data-a="0">The slope is &minus;p<sub>1</sub>/p<sub>2</sub>, and neither price moved</button>
+      <button class="opt" data-a="1">Because both goods are normal</button>
+      <button class="opt" data-a="2">Because the consumer spends half her income on each</button>
     </div>
-    <div class="fb" id="fb-q3"></div>
+    <div class="fb" id="fb-q2"></div>
   </div>
 
   <div class="pager">
-    <button class="btn" data-go="2">&larr; Back</button>
-    <button class="btn solid" data-go="4">Next: practice &rarr;</button></div>
+    <button class="btn" data-go="1">&larr; Back</button>
+    <button class="btn solid" data-go="3">Next: practice &rarr;</button></div>
 </section>
 
-<!-- ============ STAGE 5: practice ============ -->
-<section class="stage" id="st4" aria-labelledby="h4">
-  <h2 id="h4">Mixed practice</h2>
-  <p class="lede">Fourteen problems across the two derivatives, the two curves and the
-  two elasticities.</p>
+<!-- ============ STAGE 4: practice ============ -->
+<section class="stage" id="st3" aria-labelledby="h3">
+  <h2 id="h3">Mixed practice</h2>
+  <p class="lede">Ten problems across the two derivatives and the curves they trace.</p>
 
   <div class="vid" data-pid=""
        data-kind="Practice walkthrough"
-       data-title="A demand and elasticity problem, worked"
+       data-title="A demand and comparative statics problem, worked"
        data-note="A full problem talked through end to end, of the kind below."></div>
 
   <div class="score" id="scorebar">
-    <span class="big" id="scoretxt">0 of 14 answered</span>
+    <span class="big" id="scoretxt">0 of 10 answered</span>
     <span style="color:var(--muted);font-size:.88rem" id="scorenote">Nothing is recorded or sent anywhere.</span>
   </div>
   <div id="probs"></div>
   <div class="btnrow"><button class="btn" id="resetp">Reset all answers</button></div>
 
   <div class="pager">
-    <button class="btn" data-go="3">&larr; Back</button>
+    <button class="btn" data-go="2">&larr; Back</button>
     <span></span></div>
 </section>
 </main>
 
 <footer class="site">
   <div class="wrap">
-    <p><strong>Demand, Engel curves and elasticity</strong> &mdash; a teaching
+    <p><strong>Demand and comparative statics</strong> &mdash; a teaching
     tool for Econ 2555, Intermediate Microeconomics.</p>
     <p>Martin Abel, Bowdoin College &middot; <a href="../">Micro Theory</a> &middot;
     Licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>
@@ -786,9 +682,7 @@ var AXI={xmin:0,xmax:50,ymin:0,ymax:80,xstep:10,ystep:20,
          xlabel:"x\u2081",ylabel:"x\u2082",pad:{l:46,r:14,t:24,b:36}};
 var AXM={xmin:0,xmax:50,ymin:0,ymax:180,xstep:10,ystep:30,
          xlabel:"x\u2081",ylabel:"m",pad:{l:46,r:14,t:24,b:36}};
-var AXE={xmin:0,xmax:70,ymin:0,ymax:7,xstep:10,ystep:1,
-         xlabel:"x\u2081",ylabel:"p\u2081",pad:{l:46,r:14,t:26,b:36}};
-var pA,pB,pC,pD,pE;
+var pA,pB,pC,pD;
 
 /* ===================== stage 2: own price ===================== */
 var PLO=2, PHI=6;
@@ -823,53 +717,7 @@ function drawOwn(){
   el("rspend").textContent=money(p1*x1);
 }
 
-/* ===================== stage 3: elasticity ===================== */
-var DEM="lin";
-var LIN={ q:function(p){ return 60-10*p; }, dq:-10, lo:0.3, hi:5.7 };
-var CD ={ q:function(p){ return p>0 ? 60/p : NaN; },
-          dq:function(p){ return -60/(p*p); }, lo:0.95, hi:5.7 };
-function drawElas(){
-  if(!pE) return;
-  var p=+el("sp2").value, lin=(DEM==="lin");
-  var q = lin ? LIN.q(p) : CD.q(p);
-  var dq= lin ? LIN.dq   : CD.dq(p);
-  var ox=css("--gx"), ac=css("--accent"), mu=css("--muted");
-
-  pE.clear(); pE.frame(); pE.ctx.save(); pE.clipIn();
-  if(q>0){                                   /* revenue rectangle: p by q */
-    pE.ctx.fillStyle=css("--accent-soft");
-    var x0=pE.px(0), x1p=pE.px(q), y0=pE.py(0), y1=pE.py(p);
-    pE.ctx.fillRect(Math.min(x0,x1p),Math.min(y0,y1),Math.abs(x1p-x0),Math.abs(y1-y0));
-  }
-  var f = lin ? function(x){ var v=(60-x)/10; return v; }     /* invert x=60-10p */
-              : function(x){ return x>0 ? 60/x : NaN; };
-  pE.curve(f,ox,2.6);
-  if(q>0){
-    pE.seg(q,0,q,p,mu,1.2,[3,3]);
-    pE.seg(0,p,q,p,mu,1.2,[3,3]);
-    pE.dot(q,p,ox,6);
-  }
-  pE.ctx.restore();
-  pE.corner([[lin?"x\u2081 = 60 \u2212 10p\u2081":"x\u2081 = 60 / p\u2081",ox],
-             ["revenue = p\u2081 \u00d7 x\u2081",ac]]);
-
-  var e = (q>0) ? dq*p/q : NaN;
-  el("vp2").textContent=f1(p);
-  el("reslope").textContent = lin ? "\u221210" : f1(dq);
-  el("reslopef").textContent = lin ? "the same everywhere" : "changes along the curve";
-  if(q>0){
-    var a=Math.abs(e);
-    el("reelas").textContent=(e<0?"\u2212":"")+f1(a);
-    el("reelasf").textContent = a>1.02 ? "elastic" : (a<0.98 ? "inelastic" : "unit elastic");
-    el("reelas").style.color = a>1.02 ? css("--gx") : (a<0.98 ? css("--gy") : css("--ok"));
-    el("rerev").textContent=money(p*q);
-  } else {
-    el("reelas").textContent="\u2014"; el("reelasf").textContent="\u00a0";
-    el("rerev").textContent="$0";
-  }
-}
-
-/* ===================== stage 4: income ===================== */
+/* ===================== stage 3: income ===================== */
 var MLO=40, MHI=160;
 function drawInc(){
   if(!pC) return;
@@ -916,22 +764,16 @@ var QA={
    why:"Multiply the demand function by the price: p\u2081 \u00d7 m/(2p\u2081) = m/2, "+
        "and the price cancels out. Whatever good 1 costs, this consumer spends half "+
        "her income on it \u2014 $60 of $120. The quantity falls by exactly as much in "+
-       "proportion as the price rises, which is what unit elasticity means, and the "+
-       "next stage arrives at the same fact from the elasticity formula." },
- q2:{ right:1,
-   y:"Correct.", n:"Cut the price.",
-   why:"Elastic means the quantity responds more than proportionally: a 1% cut in "+
-       "price brings in more than 1% extra quantity, so the two together raise "+
-       "revenue. Raising the price does the reverse. Revenue keeps rising as you cut "+
-       "until the elasticity reaches \u22121, which on this straight line happens at "+
-       "p\u2081 = 3, the midpoint \u2014 and that is the top of the revenue hill." },
- q3:{ right:1,
-   y:"Correct.", n:"Normal, and a necessity.",
-   why:"Upward-sloping means \u2202x\u2081*/\u2202m > 0, so the good is normal \u2014 "+
-       "not inferior. Flattening means each extra dollar buys less additional "+
-       "quantity than the last, so the quantity grows more slowly than income and "+
-       "\u03b7 sits between 0 and 1: a necessity, taking a shrinking share of a "+
-       "rising budget. A luxury's Engel curve gets steeper instead." }
+       "proportion as the price rises, which is what unit elasticity means. The next "+
+       "module arrives at the same fact from the elasticity formula." },
+ q2:{ right:0,
+   y:"Correct.", n:"It is \u2212p\u2081/p\u2082, and neither price moved.",
+   why:"The budget line is p\u2081x\u2081 + p\u2082x\u2082 = m, so its slope is "+
+       "\u2212p\u2081/p\u2082 \u2014 income does not appear in it at all. Changing m "+
+       "moves both intercepts in proportion and leaves the tilt alone, which is why "+
+       "this stage's picture slides where the last one pivoted. The constant budget "+
+       "share is a fact about these particular preferences; the parallel shift is "+
+       "true for every consumer." }
 };
 Array.prototype.forEach.call(document.querySelectorAll(".predict"),function(box){
   var key=box.getAttribute("data-q"), spec=QA[key], fb=el("fb-"+key);
@@ -1034,47 +876,6 @@ var P_MAIN=[
        "else: x\u2082, the indifference curves and the utility level are all dropped. "+
        "It is a projection of the left panel, which is why two consumers with quite "+
        "different preferences can share a demand curve." },
- { tag:"Elasticity", given:"Two sellers, one measuring in litres and one in cups.",
-   q:"Why is the slope of the demand curve a poor measure of responsiveness?",
-   opts:["It changes when you change the units, so it cannot be compared across goods",
-         "It is always negative","It cannot be computed for non-linear demand",
-         "It ignores the price"], right:0,
-   why:"A slope carries units \u2014 litres per dollar, cups per dollar \u2014 so the "+
-       "same behaviour produces different numbers depending on how you measured it, "+
-       "and slopes for different goods are not on a common scale. Elasticity divides "+
-       "a percentage by a percentage, and percentages have no units." },
- { tag:"Elasticity", given:"Straight-line demand x\u2081 = 60 \u2212 10p\u2081, at p\u2081 = 4.",
-   q:"What is the price elasticity there?",
-   opts:["&minus;2","&minus;10","&minus;0.5","&minus;1"], right:0,
-   why:"At p\u2081 = 4 the quantity is 60 \u2212 40 = 20. Then \u03b5 = (\u2202x/\u2202p)"+
-       "(p/x) = (\u221210)(4/20) = \u22122. Demand is elastic there: the absolute value "+
-       "is above 1." },
- { tag:"Elasticity", given:"The same straight line, x\u2081 = 60 \u2212 10p\u2081.",
-   q:"Where on it is demand unit elastic?",
-   opts:["At p<sub>1</sub> = 3, the midpoint","Nowhere \u2014 the slope is constant",
-         "Everywhere \u2014 the slope is constant","At p<sub>1</sub> = 6, where quantity is zero"],
-   right:0,
-   why:"Setting (\u221210)(p/(60\u221210p)) = \u22121 gives 10p = 60 \u2212 10p, so "+
-       "p = 3 and x = 30 \u2014 the midpoint of the line. A constant slope does not "+
-       "mean constant elasticity: the same line runs from nearly 0 at the bottom to "+
-       "unboundedly large at the top." },
- { tag:"Revenue", given:"A seller faces straight-line demand and is charging "+
-       "p\u2081 = 2, where \u03b5 = \u22120.5.",
-   q:"What raises revenue?",
-   opts:["Raising the price","Cutting the price","Neither \u2014 revenue is at its peak",
-         "It cannot be determined from the elasticity"], right:0,
-   why:"Demand is inelastic here, so a 1% price rise loses less than 1% of the "+
-       "quantity and revenue goes up. Revenue keeps climbing as the price rises until "+
-       "elasticity reaches \u22121 at p\u2081 = 3, which is the top of the hill; beyond "+
-       "that, further rises start costing more quantity than they gain in price." },
- { tag:"Revenue", given:"The Cobb\u2013Douglas demand curve x\u2081 = 60/p\u2081.",
-   q:"What does revenue do as the price changes?",
-   opts:["It stays at $60 whatever the price","It peaks at the midpoint",
-         "It rises with the price","It falls with the price"], right:0,
-   why:"This curve is unit elastic at every point, not just at one, so the quantity "+
-       "always falls in exactly the proportion the price rises. The revenue rectangle "+
-       "changes shape and keeps its area. A seller facing only this consumer gets $60 "+
-       "whatever they charge." },
  { tag:"Income offer curve", given:"p\u2081 = 4, p\u2082 = 2, with income free to move.",
    q:"Why is the income offer curve a straight ray from the origin?",
    opts:["The consumer splits every dollar in the same proportion at any income",
@@ -1096,31 +897,34 @@ var P_MAIN=[
        "more income now buys less of it \u2014 inferior. Normal and inferior are "+
        "statements about a good at an income, not permanent labels, and plenty of "+
        "goods change category as the consumer gets richer." },
- { tag:"Income elasticity", given:"A good with \u03b7 = 1.8.",
-   q:"What is it?",
-   opts:["A luxury: its share of the budget rises with income",
-         "A necessity: its share falls with income",
-         "An inferior good","A Giffen good"], right:0,
-   why:"\u03b7 above 1 means the quantity grows faster than income, so spending on it "+
-       "takes a growing share of a growing budget \u2014 the definition of a luxury. "+
-       "Between 0 and 1 it is a necessity; below 0 the quantity itself falls and the "+
-       "good is inferior. Giffen is about price, not income." },
- { tag:"Big picture", given:"For this consumer \u03b5 = \u22121, \u03b7 = +1 and "+
-       "\u2202x\u2081*/\u2202p\u2082 = 0, all exactly.",
-   q:"What follows for using Cobb\u2013Douglas to learn these distinctions?",
-   opts:["It sits on every boundary, so none of the distinctions is visible in it",
-         "It proves the distinctions do not matter in practice",
-         "It shows all goods are really unit elastic",
-         "It means the classifications only apply to other utility functions"], right:0,
-   why:"Ordinary versus Giffen, normal versus inferior, substitute versus complement "+
-       "\u2014 this one function lands precisely on the dividing line of all three. "+
-       "That makes it a clean place to practise the algebra and a useless place to see "+
-       "what the categories mean, which is why the next lecture brings in forms that "+
-       "fall clearly on one side or the other." }
+ { tag:"Income", given:"p\u2081 = 4, p\u2082 = 2, and income rises from $80 to $160.",
+   q:"What happens to the budget line?",
+   opts:["It shifts out parallel to itself","It pivots about the vertical intercept",
+         "It pivots about the horizontal intercept","It gets steeper"], right:0,
+   why:"The slope is \u2212p\u2081/p\u2082 = \u22122 and neither price moved, so the "+
+       "tilt is unchanged. Both intercepts double \u2014 from 20 to 40 on the "+
+       "x\u2081 axis and 40 to 80 on the x\u2082 axis \u2014 which is a parallel "+
+       "shift outwards. Pivoting is what a price change does." },
+ { tag:"Income", given:"The same consumer, with income rising from $80 to $160.",
+   q:"What happens to x<sub>1</sub>*?",
+   opts:["It doubles, from 10 to 20","It rises, but by less than double",
+         "It stays at 10","It more than doubles"], right:0,
+   why:"x\u2081* = m/(2p\u2081) = m/8, which is linear in m, so doubling the income "+
+       "doubles the quantity. That proportionality is what makes the Engel curve a "+
+       "straight line through the origin and keeps the budget share at 50% however "+
+       "rich she gets." },
+ { tag:"Normal and inferior", given:"A household buys fewer bus tickets as its income rises.",
+   q:"What does that make bus travel, for this household?",
+   opts:["Inferior: \u2202x/\u2202m is negative","Normal, but only weakly",
+         "A Giffen good","Impossible \u2014 demand curves slope down"], right:0,
+   why:"Inferior simply means the quantity falls as income rises, so the Engel curve "+
+       "bends back to the left. It is not a judgement on the good: people substitute "+
+       "away from it once they can afford to. Giffen is about a good's response to "+
+       "its own price, which is a different derivative." }
 ];
 
 /* ===================== navigation and boot ===================== */
-var TITLES=["The road map","Own price","Elasticity","Income","Practice"];
+var TITLES=["The road map","Own price","Income","Practice"];
 var visited={0:true}, current=0;
 function buildNav(){
   var row=el("stagerow"); row.innerHTML="";
@@ -1150,7 +954,6 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-go]"),function(b){
 });
 function redrawAll(){
   if(pA){ pA.resize(); pB.resize(); drawOwn(); }
-  if(pE){ pE.resize(); drawElas(); }
   if(pC){ pC.resize(); pD.resize(); drawInc(); }
 }
 var booted=false;
@@ -1202,24 +1005,9 @@ function boot(){
   pB=new Plot(el("cB"),Object.assign({},AXP,{h:340}));
   pC=new Plot(el("cC"),Object.assign({},AXI,{h:340}));
   pD=new Plot(el("cD"),Object.assign({},AXM,{h:340}));
-  pE=new Plot(el("cE"),Object.assign({},AXE,{h:360}));
 
   el("sp1").addEventListener("input",drawOwn);
   el("sm").addEventListener("input",drawInc);
-  el("sp2").addEventListener("input",drawElas);
-
-  var toggles=document.querySelectorAll("[data-dem]");
-  Array.prototype.forEach.call(toggles,function(b){
-    b.addEventListener("click",function(){
-      DEM=b.getAttribute("data-dem");
-      Array.prototype.forEach.call(toggles,function(o){
-        o.classList.toggle("solid",o===b); });
-      var s=el("sp2");
-      s.min = (DEM==="lin"?LIN.lo:CD.lo); s.max = (DEM==="lin"?LIN.hi:CD.hi);
-      if(+s.value<+s.min) s.value=s.min;
-      drawElas();
-    });
-  });
 
   var quiz=new Quiz("probs",P_MAIN,{});
   el("resetp").addEventListener("click",function(){
