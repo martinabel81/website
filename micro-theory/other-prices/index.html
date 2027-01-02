@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Other Prices: Substitutes and Complements — Interactive Tool</title>
+<meta name="claude:search" content="An interactive teaching tool for intermediate microeconomics, on cross-price effects. Covers the third comparative-statics derivative, the response of demand for one good to the price of the other, and the substitutes and complements classification that its sign carries. Starts from two worked numeric cases, pens and burger ingredients, then shows why a change in the other price shifts the whole demand curve rather than moving along it. Covers cross-price elasticity, why the relation between two goods need not be symmetric, and the income offer curves and Engel curves for perfect substitutes and perfect complements, including why homothetic preferences can never produce an inferior good. Also called cross-price elasticity, gross substitutes and complements, or shifts in the demand curve.">
+<meta name="description" content="An interactive, self-paced tool for intermediate microeconomics: cross-price effects, substitutes and complements, cross-price elasticity, and Engel curves for the special cases.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --text:#1d2329; --muted:#5d6670; --line:#e4e1da;
+  --accent:#23446b; --accent-soft:#e7edf4; --chip:#f1efe9;
+  --serif:"Source Serif 4",Georgia,serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --radius:10px; --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.05);
+  --gx:#b4561f; --gy:#1f6f66; --ok:#1f6f45; --no:#9c2d2d;
+  --grid:#eceae4;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14171b;--surface:#1c2026;--text:#e6e8eb;--muted:#9aa3ad;--line:#2c3239;
+    --accent:#8fb4e0;--accent-soft:#1f2a37;--chip:#232830;--shadow:none;
+    --gx:#e8955d;--gy:#63bdb0;--ok:#6cc08d;--no:#e08a8a;--grid:#262c33;}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.25;margin:0}
+a{color:var(--accent)}
+.wrap{max-width:880px;margin:0 auto;padding:0 1.1rem}
+header.top{border-bottom:1px solid var(--line);background:var(--surface)}
+header.top .wrap{padding-top:1.6rem;padding-bottom:1.4rem}
+h1{font-size:1.55rem;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:.45rem 0 0;font-size:.97rem;max-width:62ch}
+.crumb{font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);
+  font-weight:600;margin-bottom:.5rem}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--accent)}
+nav.stages{position:sticky;top:0;z-index:20;background:var(--bg);
+  border-bottom:1px solid var(--line);margin-bottom:1.6rem}
+.stagerow{display:flex;gap:.4rem;overflow-x:auto;padding:.6rem 1.1rem;
+  max-width:880px;margin:0 auto;scrollbar-width:none}
+.stagerow::-webkit-scrollbar{display:none}
+.sbtn{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);
+  color:var(--muted);border-radius:999px;padding:.34rem .78rem;font-size:.84rem;
+  font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap;
+  display:flex;align-items:center;gap:.4rem;transition:.15s}
+.sbtn:hover{border-color:var(--accent);color:var(--text)}
+.sbtn .n{display:inline-flex;align-items:center;justify-content:center;
+  width:1.15rem;height:1.15rem;border-radius:50%;background:var(--chip);
+  font-size:.7rem;font-weight:600;color:var(--muted)}
+.sbtn[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sbtn[aria-current="true"] .n{background:rgba(255,255,255,.25);color:#fff}
+.sbtn.done .n{background:var(--ok);color:#fff}
+.sbtn[aria-current="true"].done .n{background:rgba(255,255,255,.3);color:#fff}
+.stage{display:none;animation:fade .25s ease}
+.stage.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font-size:1.3rem;margin-bottom:.5rem}
+.lede{color:var(--muted);margin:.4rem 0 1.3rem;max-width:64ch}
+p{margin:.9rem 0;max-width:64ch}
+.sechead{font-family:var(--serif);font-size:1.1rem;font-weight:600;
+  margin:2.2rem 0 .2rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.sechead.plain{border-top:none;padding-top:0;margin-top:1.8rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:1.1rem;margin:1.2rem 0}
+.card h3{font-size:1.02rem;margin-bottom:.5rem}
+.card .cap{margin-top:0;font-size:.92rem;color:var(--muted)}
+.figwrap{position:relative;width:100%}
+canvas{display:block;width:100%;border-radius:8px;touch-action:pan-y}
+canvas.grab{cursor:grab;touch-action:none}
+canvas.grab:active{cursor:grabbing}
+.ctrls{display:flex;flex-direction:column;gap:.75rem;margin-top:.9rem;
+  padding-top:.9rem;border-top:1px solid var(--line)}
+.ctrl{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem}
+.ctrl label{font-size:.88rem;font-weight:500;white-space:nowrap}
+.ctrl .val{font-variant-numeric:tabular-nums;font-size:.88rem;font-weight:600;
+  min-width:3.2rem;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;
+  background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--line);border-radius:2px}
+input[type=range]::-moz-range-track{height:4px;background:var(--line);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;
+  border-radius:50%;background:var(--accent);margin-top:-6.5px;border:2px solid var(--surface);
+  box-shadow:0 1px 3px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;
+  background:var(--accent);border:2px solid var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.ctrl.cx input[type=range]::-webkit-slider-thumb{background:var(--gx)}
+.ctrl.cx input[type=range]::-moz-range-thumb{background:var(--gx)}
+.ctrl.cy input[type=range]::-webkit-slider-thumb{background:var(--gy)}
+.ctrl.cy input[type=range]::-moz-range-thumb{background:var(--gy)}
+.ctrl.cx label,.ctrl.cx .val{color:var(--gx)}
+.ctrl.cy label,.ctrl.cy .val{color:var(--gy)}
+.math{font-family:var(--serif);font-size:1.02rem;line-height:1.9}
+.readout{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 0}
+.rbox{flex:1 1 150px;border:1px solid var(--line);border-radius:8px;padding:.6rem .75rem;
+  background:var(--bg)}
+.rbox .k{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);font-weight:600;display:block;margin-bottom:.15rem}
+.rbox .v{font-family:var(--serif);font-size:1.12rem;font-weight:600;
+  font-variant-numeric:tabular-nums}
+.rbox .f{font-size:.76rem;color:var(--muted);font-family:var(--serif);margin-top:.1rem}
+.rbox.bx{border-left:3px solid var(--gx)} .rbox.bx .v{color:var(--gx)}
+.rbox.by{border-left:3px solid var(--gy)} .rbox.by .v{color:var(--gy)}
+.rbox.ba{border-left:3px solid var(--accent)} .rbox.ba .v{color:var(--accent)}
+.rbox.wide{flex:1 1 100%}
+.verdictbar{margin:.9rem 0 0;padding:.65rem .85rem;border-radius:8px;font-size:.93rem;
+  background:var(--accent-soft);border:1px solid var(--line)}
+.verdictbar strong{font-family:var(--serif)}
+.predict{background:var(--accent-soft);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1rem 1.1rem;margin:1.3rem 0}
+.predict .q{font-family:var(--serif);font-size:1.04rem;font-weight:600;margin-bottom:.2rem}
+.predict .hint{font-size:.87rem;color:var(--muted);margin:.25rem 0 .8rem}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opt{border:1px solid var(--line);background:var(--surface);color:var(--text);
+  border-radius:999px;padding:.42rem .95rem;font-size:.89rem;font-weight:500;
+  cursor:pointer;font-family:inherit;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.opt.wrong{background:var(--no);border-color:var(--no);color:#fff;opacity:1}
+.fb{margin-top:.85rem;padding-top:.8rem;border-top:1px solid var(--line);
+  font-size:.93rem;display:none}
+.fb.on{display:block}
+.fb .verdict{font-weight:600;font-family:var(--serif);font-size:1rem}
+.fb .verdict.y{color:var(--ok)} .fb .verdict.n{color:var(--no)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);
+  border-radius:8px;padding:.45rem .9rem;font-size:.88rem;font-weight:500;
+  cursor:pointer;font-family:inherit;transition:.15s}
+.btn:hover{border-color:var(--accent)}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.solid:hover{opacity:.9}
+.btnrow{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;
+  margin:2.2rem 0 1rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.key{border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1.2rem 0}
+.key strong{font-family:var(--serif)}
+.key p{margin:.3rem 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.82rem;color:var(--muted);
+  margin-top:.6rem}
+.legend span{display:flex;align-items:center;gap:.35rem}
+.sw{width:15px;height:3px;border-radius:2px;display:inline-block}
+.prob{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+  padding:1rem 1.1rem;margin:.9rem 0;box-shadow:var(--shadow)}
+.prob .tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;
+  color:var(--muted);font-weight:600}
+.prob .qt{font-family:var(--serif);font-size:1.04rem;margin:.35rem 0 .3rem}
+.prob .given{font-family:var(--serif);color:var(--muted);font-size:.95rem;margin-bottom:.75rem}
+.score{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;
+  background:var(--chip);border-radius:var(--radius);padding:.7rem 1rem;margin:1.2rem 0}
+.score .big{font-family:var(--serif);font-weight:600;font-size:1.1rem}
+.miniscore{font-size:.85rem;color:var(--muted);margin:.7rem 0 0;font-weight:500}
+footer.site{border-top:1px solid var(--line);margin-top:3rem;background:var(--surface)}
+footer.site .wrap{padding:1.4rem 1.1rem;font-size:.85rem;color:var(--muted)}
+footer.site p{margin:.3rem 0;max-width:none}
+sup{font-size:.72em}
+.nowrap{white-space:nowrap}
+.prefrow{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .9rem}
+</style>
+<style>
+/* extras for this module */
+.relrow{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .9rem}
+.rbox .f{display:block}   /* base sheet leaves it inline, so it runs into .v */
+.twoup{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.twoup .cap{margin-top:.45rem}
+
+/* a displayed line of algebra */
+.mathline{font-family:var(--serif);font-size:1.12rem;text-align:center;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:.85rem 1rem;margin:1.1rem 0}
+.key .mathline{background:var(--bg);margin:.7rem 0 .55rem;font-size:1.05rem}
+
+/* the three-row road map */
+.roadmap{display:grid;gap:.5rem}
+.rm{display:grid;grid-template-columns:auto 1fr auto;gap:.4rem .9rem;align-items:baseline;
+  padding:.65rem .8rem;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.rm .rmd{font-family:var(--serif);font-size:1.02rem;font-weight:600;color:var(--accent);
+  white-space:nowrap}
+.rm .rmq{font-size:.93rem}
+.rm .rmc{font-size:.84rem;font-weight:500;color:var(--accent);background:var(--accent-soft);
+  border-radius:999px;padding:.18rem .6rem;white-space:nowrap}
+.rm .rmw{grid-column:2 / -1;font-size:.84rem;color:var(--muted);font-family:var(--serif)}
+.rm.off{border-style:dashed;opacity:.72}
+.rm.off .rmd,.rm.off .rmc{color:var(--muted)}
+.rm.off .rmc{background:var(--chip)}
+@media (max-width:620px){
+  .twoup{grid-template-columns:1fr}
+  .rm{grid-template-columns:1fr;gap:.25rem}
+  .rm .rmc{justify-self:start}
+  .rm .rmw{grid-column:1}
+}
+
+
+/* ---- video: click to load. Nothing is requested from Panopto until the
+   viewer presses play, so the page stays fast and no third party is told
+   about a visit to a page that merely mentions a video. ---- */
+.vid{margin:1.3rem 0;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.vid .vtop{display:flex;gap:.85rem;align-items:flex-start;padding:.95rem 1.05rem}
+.vid .vkind{flex:0 0 auto;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);background:var(--chip);border-radius:999px;padding:.24rem .62rem;
+  margin-top:.18rem;white-space:nowrap}
+.vid .vmeta{flex:1 1 auto;min-width:0}
+.vid .vmeta h4{margin:0;font-family:var(--serif);font-size:1.02rem;font-weight:600;line-height:1.3}
+.vid .vmeta p{margin:.28rem 0 0;font-size:.89rem;color:var(--muted);max-width:none}
+.vid .vlen{flex:0 0 auto;font-size:.82rem;color:var(--muted);margin-top:.3rem;white-space:nowrap}
+.vplay{display:block;width:100%;border:0;border-top:1px solid var(--line);
+  background:var(--accent-soft);color:var(--accent);cursor:pointer;font:inherit;
+  font-size:.92rem;font-weight:500;padding:.78rem 1rem;text-align:center}
+.vplay:hover{filter:brightness(.97)}
+.vplay:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.vplay .tri{display:inline-block;margin-right:.45rem;transform:translateY(1px)}
+.vframe{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vsoon{border-top:1px solid var(--line);padding:.78rem 1rem;text-align:center;
+  font-size:.89rem;color:var(--muted);background:var(--chip)}
+@media (max-width:560px){
+  .vid .vtop{flex-wrap:wrap}
+  .vid .vlen{margin-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="crumb"><a href="../">Micro Theory</a> &middot; Econ 2555 &middot; Lecture 9–8</div>
+    <h1>Other prices: substitutes and complements</h1>
+    <p class="sub">The third and last derivative of the demand function: what happens
+    to one good when the <em>other</em> price moves. The answer is a shift rather than
+    a movement, and its sign is the difference between substitutes and complements.
+    Five stages, ending in twelve practice problems.</p>
+  </div>
+</header>
+
+<nav class="stages" aria-label="Sections">
+  <div class="stagerow" id="stagerow"></div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ STAGE 1: intuition ============ -->
+<section class="stage on" id="st0" aria-labelledby="h0">
+  <h2 id="h0">You have already done this twice</h2>
+  <p class="lede">The third row of the road map needs no new machinery. You worked out
+  both cases in the optimization module, before either had a name.</p>
+
+  <div class="vid" data-pid=""
+       data-kind="Core concept"
+       data-title="Comparative statics: other prices"
+       data-note="The lecture version of this material, if you would rather watch it first."></div>
+
+  <p>So far a price change has meant a change in the price of the good you were
+  counting. But a budget has two prices in it, and the other one moves too. The
+  question is what that does to your purchases of the <em>first</em> good.</p>
+
+  <p>Here are the two cases you have already met, with the numbers you already
+  checked.</p>
+
+  <div class="card">
+    <h3>Before and after</h3>
+    <div class="relrow">
+      <button class="btn solid" data-ex="pens">Blue and black pens</button>
+      <button class="btn" data-ex="burgers">Patties and buns</button>
+    </div>
+    <p class="cap" id="exlede">&nbsp;</p>
+    <table class="lad" id="extab"></table>
+    <div class="readout">
+      <div class="rbox wide"><span class="k">What happened to good 1</span>
+        <span class="v" id="exv" style="font-size:1rem">&mdash;</span></div>
+    </div>
+  </div>
+
+  <p>Two different directions, from the same kind of experiment. And the direction is
+  the whole classification.</p>
+
+  <div class="key">
+    <strong>Substitutes and complements</strong>
+    <p>If a rise in p<sub>2</sub> makes you buy <em>more</em> of good 1, the two are
+    <strong>substitutes</strong>: good 2 got dearer so you moved towards good 1
+    instead.</p>
+    <p>If a rise in p<sub>2</sub> makes you buy <em>less</em> of good 1, they are
+    <strong>complements</strong>: the two go together, so dearer buns mean fewer
+    burgers and therefore fewer patties.</p>
+    <div class="mathline">&part;x<sub>1</sub>*/&part;p<sub>2</sub> &gt; 0 &nbsp;
+      substitutes &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+      &part;x<sub>1</sub>*/&part;p<sub>2</sub> &lt; 0 &nbsp; complements</div>
+  </div>
+
+  <p>That is the last row of the road map, and it completes the set: own price gives
+  ordinary or Giffen, income gives normal or inferior, and the other price gives
+  substitutes or complements. Three derivatives, three pairs of names.</p>
+
+  <h3 class="sechead">Two warnings about the words</h3>
+  <p><strong>These are not the same as the preference shapes.</strong> "Perfect
+  substitutes" describes the indifference curves &mdash; straight lines. "Substitutes"
+  here describes a derivative of demand. They agree often enough to be confusing and
+  come apart often enough to matter: the Cobb&ndash;Douglas consumer has neither
+  straight nor L-shaped indifference curves and is, by the derivative test, neither a
+  substitute nor a complement case at all.</p>
+
+  <p><strong>And the relation need not run both ways.</strong> Good 2 can be a
+  substitute for good 1 while good 1 is not a substitute for good 2. Stage 3 has an
+  example you can check in one line.</p>
+
+  <div class="predict" data-q="q0">
+    <div class="q">Two from the wild.</div>
+    <p class="hint">Coffee and tea; printers and ink cartridges. Which pair is which?</p>
+    <div class="opts">
+      <button class="opt" data-a="0">Coffee and tea are substitutes; printers and cartridges are complements</button>
+      <button class="opt" data-a="1">Both pairs are substitutes</button>
+      <button class="opt" data-a="2">Coffee and tea are complements; printers and cartridges are substitutes</button>
+    </div>
+    <div class="fb" id="fb-q0"></div>
+  </div>
+
+  <div class="pager">
+    <span></span><button class="btn solid" data-go="1">Next: watch the curve move &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 2: reading it off the shift ============ -->
+<section class="stage" id="st1" aria-labelledby="h1">
+  <h2 id="h1">Along the curve, or of the curve</h2>
+  <p class="lede">A change in p<sub>1</sub> moves you along the demand curve for good
+  1. A change in p<sub>2</sub> moves the curve itself.</p>
+
+  <p>This is the distinction the whole stage exists for, and it is the one students
+  most often blur. The demand curve for good 1 was drawn holding p<sub>2</sub> and m
+  fixed. Change either of them and you are not at a different point on that curve, you
+  are looking at a different curve.</p>
+
+  <p>So the cross-price derivative shows up as a <strong>shift</strong>, and its sign
+  is the direction of the shift.</p>
+
+  <div class="card">
+    <h3>Move the other price</h3>
+    <div class="relrow">
+      <button class="btn solid" data-dm="qs">Substitutes</button>
+      <button class="btn" data-dm="cd">Neither</button>
+      <button class="btn" data-dm="pc">Complements</button>
+    </div>
+    <div class="ctrls">
+      <div class="ctrl cy"><label for="sp2">p<sub>2</sub></label>
+        <input type="range" id="sp2" min="1" max="2.5" step="0.05" value="1">
+        <span class="val" id="vp2">1.00</span></div>
+    </div>
+    <div class="figwrap"><canvas id="cA" height="380"></canvas></div>
+    <p class="cap">The dashed curve holds the starting position at p<sub>2</sub> = 1,
+    so you can see which way the solid one has moved.</p>
+    <div class="readout">
+      <div class="rbox wide"><span class="k">Demand for good 1</span>
+        <span class="v math" id="rfn" style="font-size:1rem">&mdash;</span></div>
+      <div class="rbox ba"><span class="k">At p<sub>1</sub> = 4</span>
+        <span class="v" id="rq">&mdash;</span><span class="f" id="rqf">&nbsp;</span></div>
+    </div>
+  </div>
+
+  <div class="key">
+    <strong>Where the three came from</strong>
+    <p><strong>Substitutes</strong> &mdash; a consumer with
+    <span class="math">U = 20 ln(x<sub>1</sub>) + x<sub>2</sub></span>. Setting MRS
+    equal to the price ratio gives 20/x<sub>1</sub> = p<sub>1</sub>/p<sub>2</sub>, so
+    <span class="math">x<sub>1</sub>* = 20p<sub>2</sub>/p<sub>1</sub></span>. Dearer
+    good 2, more good 1.</p>
+    <p><strong>Neither</strong> &mdash; the Cobb&ndash;Douglas consumer, with
+    <span class="math">x<sub>1</sub>* = m/(2p<sub>1</sub>)</span>. No p<sub>2</sub>
+    anywhere in it, so the curve does not move at all.</p>
+    <p><strong>Complements</strong> &mdash; the burger recipe,
+    <span class="math">U = min(x<sub>1</sub>, x<sub>2</sub>/2)</span>, giving
+    <span class="math">x<sub>1</sub>* = m/(p<sub>1</sub> + 2p<sub>2</sub>)</span>.
+    Dearer buns raise the cost of the whole burger, so fewer of them.</p>
+  </div>
+
+  <p>Notice that the middle case is a real answer, not a missing one. Zero is one of
+  the three possible signs, and Cobb&ndash;Douglas sits exactly on it &mdash; the same
+  consumer who sits exactly on unit price elasticity and exactly on unit income
+  elasticity. By now that should be unsurprising.</p>
+
+  <div class="predict" data-q="q1">
+    <div class="q">Along, or of?</div>
+    <p class="hint">The price of good 1 falls. What happens to the demand curve for
+    good 1?</p>
+    <div class="opts">
+      <button class="opt" data-a="0">It shifts outwards</button>
+      <button class="opt" data-a="1">Nothing &mdash; you move down along it</button>
+      <button class="opt" data-a="2">It shifts inwards</button>
+    </div>
+    <div class="fb" id="fb-q1"></div>
+  </div>
+
+  <div class="pager">
+    <button class="btn" data-go="0">&larr; Back</button>
+    <button class="btn solid" data-go="2">Next: putting a number on it &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 3: cross-price elasticity ============ -->
+<section class="stage" id="st2" aria-labelledby="h2b">
+  <h2 id="h2b">Cross-price elasticity</h2>
+  <p class="lede">The same rescaling as the other two, applied to the third
+  derivative.</p>
+
+  <p>The sign tells you which of the two names applies. The size tells you how closely
+  the goods are tied together, and the same argument as before says it has to be a
+  ratio of percentages rather than a slope.</p>
+
+  <div class="key">
+    <strong>Cross-price elasticity of demand</strong>
+    <div class="mathline">&epsilon;<sub>12</sub> =
+      (&part;x<sub>1</sub>/&part;p<sub>2</sub>) &middot;
+      (p<sub>2</sub> / x<sub>1</sub>)</div>
+    <p>Positive means substitutes, negative means complements, and zero means neither.
+    Unlike the own-price elasticity there is no presumption about the sign, which is
+    exactly why it carries information.</p>
+  </div>
+
+  <div class="card">
+    <h3>The three cases, as numbers</h3>
+    <div class="ctrls">
+      <div class="ctrl cx"><label for="ep1">p<sub>1</sub></label>
+        <input type="range" id="ep1" min="1" max="8" step="0.25" value="4">
+        <span class="val" id="vep1">4.00</span></div>
+      <div class="ctrl cy"><label for="ep2">p<sub>2</sub></label>
+        <input type="range" id="ep2" min="1" max="2.5" step="0.05" value="1">
+        <span class="val" id="vep2">1.00</span></div>
+    </div>
+    <div class="readout">
+      <div class="rbox bx"><span class="k">Substitutes case</span>
+        <span class="v" id="e1">&mdash;</span><span class="f">&epsilon;<sub>12</sub> = +1, always</span></div>
+      <div class="rbox ba"><span class="k">Neither</span>
+        <span class="v" id="e2">&mdash;</span><span class="f">no p<sub>2</sub> in the demand function</span></div>
+      <div class="rbox by"><span class="k">Complements case</span>
+        <span class="v" id="e3">&mdash;</span><span class="f" id="e3f">&nbsp;</span></div>
+    </div>
+  </div>
+
+  <p>Real estimates sit in the same range and are usually small. The figure from
+  lecture for beef and chicken is about <strong>0.19</strong>: positive, so
+  substitutes, but weakly &mdash; a 10% rise in the price of one moves demand for the
+  other by around 2%.</p>
+
+  <h3 class="sechead">The relation need not be symmetric</h3>
+  <p>It is tempting to read &ldquo;good 2 is a substitute for good 1&rdquo; as a
+  statement about the pair. It is not. It is a statement about one derivative, and the
+  other derivative is a different number.</p>
+
+  <p>The substitutes consumer above makes this vivid. Her demand for good 1 is
+  <span class="math">x<sub>1</sub>* = 20p<sub>2</sub>/p<sub>1</sub></span>, so
+  &epsilon;<sub>12</sub> = +1. Now work out what she buys of good 2. Spending on good 1
+  is p<sub>1</sub>x<sub>1</sub>* = 20p<sub>2</sub>, so whatever is left goes on good
+  2:</p>
+
+  <div class="mathline">x<sub>2</sub>* = (m &minus; 20p<sub>2</sub>)/p<sub>2</sub>
+    = m/p<sub>2</sub> &minus; 20</div>
+
+  <p>There is no p<sub>1</sub> in it. So &epsilon;<sub>21</sub> = 0 exactly: good 2 is
+  a substitute for good 1, and good 1 is neither a substitute nor a complement for good
+  2. Both statements are true at once, and there is nothing paradoxical about it
+  &mdash; they are answers to two different questions.</p>
+
+  <div class="predict" data-q="q2">
+    <div class="q">Sign and size.</div>
+    <p class="hint">Two goods have a cross-price elasticity of &minus;0.02. What is the
+    most accurate description?</p>
+    <div class="opts">
+      <button class="opt" data-a="0">Complements, but so weakly that it barely matters</button>
+      <button class="opt" data-a="1">Strong complements</button>
+      <button class="opt" data-a="2">Substitutes, weakly</button>
+    </div>
+    <div class="fb" id="fb-q2"></div>
+  </div>
+
+  <div class="pager">
+    <button class="btn" data-go="1">&larr; Back</button>
+    <button class="btn solid" data-go="3">Next: the income side &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 4: income, for the special cases ============ -->
+<section class="stage" id="st3" aria-labelledby="h3">
+  <h2 id="h3">Income, for the two special cases</h2>
+  <p class="lede">The comparative statics module did this for the curved consumer. Here
+  are the other two.</p>
+
+  <p>Prices are fixed at p<sub>1</sub> = 2 and p<sub>2</sub> = 1 throughout, and income
+  moves. As before, the budget line slides outwards without tilting, the optima trace
+  the <strong>income offer curve</strong> on the left, and the same points plotted
+  against income give the <strong>Engel curve</strong> on the right.</p>
+
+  <div class="card">
+    <h3>Drag income</h3>
+    <div class="relrow">
+      <button class="btn solid" data-ic="ps">Perfect substitutes</button>
+      <button class="btn" data-ic="pc">Perfect complements</button>
+    </div>
+    <div class="ctrls">
+      <div class="ctrl cy"><label for="sm">m</label>
+        <input type="range" id="sm" min="20" max="60" step="2" value="40">
+        <span class="val" id="vm">$40</span></div>
+    </div>
+    <div class="twoup">
+      <div>
+        <div class="figwrap"><canvas id="cB" height="340"></canvas></div>
+        <p class="cap">The budget line slides out without tilting. The orange trail is
+        the income offer curve.</p>
+      </div>
+      <div>
+        <div class="figwrap"><canvas id="cC" height="340"></canvas></div>
+        <p class="cap">The same optima against income: the Engel curve for good 1.</p>
+      </div>
+    </div>
+    <div class="readout">
+      <div class="rbox bx"><span class="k">x<sub>1</sub>*</span>
+        <span class="v" id="ix1">20.0</span><span class="f" id="ix1f">&nbsp;</span></div>
+      <div class="rbox by"><span class="k">x<sub>2</sub>*</span>
+        <span class="v" id="ix2">0.0</span><span class="f" id="ix2f">&nbsp;</span></div>
+      <div class="rbox wide"><span class="k">What the trail does</span>
+        <span class="v" id="inote" style="font-size:1rem">&mdash;</span></div>
+    </div>
+  </div>
+
+  <p>With <strong>perfect substitutes</strong> the price ratio is 2 and the MRS is 3,
+  so good 1 wins at every income and good 2 is never bought at all. The income offer
+  curve runs along the horizontal axis and the Engel curve for good 2 lies flat on
+  zero. Extra income buys more of the same corner.</p>
+
+  <p>With <strong>perfect complements</strong> the recipe fixes the proportion, so the
+  trail is the ray x<sub>2</sub> = 2x<sub>1</sub> and the Engel curve is the straight
+  line x<sub>1</sub>* = m/4. Each extra $4 buys one more complete unit.</p>
+
+  <h3 class="sechead">A pattern worth noticing</h3>
+  <p>All three utility functions in this course &mdash; Cobb&ndash;Douglas, perfect
+  substitutes and perfect complements &mdash; give Engel curves that are straight lines
+  out of the origin. Double the income and you double every quantity, with the mix
+  untouched.</p>
+
+  <p>That is a property called <strong>homotheticity</strong>, and it has a
+  consequence: in none of these three can a good ever be inferior. The Engel curve
+  cannot bend back on itself if it is a ray.</p>
+
+  <p>So "inferior" is a real category that none of our worked examples can display. To
+  produce one you need preferences where the mix changes with income, and this course
+  does not use any. That is worth knowing rather than quietly assuming the examples
+  cover the theory &mdash; they cover the machinery, and the categories are wider than
+  the machinery shown here.</p>
+
+  <div class="predict" data-q="q3">
+    <div class="q">Last one.</div>
+    <p class="hint">The perfect-substitutes consumer's income doubles from $20 to $40.
+    What happens to her purchases of good 2?</p>
+    <div class="opts">
+      <button class="opt" data-a="0">They stay at zero &mdash; she never buys any</button>
+      <button class="opt" data-a="1">They double, like everything else</button>
+      <button class="opt" data-a="2">They rise, because she can now afford variety</button>
+    </div>
+    <div class="fb" id="fb-q3"></div>
+  </div>
+
+  <div class="pager">
+    <button class="btn" data-go="2">&larr; Back</button>
+    <button class="btn solid" data-go="4">Next: practice &rarr;</button></div>
+</section>
+
+<!-- ============ STAGE 5: practice ============ -->
+<section class="stage" id="st4" aria-labelledby="h4">
+  <h2 id="h4">Mixed practice</h2>
+  <p class="lede">Twelve problems on the third derivative and the income side.</p>
+
+  <div class="vid" data-pid=""
+       data-kind="Practice walkthrough"
+       data-title="A cross-price problem, worked"
+       data-note="A full problem talked through end to end, of the kind below."></div>
+
+  <div class="score" id="scorebar">
+    <span class="big" id="scoretxt">0 of 12 answered</span>
+    <span style="color:var(--muted);font-size:.88rem" id="scorenote">Nothing is recorded or sent anywhere.</span>
+  </div>
+  <div id="probs"></div>
+  <div class="btnrow"><button class="btn" id="resetp">Reset all answers</button></div>
+
+  <div class="pager">
+    <button class="btn" data-go="3">&larr; Back</button>
+    <span></span></div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><strong>Demand and comparative statics</strong> &mdash; a teaching
+    tool for Econ 2555, Intermediate Microeconomics.</p>
+    <p>Martin Abel, Bowdoin College &middot; <a href="../">Micro Theory</a> &middot;
+    Licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>
+    &mdash; adapt it for your own course, with attribution.</p>
+    <p>The exercises run entirely in your browser: nothing you type is stored,
+    recorded or sent anywhere. The videos are hosted on Bowdoin&rsquo;s Panopto, and
+    nothing is requested from it unless you press play.</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+/* ===================== helpers ===================== */
+function el(id){ return document.getElementById(id); }
+function css(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function fmt(v,d){ d=(d===undefined)?2:d; return isFinite(v)?v.toFixed(d):"\u2014"; }
+function fmt1(v){ return (Math.round(v*10)/10).toFixed(1); }
+function nice(v){ var r=Math.round(v*100)/100; return (r===Math.round(r))?String(Math.round(r)):String(r); }
+function minus(s){ return String(s).replace("-","\u2212"); }
+function niceStep(span,target){
+  var raw=span/(target||5), mag=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)), n=raw/mag;
+  return ((n<1.5)?1:(n<3)?2:(n<7)?5:10)*mag;
+}
+function tickLabel(v,step){
+  if(Math.abs(v)<1e-9) return "0";
+  var dec=Math.max(0,-Math.floor(Math.log(step)/Math.LN10));
+  return minus(v.toFixed(dec>3?3:dec));
+}
+/* ===================== 2-D plot ===================== */
+function Plot(cv,opt){ this.cv=cv; this.o=opt; this.ctx=cv.getContext("2d"); this.resize(); }
+Plot.prototype.resize=function(){
+  var r=this.cv.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+  var h=this.o.h||320, w=r.width||600;
+  this.cv.width=Math.round(w*dpr); this.cv.height=Math.round(h*dpr);
+  this.cv.style.height=h+"px";
+  this.ctx.setTransform(dpr,0,0,dpr,0,0);
+  this.w=w; this.h=h; this.pad=this.o.pad||{l:54,r:18,t:28,b:38};
+};
+Plot.prototype.px=function(x){ var p=this.pad,o=this.o;
+  return p.l+(x-o.xmin)/(o.xmax-o.xmin)*(this.w-p.l-p.r); };
+Plot.prototype.py=function(y){ var p=this.pad,o=this.o;
+  return this.h-p.b-(y-o.ymin)/(o.ymax-o.ymin)*(this.h-p.t-p.b); };
+Plot.prototype.ix=function(sx){ var p=this.pad,o=this.o;
+  return o.xmin+(sx-p.l)/(this.w-p.l-p.r)*(o.xmax-o.xmin); };
+Plot.prototype.clear=function(){
+  var c=this.ctx; c.clearRect(0,0,this.w,this.h);
+  c.fillStyle=css("--surface"); c.fillRect(0,0,this.w,this.h);
+};
+Plot.prototype.clipIn=function(){
+  var c=this.ctx,p=this.pad;
+  c.beginPath(); c.rect(p.l-1,p.t-1,this.w-p.l-p.r+2,this.h-p.t-p.b+2); c.clip();
+};
+Plot.prototype.frame=function(){
+  var c=this.ctx,o=this.o,v;
+  var xs=o.xstep||niceStep(o.xmax-o.xmin,6), ys=o.ystep||niceStep(o.ymax-o.ymin,5);
+  c.strokeStyle=css("--grid"); c.lineWidth=1;
+  for(v=Math.ceil(o.xmin/xs)*xs; v<=o.xmax+1e-9; v+=xs){
+    c.beginPath(); c.moveTo(this.px(v),this.py(o.ymin)); c.lineTo(this.px(v),this.py(o.ymax)); c.stroke();
+  }
+  for(v=Math.ceil(o.ymin/ys)*ys; v<=o.ymax+1e-9; v+=ys){
+    c.beginPath(); c.moveTo(this.px(o.xmin),this.py(v)); c.lineTo(this.px(o.xmax),this.py(v)); c.stroke();
+  }
+  c.strokeStyle=css("--muted"); c.lineWidth=1.3; c.beginPath();
+  c.moveTo(this.px(o.xmin),this.py(o.ymin)); c.lineTo(this.px(o.xmax),this.py(o.ymin));
+  c.moveTo(this.px(o.xmin),this.py(o.ymin)); c.lineTo(this.px(o.xmin),this.py(o.ymax));
+  c.stroke();
+  c.fillStyle=css("--muted"); c.font="11px "+css("--sans");
+  c.textAlign="center"; c.textBaseline="top";
+  for(v=Math.ceil(o.xmin/xs)*xs; v<=o.xmax+1e-9; v+=xs) c.fillText(tickLabel(v,xs),this.px(v),this.py(o.ymin)+6);
+  c.textAlign="right"; c.textBaseline="middle";
+  for(v=Math.ceil(o.ymin/ys)*ys; v<=o.ymax+1e-9; v+=ys) c.fillText(tickLabel(v,ys),this.px(o.xmin)-7,this.py(v));
+  c.font="600 12px "+css("--sans");
+  c.fillStyle=o.xcolor||css("--muted"); c.textAlign="right"; c.textBaseline="bottom";
+  c.fillText(o.xlabel||"",this.px(o.xmax),this.py(o.ymin)+this.pad.b-2);
+  c.save(); c.translate(10,Math.max(2,this.py(o.ymax)-18));
+  c.fillStyle=o.ycolor||css("--muted"); c.textAlign="left"; c.textBaseline="top";
+  c.fillText(o.ylabel||"",0,0); c.restore();
+};
+Plot.prototype.curve=function(f,color,width,dash){
+  var c=this.ctx,o=this.o,n=300,i,x,y,started=false;
+  c.save(); c.beginPath(); c.strokeStyle=color; c.lineWidth=width||2.4;
+  c.lineJoin="round"; c.lineCap="round";
+  if(dash) c.setLineDash(dash);
+  for(i=0;i<=n;i++){
+    x=o.xmin+(o.xmax-o.xmin)*i/n; y=f(x);
+    if(!isFinite(y)||y>o.ymax+(o.ymax-o.ymin)||y<o.ymin-(o.ymax-o.ymin)){ started=false; continue; }
+    if(!started){ c.moveTo(this.px(x),this.py(y)); started=true; } else c.lineTo(this.px(x),this.py(y));
+  }
+  c.stroke(); c.restore();
+};
+Plot.prototype.seg=function(x1,y1,x2,y2,color,width,dash){
+  var c=this.ctx; c.save(); c.beginPath();
+  c.strokeStyle=color; c.lineWidth=width||1.6;
+  if(dash) c.setLineDash(dash);
+  c.moveTo(this.px(x1),this.py(y1)); c.lineTo(this.px(x2),this.py(y2));
+  c.stroke(); c.restore();
+};
+Plot.prototype.dot=function(x,y,color,r){
+  var c=this.ctx; c.beginPath(); c.fillStyle=color;
+  c.arc(this.px(x),this.py(y),r||6,0,6.2832); c.fill();
+  c.lineWidth=2.2; c.strokeStyle=css("--surface"); c.stroke();
+};
+Plot.prototype.tag=function(x,y,text,color,dx,dy){
+  var c=this.ctx; c.font="600 11.5px "+css("--sans");
+  c.fillStyle=color; c.textAlign="left"; c.textBaseline="middle";
+  var off=(dx===undefined)?9:dx, w=c.measureText(text).width, sx=this.px(x)+off;
+  if(sx+w>this.w-4) sx=this.px(x)-off-w;
+  if(sx<2) sx=2;
+  c.fillText(text,sx,this.py(y)+((dy===undefined)?-13:dy));
+};
+Plot.prototype.corner=function(lines){
+  var c=this.ctx,i; c.font="600 11.5px "+css("--sans");
+  c.textAlign="right"; c.textBaseline="top";
+  for(i=0;i<lines.length;i++){
+    c.fillStyle=lines[i][1]||css("--muted");
+    c.fillText(lines[i][0],this.w-this.pad.r,this.pad.t+i*16);
+  }
+};
+/* fit the axes to a budget line (plus anything else passed in) */
+Plot.prototype.fitBudget=function(pairs){
+  var o=this.o, mx=0, my=0, i;
+  for(i=0;i<pairs.length;i++){ if(pairs[i][0]>mx) mx=pairs[i][0]; if(pairs[i][1]>my) my=pairs[i][1]; }
+  var xs=niceStep(mx*1.15,5), ys=niceStep(my*1.15,5);
+  o.xmin=0; o.ymin=0;
+  o.xmax=Math.ceil(mx*1.15/xs)*xs; o.ymax=Math.ceil(my*1.15/ys)*ys;
+  o.xstep=xs; o.ystep=ys;
+};
+
+/* --muted at low opacity: pale enough to recede, dark enough to read, and it
+   follows the light/dark theme the way a fixed rgba() would not */
+function fade(name,a){
+  var h=css(name).trim();
+  if(h.charAt(0)==="#"&&h.length===7){
+    return "rgba("+parseInt(h.substr(1,2),16)+","+parseInt(h.substr(3,2),16)+","+
+           parseInt(h.substr(5,2),16)+","+a+")";
+  }
+  return h;
+}
+function f1(v){ return (Math.round(v*10)/10).toFixed(1); }
+function f2(v){ return (Math.round(v*100)/100).toFixed(2); }
+function money(v){ return "$"+(Math.round(v*100)/100); }
+
+/* ===================== stage 1: the two cases already worked =====================
+   Pens: blue $2, black $3, $30, U = blue + black. All blue (15). Black falls to
+   $1.50 and she switches entirely: 20 black, 0 blue. p2 down, x1 down, so the
+   cross-price derivative is positive -> substitutes.
+   Burgers: patty $2, bun $1, $24, one patty and two buns. Six burgers. Buns rise
+   to $2, a burger costs $6, four burgers. p2 up, x1 down -> complements. */
+var EX={
+ pens:{ lede:"Blue pens $2, black pens $3, and $30 to spend. A pen is a pen.",
+   head:["", "price of black", "blue pens bought", "black pens bought"],
+   rows:[["before","$3.00","15","0"],["after","$1.50","0","20"]],
+   verdict:"the price of good 2 <strong>fell</strong> and she bought <strong>fewer</strong> "+
+           "blue pens \u2014 so a rise would have meant more of them. Substitutes." },
+ burgers:{ lede:"Patties $2, buns $1, and $24 to spend. One burger is one patty and two buns.",
+   head:["", "price of buns", "patties bought", "burgers made"],
+   rows:[["before","$1.00","6","6"],["after","$2.00","4","4"]],
+   verdict:"the price of good 2 <strong>rose</strong> and she bought <strong>fewer</strong> "+
+           "patties. Complements." }
+};
+var EXK="pens";
+function drawEx(){
+  var E=EX[EXK];
+  el("exlede").textContent=E.lede;
+  el("extab").innerHTML="<tr>"+E.head.map(function(h){ return "<th>"+h+"</th>"; }).join("")+"</tr>"+
+    E.rows.map(function(r,i){
+      return '<tr class="'+(i?"hot":"")+'">'+r.map(function(c){ return "<td>"+c+"</td>"; }).join("")+"</tr>";
+    }).join("");
+  el("exv").innerHTML=E.verdict;
+}
+
+/* ===================== stage 2: the curve shifts =====================
+   m = 60 throughout, and p2 is the slider.
+     substitutes  U = 20 ln x1 + x2   ->  x1 = 20 p2 / p1      (dearer good 2, more good 1)
+     neither      Cobb-Douglas        ->  x1 = 30 / p1         (no p2 in it at all)
+     complements  U = min(x1, x2/2)   ->  x1 = 60 / (p1 + 2p2) (dearer good 2, fewer units)
+   Each is drawn as inverse demand, p1 as a function of x1. */
+var MD=60, A=20, BASE2=1;
+var DEM={
+ qs:{ lab:"substitutes", fn:function(p2){ return "x\u2081* = 20p\u2082/p\u2081 = "+f1(A*p2)+" / p\u2081"; },
+      q:function(p1,p2){ return A*p2/p1; },
+      inv:function(x,p2){ return x>0 ? A*p2/x : NaN; },
+      e:function(p1,p2){ return 1; } },
+ cd:{ lab:"neither", fn:function(p2){ return "x\u2081* = m/(2p\u2081) = 30 / p\u2081"; },
+      q:function(p1,p2){ return MD/(2*p1); },
+      inv:function(x,p2){ return x>0 ? MD/(2*x) : NaN; },
+      e:function(p1,p2){ return 0; } },
+ pc:{ lab:"complements", fn:function(p2){ return "x\u2081* = m/(p\u2081+2p\u2082) = 60 / (p\u2081 + "+f1(2*p2)+")"; },
+      q:function(p1,p2){ return MD/(p1+2*p2); },
+      inv:function(x,p2){ return x>0 ? MD/x-2*p2 : NaN; },
+      e:function(p1,p2){ return -2*p2/(p1+2*p2); } }
+};
+var DM="qs";
+var AXA={xmin:0,xmax:55,ymin:0,ymax:8,xstep:10,ystep:1,
+         xlabel:"x\u2081",ylabel:"p\u2081",pad:{l:46,r:16,t:26,b:38}};
+var pA;
+function drawShift(){
+  if(!pA) return;
+  var p2=+el("sp2").value, D=DEM[DM];
+  var ox=css("--gx"), mu=css("--muted");
+  pA.clear(); pA.frame(); pA.ctx.save(); pA.clipIn();
+  pA.curve(function(x){ return D.inv(x,BASE2); },mu,1.6,[4,4]);   /* where it started */
+  pA.curve(function(x){ return D.inv(x,p2); },ox,2.8);            /* where it is now */
+  var q=D.q(4,p2);
+  if(q>0 && q<=pA.o.xmax){
+    pA.seg(0,4,q,4,mu,1.2,[3,3]); pA.dot(q,4,ox,6);
+  }
+  pA.ctx.restore();
+  pA.corner([["at p\u2082 = "+f2(p2),ox],["at p\u2082 = 1",mu]]);
+
+  el("vp2").textContent=f2(p2);
+  el("rfn").textContent=D.fn(p2);
+  el("rq").textContent=f1(q);
+  var base=D.q(4,BASE2), d=q-base;
+  el("rqf").textContent = Math.abs(d)<0.05 ? "unchanged from the start"
+      : (d>0 ? "up "+f1(d)+" \u2014 the curve moved out" : "down "+f1(-d)+" \u2014 the curve moved in");
+  el("rq").style.color = Math.abs(d)<0.05 ? css("--muted") : (d>0 ? css("--gx") : css("--gy"));
+}
+
+/* ===================== stage 3: cross-price elasticity ===================== */
+function drawElas(){
+  var p1=+el("ep1").value, p2=+el("ep2").value;
+  el("vep1").textContent=f2(p1); el("vep2").textContent=f2(p2);
+  el("e1").textContent="+"+f2(DEM.qs.e(p1,p2));
+  el("e2").textContent=f2(DEM.cd.e(p1,p2));
+  var e3=DEM.pc.e(p1,p2);
+  el("e3").textContent=(e3<0?"\u2212":"")+f2(Math.abs(e3));
+  el("e3f").textContent="\u22122p\u2082/(p\u2081+2p\u2082), so always between \u22121 and 0";
+  el("e1").style.color=css("--gx"); el("e3").style.color=css("--gy");
+}
+
+/* ===================== stage 4: income, for the special cases =====================
+   p1 = 2, p2 = 1 throughout.
+     perfect substitutes U = 3x1 + x2: MRS 3 beats the price ratio 2 at every income,
+       so x1 = m/2 and x2 = 0. The trail runs along the horizontal axis.
+     perfect complements U = min(x1, x2/2): a complete unit costs p1 + 2p2 = 4, so
+       x1 = m/4 and x2 = m/2, and the trail is the ray x2 = 2x1.
+   Both Engel curves are rays: both preferences are homothetic. */
+var IP1=2, IP2=1, MLO=20, MHI=60;
+var INC={
+ ps:{ lab:"perfect substitutes",
+      x1:function(m){ return m/IP1; }, x2:function(m){ return 0; },
+      note:"all of it goes on good 1, at every income \u2014 good 2 is never bought",
+      f1:"= m / 2", f2:"never bought" },
+ pc:{ lab:"perfect complements",
+      x1:function(m){ return m/(IP1+2*IP2); }, x2:function(m){ return 2*m/(IP1+2*IP2); },
+      note:"the recipe fixes the mix, so each extra $4 buys one more complete unit",
+      f1:"= m / 4", f2:"= m / 2" }
+};
+var IC="ps";
+var AXB={xmin:0,xmax:35,ymin:0,ymax:65,xstep:5,ystep:10,
+         xlabel:"x\u2081",ylabel:"x\u2082",pad:{l:46,r:16,t:26,b:38}};
+var AXC={xmin:0,xmax:35,ymin:0,ymax:70,xstep:5,ystep:10,
+         xlabel:"x\u2081",ylabel:"m",pad:{l:50,r:16,t:26,b:38}};
+var pB,pC;
+function drawInc(){
+  if(!pB) return;
+  var m=+el("sm").value, I=INC[IC];
+  var ox=css("--gx"), ac=css("--accent"), mu=css("--muted");
+  var x1=I.x1(m), x2=I.x2(m);
+
+  pB.clear(); pB.frame(); pB.ctx.save(); pB.clipIn();
+  pB.seg(0,m/IP2,m/IP1,0,ac,2.4);                                  /* budget line */
+  pB.seg(I.x1(MLO),I.x2(MLO),I.x1(MHI),I.x2(MHI),ox,2.8);          /* income offer curve */
+  pB.seg(x1,0,x1,pB.o.ymax,mu,1.2,[3,3]);
+  pB.dot(x1,x2,ac,6);
+  pB.ctx.restore();
+  pB.corner([["income offer curve",ox],["budget line",ac]]);
+
+  pC.clear(); pC.frame(); pC.ctx.save(); pC.clipIn();
+  pC.seg(I.x1(MLO),MLO,I.x1(MHI),MHI,ox,2.8);                      /* Engel curve */
+  pC.seg(x1,0,x1,pC.o.ymax,mu,1.2,[3,3]);
+  pC.seg(0,m,x1,m,mu,1.2,[3,3]);
+  pC.dot(x1,m,ox,6);
+  pC.tag(x1,m,"("+f1(x1)+", "+money(m)+")",ox,9,-12);
+  pC.ctx.restore();
+  pC.corner([["Engel curve, good 1",ox]]);
+
+  el("vm").textContent=money(m);
+  el("ix1").textContent=f1(x1); el("ix1f").textContent=I.f1;
+  el("ix2").textContent=f1(x2); el("ix2f").textContent=I.f2;
+  el("inote").textContent=I.note;
+}
+
+/* ===================== predict-and-reveal ===================== */
+var QA={
+ q0:{ right:0,
+   y:"Correct.", n:"Coffee and tea substitute; printers and cartridges complement.",
+   why:"Coffee and tea do the same job, so dearer tea sends people towards coffee: the "+
+       "cross-price derivative is positive. A printer is useless without cartridges and "+
+       "cartridges are useless without a printer, so dearer cartridges make the whole "+
+       "package less attractive and fewer printers get bought. The pens and the burgers "+
+       "are the same two stories with the numbers written out." },
+ q1:{ right:1,
+   y:"Correct.", n:"You move along it.",
+   why:"The demand curve for good 1 already has p\u2081 as one of its axes, so a change "+
+       "in p\u2081 is a movement along the curve \u2014 the curve itself was drawn for "+
+       "all values of p\u2081 at once. Only the things held fixed when it was drawn, "+
+       "p\u2082 and m, can shift it. Getting this backwards is the single most common "+
+       "error in this part of the course." },
+ q2:{ right:0,
+   y:"Correct.", n:"Weak complements.",
+   why:"The sign is what names the relationship, and negative means complements. But "+
+       "\u22120.02 says a 10% price rise moves the other quantity by 0.2%, which is "+
+       "almost nothing. Sign and size answer different questions: the sign tells you the "+
+       "direction, the magnitude tells you whether to care." },
+ q3:{ right:0,
+   y:"Correct.", n:"They stay at zero.",
+   why:"Her MRS is 3 and the price ratio is 2, and neither of those depends on income. "+
+       "Good 1 is the better deal at $20 and it is still the better deal at $40, so the "+
+       "whole of the extra income goes the same way. That is what it means for the income "+
+       "offer curve to run along the axis: more income buys more of the same corner." }
+};
+Array.prototype.forEach.call(document.querySelectorAll(".predict"),function(box){
+  var key=box.getAttribute("data-q"), spec=QA[key], fb=el("fb-"+key);
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(b){
+    b.addEventListener("click",function(){
+      var a=+b.getAttribute("data-a"), ok=(a===spec.right);
+      Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(o){
+        o.disabled=true;
+        if(+o.getAttribute("data-a")===spec.right) o.classList.add("right"); });
+      if(!ok) b.classList.add("wrong");
+      fb.innerHTML='<span class="verdict '+(ok?"y":"n")+'">'+(ok?spec.y:spec.n)+
+        '</span><p style="margin:.45rem 0 0">'+spec.why+'</p>';
+      fb.classList.add("on");
+    });
+  });
+});
+function Quiz(hostId,probs,opts){ this.host=el(hostId); this.probs=probs; this.o=opts||{}; this.answered={}; this.build(); }
+Quiz.prototype.build=function(){
+  var self=this; this.host.innerHTML="";
+  this.probs.forEach(function(P,idx){
+    var d=document.createElement("div"); d.className="prob";
+    d.innerHTML='<div class="tag">'+P.tag+'</div><div class="qt">'+P.q+'</div>'+
+                '<div class="given">'+P.given+'</div><div class="opts"></div><div class="fb"></div>';
+    var row=d.querySelector(".opts");
+    P.opts.forEach(function(o,k){
+      var b=document.createElement("button");
+      b.className="opt"; b.type="button"; b.innerHTML=o;
+      b.addEventListener("click",function(){
+        if(self.answered[idx]!==undefined) return;
+        self.answered[idx]=(k===P.right);
+        Array.prototype.forEach.call(row.children,function(c,ci){
+          c.disabled=true; if(ci===P.right) c.classList.add("right"); });
+        if(k!==P.right) b.classList.add("wrong");
+        var fb=d.querySelector(".fb");
+        fb.innerHTML='<span class="verdict '+(k===P.right?"y":"n")+'">'+
+          (k===P.right?"Correct.":"Not this one.")+'</span> '+P.why;
+        fb.classList.add("on"); self.score();
+      });
+      row.appendChild(b);
+    });
+    self.host.appendChild(d);
+  });
+  this.score();
+};
+Quiz.prototype.score=function(){
+  var keys=Object.keys(this.answered), n=keys.length, right=0, self=this, total=this.probs.length;
+  keys.forEach(function(k){ if(self.answered[k]) right++; });
+  if(this.o.mini){
+    el(this.o.mini).textContent = n===0 ? "" : right+" of "+n+" correct"+(n<total?", "+(total-n)+" to go.":".");
+    return;
+  }
+  var t=el("scoretxt"), note=el("scorenote");
+  if(n===0){ t.textContent="0 of "+total+" answered";
+             note.textContent="Nothing is recorded or sent anywhere."; return; }
+  t.textContent=right+" of "+n+" correct";
+  note.textContent=(n<total)?(total-n)+" left to go."
+    :(right===total?"All twelve. Go and do the problem set."
+      :"Re-read the explanations on the ones you missed, then try the problem set.");
+};
+var P_MAIN=[
+ { tag:"The third derivative", given:"The price of good 2 rises and the consumer buys more "+
+       "of good 1.",
+   q:"What are the two goods?",
+   opts:["Substitutes","Complements","Neither","Inferior goods"], right:0,
+   why:"A positive cross-price derivative is the definition of substitutes: good 2 got "+
+       "dearer and the consumer moved towards good 1 instead. Complements would be the "+
+       "opposite sign, and inferior is about income rather than about another price." },
+ { tag:"The words", given:"A consumer with Cobb\u2013Douglas preferences.",
+   q:"Are her two goods substitutes or complements?",
+   opts:["Neither \u2014 \u2202x\u2081*/\u2202p\u2082 = 0",
+         "Substitutes, because the indifference curves are downward sloping",
+         "Complements, because she always buys both",
+         "It depends on income"], right:0,
+   why:"x\u2081* = m/(2p\u2081) has no p\u2082 in it at all, so the other price does "+
+       "nothing and the derivative is exactly zero. She buys both goods always, but that "+
+       "is not what the words mean here \u2014 they name the sign of a derivative, not "+
+       "whether both appear in the basket." },
+ { tag:"Along or of", given:"The price of good 1 rises.",
+   q:"What happens to the demand curve for good 1?",
+   opts:["Nothing \u2014 you move up along it","It shifts inwards","It shifts outwards",
+         "It becomes steeper"], right:0,
+   why:"p\u2081 is one of the axes of that curve, so the curve already accounts for every "+
+       "value of it. Only the variables held fixed in drawing it \u2014 p\u2082 and m "+
+       "\u2014 can move the curve itself." },
+ { tag:"Along or of", given:"Income falls.",
+   q:"What happens to the demand curve for good 1, if good 1 is normal?",
+   opts:["It shifts inwards","You move up along it","It shifts outwards","Nothing"],
+   right:0,
+   why:"Income was held fixed when the curve was drawn, so changing it gives a different "+
+       "curve. Normal means less income buys less of the good at any given price, which "+
+       "is an inward shift." },
+ { tag:"Worked case", given:"U = 20 ln(x\u2081) + x\u2082, so x\u2081* = 20p\u2082/p\u2081.",
+   q:"What is x<sub>1</sub>* when p<sub>1</sub> = 4 and p<sub>2</sub> = 2?",
+   opts:["10","5","40","2.5"], right:0,
+   why:"x\u2081* = 20(2)/4 = 10. Doubling p\u2082 from 1 to 2 doubles the quantity of good "+
+       "1 from 5 to 10, which is the outward shift of the whole curve rather than a "+
+       "movement along it." },
+ { tag:"Worked case", given:"The burger recipe: x\u2081* = 60/(p\u2081 + 2p\u2082).",
+   q:"p<sub>1</sub> = 4 and the price of good 2 rises from 1 to 2. What happens?",
+   opts:["x\u2081* falls from 10 to 7.5","x\u2081* rises from 10 to 12",
+         "x\u2081* stays at 10","x\u2081* falls from 15 to 10"], right:0,
+   why:"At p\u2082 = 1 the denominator is 6 and the quantity is 10; at p\u2082 = 2 it is 8 "+
+       "and the quantity is 7.5. Dearer buns raise the cost of a whole burger, so fewer "+
+       "complete units get made and fewer patties get bought." },
+ { tag:"Cross-price elasticity", given:"\u03b5\u2081\u2082 = (\u2202x\u2081/\u2202p\u2082)"+
+       "(p\u2082/x\u2081) = \u22120.4.",
+   q:"What does that say?",
+   opts:["Complements: a 10% rise in p\u2082 cuts x\u2081 by about 4%",
+         "Complements: a 10% rise in p\u2082 cuts x\u2081 by 40%",
+         "Substitutes, weakly","Good 1 is inferior"], right:0,
+   why:"Negative names them complements. The magnitude is a ratio of percentages, so 0.4 "+
+       "means 0.4% of quantity for every 1% of price \u2014 about 4% for a 10% rise, not "+
+       "40% and not 0.4 units." },
+ { tag:"Cross-price elasticity", given:"Beef and chicken, with a cross-price elasticity of "+
+       "about 0.19.",
+   q:"How should that be read?",
+   opts:["Substitutes, but only weakly","Strong substitutes","Weak complements",
+         "They are unrelated goods"], right:0,
+   why:"Positive, so substitutes \u2014 dearer chicken does send some people to beef. But "+
+       "0.19 is small: a 10% price rise moves the other quantity by about 2%. Sign and "+
+       "size are separate pieces of information and both matter for policy." },
+ { tag:"Asymmetry", given:"x\u2081* = 20p\u2082/p\u2081 and x\u2082* = m/p\u2082 \u2212 20.",
+   q:"What are \u03b5\u2081\u2082 and \u03b5\u2082\u2081?",
+   opts:["+1 and 0","+1 and +1","0 and 0","+1 and \u22121"], right:0,
+   why:"\u2202x\u2081/\u2202p\u2082 = 20/p\u2081, and multiplying by p\u2082/x\u2081 gives "+
+       "exactly 1. But x\u2082* contains no p\u2081 at all, so the other derivative is "+
+       "zero. Good 2 is a substitute for good 1 while good 1 is neither for good 2 \u2014 "+
+       "the relation is not symmetric, because the two elasticities answer different "+
+       "questions." },
+ { tag:"Income side", given:"U = 3x\u2081 + x\u2082 with p\u2081 = 2, p\u2082 = 1, and "+
+       "income rising.",
+   q:"What does the income offer curve look like?",
+   opts:["It runs along the x\u2081 axis \u2014 good 2 is never bought",
+         "It is a ray with slope 2","It is a horizontal line above the axis",
+         "It bends towards good 2 as income rises"], right:0,
+   why:"The MRS is 3 and the price ratio is 2, and neither depends on income, so good 1 "+
+       "is the better deal at every income and takes the whole budget every time. More "+
+       "income means more of the same corner, which traces the horizontal axis." },
+ { tag:"Income side", given:"The burger recipe with p\u2081 = 2 and p\u2082 = 1.",
+   q:"What is the Engel curve for good 1?",
+   opts:["x\u2081* = m/4, a straight line through the origin",
+         "x\u2081* = m/2","A curve that flattens as income rises",
+         "A curve that bends back at high income"], right:0,
+   why:"A complete unit needs one of good 1 and two of good 2, costing 2 + 2(1) = $4, so "+
+       "each extra $4 of income buys exactly one more. The proportion never changes, which "+
+       "is what makes the curve straight and puts it through the origin." },
+ { tag:"Homotheticity", given:"Cobb\u2013Douglas, perfect substitutes and perfect "+
+       "complements all give Engel curves that are rays from the origin.",
+   q:"What follows?",
+   opts:["None of the three can produce an inferior good",
+         "Inferior goods do not exist",
+         "All three have the same demand curves",
+         "Income elasticity is undefined for all three"], right:0,
+   why:"A ray cannot bend back on itself, and bending back is what an inferior good looks "+
+       "like on an Engel curve. So the category is real but invisible in these three "+
+       "examples \u2014 seeing one requires preferences whose mix shifts with income, "+
+       "which none of these has." }
+];
+
+/* ===================== navigation and boot ===================== */
+var TITLES=["The two cases","Along or of","Cross-price elasticity","The income side","Practice"];
+var visited={0:true}, current=0;
+function buildNav(){
+  var row=el("stagerow"); row.innerHTML="";
+  TITLES.forEach(function(t,i){
+    var b=document.createElement("button");
+    b.className="sbtn"; b.type="button";
+    b.innerHTML='<span class="n">'+(i+1)+'</span>'+t;
+    b.addEventListener("click",function(){ go(i); });
+    row.appendChild(b);
+  });
+  syncNav();
+}
+function syncNav(){
+  var row=el("stagerow");
+  Array.prototype.forEach.call(row.children,function(b,i){
+    b.setAttribute("aria-current", i===current?"true":"false");
+    if(visited[i]&&i!==current) b.classList.add("done"); else b.classList.remove("done");
+  });
+}
+function go(i){
+  current=i; visited[i]=true;
+  for(var k=0;k<TITLES.length;k++) el("st"+k).classList.toggle("on",k===i);
+  syncNav(); window.scrollTo({top:0,behavior:"smooth"}); redrawAll();
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-go]"),function(b){
+  b.addEventListener("click",function(){ go(+b.getAttribute("data-go")); });
+});
+function redrawAll(){
+  if(pA){ pA.resize(); drawShift(); }
+  if(pB){ pB.resize(); pC.resize(); drawInc(); }
+}
+var booted=false;
+/* ===================== video (Panopto, click to load) =====================
+   To add a recording: open the video in Panopto, set "Who can access this
+   video" to Public (unlisted), click Embed, and copy the id out of the embed
+   code's src. Paste it into that card's data-pid and nothing else changes.
+   A card with no id renders as "Recording to come" rather than a dead player. */
+var PANOPTO = "https://bowdoin.hosted.panopto.com/Panopto/Pages/Embed.aspx";
+function buildVideos(){
+  Array.prototype.forEach.call(document.querySelectorAll(".vid"),function(box){
+    if(box.getAttribute("data-built")) return;
+    box.setAttribute("data-built","1");
+    var at=function(n){ return box.getAttribute(n)||""; };
+    var pid=at("data-pid").trim();
+    var top=document.createElement("div"); top.className="vtop";
+    top.innerHTML='<span class="vkind">'+(at("data-kind")||"Video")+'</span>'+
+      '<span class="vmeta"><h4>'+at("data-title")+'</h4>'+
+      (at("data-note")?'<p>'+at("data-note")+'</p>':'')+'</span>'+
+      (at("data-len")?'<span class="vlen">'+at("data-len")+'</span>':'');
+    box.appendChild(top);
+    if(!/^[0-9a-fA-F-]{30,}$/.test(pid)){
+      var soon=document.createElement("div");
+      soon.className="vsoon"; soon.textContent="Recording to come.";
+      box.appendChild(soon); return;
+    }
+    var btn=document.createElement("button");
+    btn.type="button"; btn.className="vplay";
+    btn.innerHTML='<span class="tri" aria-hidden="true">&#9654;</span>Play the video';
+    btn.setAttribute("aria-label","Play the video: "+(at("data-title")||"lecture video"));
+    btn.addEventListener("click",function(){
+      var wrap=document.createElement("div"); wrap.className="vframe";
+      var fr=document.createElement("iframe");
+      fr.src=PANOPTO+"?id="+encodeURIComponent(pid)+
+        "&autoplay=true&offerviewer=true&showtitle=false&showbrand=false"+
+        "&captions=true&interactivity=all";
+      fr.setAttribute("title",at("data-title")||"Lecture video");
+      fr.setAttribute("allow","autoplay; fullscreen");
+      fr.setAttribute("allowfullscreen","");
+      wrap.appendChild(fr);
+      btn.parentNode.replaceChild(wrap,btn);
+    });
+    box.appendChild(btn);
+  });
+}
+function boot(){
+  if(booted) return; booted=true;
+  pA=new Plot(el("cA"),Object.assign({},AXA,{h:380}));
+  pB=new Plot(el("cB"),Object.assign({},AXB,{h:340}));
+  pC=new Plot(el("cC"),Object.assign({},AXC,{h:340}));
+
+  el("sp2").addEventListener("input",drawShift);
+  el("ep1").addEventListener("input",drawElas);
+  el("ep2").addEventListener("input",drawElas);
+  el("sm").addEventListener("input",drawInc);
+
+  function toggles(attr,set){
+    var bs=document.querySelectorAll("["+attr+"]");
+    Array.prototype.forEach.call(bs,function(b){
+      b.addEventListener("click",function(){
+        set(b.getAttribute(attr));
+        Array.prototype.forEach.call(bs,function(o){ o.classList.toggle("solid",o===b); });
+      });
+    });
+  }
+  toggles("data-ex",function(v){ EXK=v; drawEx(); });
+  toggles("data-dm",function(v){ DM=v; drawShift(); });
+  toggles("data-ic",function(v){ IC=v; drawInc(); });
+
+  var quiz=new Quiz("probs",P_MAIN,{});
+  el("resetp").addEventListener("click",function(){
+    quiz.answered={}; quiz.build();
+    el("scorebar").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+
+  drawEx(); drawElas();
+  buildVideos(); buildNav(); redrawAll();
+}
+var rt;
+window.addEventListener("resize",function(){ clearTimeout(rt); rt=setTimeout(redrawAll,120); });
+if(window.matchMedia){
+  var mq=window.matchMedia("(prefers-color-scheme:dark)");
+  if(mq.addEventListener) mq.addEventListener("change",redrawAll);
+}
+document.addEventListener("DOMContentLoaded",boot);
+if(document.readyState!=="loading") boot();
+</script>
+</body>
+</html>
